@@ -21,6 +21,7 @@
         public string? CodeLanguage { get; set; }
 
         public string? StarterCode { get; set; }
+        public string? CorrectAnswer { get; set; }
 
         public ICollection<TaskOption> Options { get; set; }
             = new List<TaskOption>();

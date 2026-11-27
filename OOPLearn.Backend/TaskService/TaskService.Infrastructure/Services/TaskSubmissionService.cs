@@ -25,71 +25,111 @@ namespace TaskService.Infrastructure.Services
             if (request.UserId == Guid.Empty)
                 throw new ArgumentException("Не указан пользователь.");
 
-            var task = await _taskRepository.GetByIdAsync(request.TaskId, cancellationToken);
+            var task = await _taskRepository.GetByIdAsync(
+                request.TaskId, cancellationToken);
 
             if (task is null)
                 throw new KeyNotFoundException("Задание не найдено.");
 
-            var acceptedSubmission = await _submissionRepository.GetAcceptedByUserAndTaskAsync(request.UserId, task.Id, cancellationToken);
+            var acceptedSubmission =
+                await _submissionRepository.GetAcceptedByUserAndTaskAsync(
+                    request.UserId, task.Id, cancellationToken);
 
             if (acceptedSubmission is not null)
-            {
                 return MapToDto(acceptedSubmission);
-            }
 
-            // Выполнение пользовательского кода пока не поддерживается.
-            if (task.Type == TaskType.Code)
-            {
-                throw new NotSupportedException("Проверка программного кода пока не реализована.");
-            }
-
-            var selectedIds = request.SelectedOptionIds
-                .Distinct()
-                .ToList();
-
-            if (selectedIds.Count != request.SelectedOptionIds.Count)
-                throw new ArgumentException("Варианты ответа не должны повторяться.");
-
-            if (selectedIds.Count == 0)
-                throw new ArgumentException("Необходимо выбрать ответ.");
-
-            var selectedOptions = task.Options
-                .Where(option => selectedIds.Contains(option.Id))
-                .ToList();
-
-            if (selectedOptions.Count != selectedIds.Count)
-            {
-                throw new ArgumentException("Один или несколько вариантов не принадлежат этому заданию.");
-            }
-
-            if (task.Type == TaskType.SingleChoice && selectedIds.Count != 1)
-            {
-                throw new ArgumentException("Для этого задания необходимо выбрать только один вариант.");
-            }
-
-            var correctIds = task.Options
-                .Where(option => option.IsCorrect)
-                .Select(option => option.Id)
-                .ToHashSet();
-
-            var submittedIds = selectedIds.ToHashSet();
-
-            var isCorrect = correctIds.Count > 0 && correctIds.SetEquals(submittedIds);
+            bool isCorrect;
 
             var submission = new TaskSubmission
             {
                 TaskId = task.Id,
                 UserId = request.UserId,
-                Status = isCorrect ? SubmissionStatus.Accepted : SubmissionStatus.Reject,
-                Score = isCorrect ? task.Points : 0,
-                Feedback = isCorrect ? "Правильный ответ!" : "Ответ неверный.",
-                SubmittedAt = DateTime.UtcNow,
-                SelectedOptions = selectedIds.Select(optionId =>
-                    new TaskSubmissionOption
-                    {
-                        TaskOptionId = optionId
-                    }).ToList()
+                SubmittedAt = DateTime.UtcNow
             };
+
+            switch (task.Type)
+            {
+                case TaskType.SingleChoice:
+                case TaskType.MultipleChoice:
+                    {
+                        var selectedIds = request.SelectedOptionIds
+                            .Distinct()
+                            .ToList();
+
+                        if (selectedIds.Count != request.SelectedOptionIds.Count)
+                            throw new ArgumentException(
+                                "Варианты ответа не должны повторяться.");
+
+                        if (selectedIds.Count == 0)
+                            throw new ArgumentException(
+                                "Необходимо выбрать ответ.");
+
+                        if (task.Type == TaskType.SingleChoice &&
+                            selectedIds.Count != 1)
+                        {
+                            throw new ArgumentException(
+                                "Для этого задания необходимо выбрать только один вариант.");
+                        }
+
+                        var selectedOptions = task.Options
+                            .Where(option => selectedIds.Contains(option.Id))
+                            .ToList();
+
+                        if (selectedOptions.Count != selectedIds.Count)
+                            throw new ArgumentException(
+                                "Один или несколько вариантов не принадлежат этому заданию.");
+
+                        var correctIds = task.Options
+                            .Where(option => option.IsCorrect)
+                            .Select(option => option.Id)
+                            .ToHashSet();
+
+                        isCorrect = correctIds.Count > 0 &&
+                            correctIds.SetEquals(selectedIds);
+
+                        submission.SelectedOptions = selectedIds
+                            .Select(optionId => new TaskSubmissionOption
+                            {
+                                TaskOptionId = optionId
+                            })
+                            .ToList();
+
+                        break;
+                    }
+
+                case TaskType.FillBlank:
+                case TaskType.OutputPrediction:
+                    {
+                        if (string.IsNullOrWhiteSpace(request.AnswerText))
+                            throw new ArgumentException(
+                                "Необходимо ввести ответ.");
+
+                        if (string.IsNullOrWhiteSpace(task.CorrectAnswer))
+                            throw new InvalidOperationException(
+                                "Для задания не задан правильный ответ.");
+
+                        submission.AnswerText = request.AnswerText;
+
+                        isCorrect = NormalizeAnswer(request.AnswerText) ==
+                            NormalizeAnswer(task.CorrectAnswer);
+
+                        break;
+                    }
+
+                case TaskType.Code:
+                    throw new NotSupportedException(
+                        "Выполнение программного кода пока не поддерживается.");
+
+                default:
+                    throw new NotSupportedException(
+                        "Неизвестный тип задания.");
+            }
+
+            submission.Status = isCorrect ? SubmissionStatus.Accepted : SubmissionStatus.Reject;
+
+            submission.Score = isCorrect ? task.Points : 0;
+
+            submission.Feedback = isCorrect ? "Правильный ответ!" : "Ответ неверный. Попробуйте ещё раз.";
 
             await _submissionRepository.AddAsync(submission, cancellationToken);
 
@@ -98,9 +138,16 @@ namespace TaskService.Infrastructure.Services
             return MapToDto(submission);
         }
 
+        private static string NormalizeAnswer(string answer)
+        {
+            return string.Join(" ", answer.Trim()
+                    .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+                    .ToLowerInvariant();
+        }
+
         public async Task<TaskSubmissionDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
         {
-            var submission = await _submissionRepository.GetByIdAsync(id, cancellationToken);
+            var submission = await _submissionRepository.GetByIdAsync( id, cancellationToken);
 
             return submission is null ? null : MapToDto(submission);
         }

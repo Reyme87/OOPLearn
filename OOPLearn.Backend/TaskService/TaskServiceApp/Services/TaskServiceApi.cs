@@ -11,9 +11,7 @@ namespace TaskServiceApp.Services
         private readonly ITaskService _taskService;
         private readonly ITaskSubmissionService _submissionService;
 
-        public TaskServiceApi(
-            ITaskService taskService,
-            ITaskSubmissionService submissionService)
+        public TaskServiceApi(ITaskService taskService, ITaskSubmissionService submissionService)
         {
             _taskService = taskService;
             _submissionService = submissionService;
@@ -111,15 +109,11 @@ namespace TaskServiceApp.Services
                         TaskId = taskId,
                         UserId = userId,
                         SelectedOptionIds = request.SelectedOptionIds
-                            .Select(id => Guid.TryParse(id, out var optionId)
-                                ? optionId
-                                : throw new RpcException(new Status(
-                                    StatusCode.InvalidArgument,
-                                    "Некорректный идентификатор варианта ответа.")))
-                            .ToList(),
-                        SubmittedCode = string.IsNullOrWhiteSpace(request.SubmittedCode)
-                            ? null
-                            : request.SubmittedCode
+                        .Select(id => Guid.TryParse(id, out var optionId) ? optionId : throw new RpcException(new Status(
+                                StatusCode.InvalidArgument,
+                                "Некорректный идентификатор варианта ответа."))).ToList(),
+                        AnswerText = string.IsNullOrWhiteSpace(request.AnswerText) ? null : request.AnswerText,
+                        SubmittedCode = string.IsNullOrWhiteSpace(request.SubmittedCode) ? null : request.SubmittedCode
                     },
                     context.CancellationToken);
 
@@ -148,6 +142,12 @@ namespace TaskServiceApp.Services
             {
                 throw new RpcException(new Status(
                     StatusCode.Unimplemented,
+                    exception.Message));
+            }
+            catch (InvalidOperationException exception)
+            {
+                throw new RpcException(new Status(
+                    StatusCode.FailedPrecondition,
                     exception.Message));
             }
         }
@@ -181,11 +181,20 @@ namespace TaskServiceApp.Services
         {
             return type switch
             {
-                TaskService.Domain.TaskType.SingleChoice => Tasks.TaskType.SingleChoice,
+                TaskService.Domain.TaskType.SingleChoice =>
+                    Tasks.TaskType.SingleChoice,
 
-                TaskService.Domain.TaskType.MultipleChoice => Tasks.TaskType.MultipleChoice,
+                TaskService.Domain.TaskType.MultipleChoice =>
+                    Tasks.TaskType.MultipleChoice,
 
-                TaskService.Domain.TaskType.Code => Tasks.TaskType.CodeSnippet,
+                TaskService.Domain.TaskType.Code =>
+                    Tasks.TaskType.CodeSnippet,
+
+                TaskService.Domain.TaskType.FillBlank =>
+                    Tasks.TaskType.FillBlank,
+
+                TaskService.Domain.TaskType.OutputPrediction =>
+                    Tasks.TaskType.OutputPrediction,
 
                 _ => Tasks.TaskType.Unknown
             };

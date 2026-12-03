@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import AppIcon from '../components/AppIcon.vue';
 import { api } from '../services/api';
@@ -74,19 +74,36 @@ const fetchLessonDetail = async () => {
 };
 
 const goBack = () => {
-  router.push('/lessons');
+  router.push({
+    path: '/lessons',
+    query: {
+      categoryId: route.query.categoryId,
+      scrollY: route.query.scrollY
+    }
+  });
+};
+
+const changeSection = async (index: number) => {
+  if (index < 0 || index >= sortedSections.value.length) {
+    return;
+  }
+
+  activeSectionIndex.value = index;
+
+  await nextTick();
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
 };
 
 const previousSection = () => {
-  if (activeSectionIndex.value > 0) {
-    activeSectionIndex.value--;
-  }
+  changeSection(activeSectionIndex.value - 1);
 };
 
 const nextSection = () => {
-  if (activeSectionIndex.value < sortedSections.value.length - 1) {
-    activeSectionIndex.value++;
-  }
+  changeSection(activeSectionIndex.value + 1);
 };
 
 onMounted(fetchLessonDetail);
@@ -140,7 +157,7 @@ onMounted(fetchLessonDetail);
               'section-btn',
               { active: activeSectionIndex === index }
             ]"
-            @click="activeSectionIndex = index"
+            @click="changeSection(index)"
           >
             {{ index + 1 }}. {{ section.title }}
           </button>

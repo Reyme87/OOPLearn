@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -108,10 +107,18 @@ function goBack() {
 
 function getTaskType(type: string) {
   switch (type) {
-    case 'SingleChoice': return 'Один вариант ответа';
-    case 'MultipleChoice': return 'Несколько вариантов ответа';
-    case 'CodeSnippet': return 'Программирование';
-    default: return 'Практическое задание';
+    case 'SingleChoice':
+      return 'Один вариант ответа'
+    case 'MultipleChoice':
+      return 'Несколько вариантов ответа'
+    case 'FillBlank':
+      return 'Заполнение пропуска'
+    case 'OutputPrediction':
+      return 'Предсказание вывода'
+    case 'CodeSnippet':
+      return 'Программирование'
+    default:
+      return 'Практическое задание'
   }
 }
 

@@ -30,6 +30,8 @@ enum TaskType
     SINGLE_CHOICE = 1;
     MULTIPLE_CHOICE = 2;
     CODE_SNIPPET = 3;
+    FILL_BLANK = 4;
+    OUTPUT_PREDICTION = 5;
 }
 
 message TaskDto

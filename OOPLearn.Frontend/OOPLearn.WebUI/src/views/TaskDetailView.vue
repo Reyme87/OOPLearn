@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -55,6 +54,8 @@ const result = ref<SubmissionResponse | null>(null)
 
 const selectedOptionIds = ref<string[]>([])
 const submittedCode = ref('')
+const answerText = ref('')
+
 const previousSubmission = ref<{
   id: string;
   status: string;
@@ -65,7 +66,13 @@ const previousSubmission = ref<{
 
 const isSingleChoice = computed(() => task.value?.type === 'SingleChoice')
 const isMultipleChoice = computed(() => task.value?.type === 'MultipleChoice')
+const isFillBlank = computed(() => task.value?.type === 'FillBlank')
+const isOutputPrediction = computed(() => task.value?.type === 'OutputPrediction')
 const isCodeTask = computed(() => task.value?.type === 'CodeSnippet')
+
+const isTextAnswerTask = computed(
+    () => isFillBlank.value || isOutputPrediction.value
+)
 const isAlreadyCompleted = computed(
   () => previousSubmission.value?.status === 'Accepted'
 );
@@ -75,6 +82,10 @@ const canSubmit = computed(() => {
 
     if (isSingleChoice.value || isMultipleChoice.value) {
         return selectedOptionIds.value.length > 0
+    }
+
+    if (isTextAnswerTask.value) {
+        return answerText.value.trim().length > 0
     }
 
     if (isCodeTask.value) {
@@ -134,6 +145,7 @@ async function submitSolution() {
             `/tasks/${taskId}/submissions`,
             {
                 selectedOptionIds: selectedOptionIds.value,
+                answerText: answerText.value,
                 submittedCode: submittedCode.value
             }
         )
@@ -167,10 +179,18 @@ function goBack() {
 
 function getTaskTypeName(type: string) {
     switch (type) {
-        case 'SingleChoice': return 'Один вариант ответа'
-        case 'MultipleChoice': return 'Несколько вариантов ответа'
-        case 'CodeSnippet': return 'Написание кода'
-        default: return 'Практическое задание'
+        case 'SingleChoice':
+            return 'Один вариант ответа'
+        case 'MultipleChoice':
+            return 'Несколько вариантов ответа'
+        case 'FillBlank':
+            return 'Заполнение пропуска'
+        case 'OutputPrediction':
+            return 'Предсказание вывода'
+        case 'CodeSnippet':
+            return 'Написание кода'
+        default:
+            return 'Практическое задание'
     }
 }
 
@@ -274,6 +294,27 @@ onMounted(loadTask)
 
                         <span>{{ option.text }}</span>
                     </label>
+                </div>
+
+                <div v-else-if="isTextAnswerTask" class="text-answer">
+                    <h3>
+                        {{
+                            isFillBlank
+                                ? 'Введите пропущенное значение'
+                                : 'Какой результат выведет программа?'
+                        }}
+                    </h3>
+
+                    <textarea
+                        v-model="answerText"
+                        rows="4"
+                        spellcheck="false"
+                        :placeholder="
+                            isFillBlank
+                                ? 'Введите ответ...'
+                                : 'Введите ожидаемый вывод...'
+                        "
+                    />
                 </div>
 
                 <div v-else-if="isCodeTask" class="code-editor">
@@ -530,5 +571,39 @@ onMounted(loadTask)
 .completed-message p {
     color: #475569;
     line-height: 1.6;
+}
+
+.text-answer {
+    margin-bottom: 24px;
+}
+
+.text-answer h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.text-answer textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.text-answer textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.text-answer textarea::placeholder {
+    color: #94a3b8;
 }
 </style>

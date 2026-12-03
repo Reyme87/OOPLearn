@@ -21,7 +21,8 @@ namespace TaskService.Infrastructure.Services
                 Title = task.Title,
                 Description = task.Description,
                 OrderIndex = task.OrderIndex,
-                Points = task.Points
+                Points = task.Points,
+                Type = task.Type
             }).ToList();
         }
 

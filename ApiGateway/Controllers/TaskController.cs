@@ -112,7 +112,8 @@ namespace ApiGateway.Controllers
                 {
                     TaskId = id,
                     UserId = userId.ToString(),
-                    SubmittedCode = request.SubmittedCode
+                    AnswerText = request.AnswerText ?? string.Empty,
+                    SubmittedCode = request.SubmittedCode ?? string.Empty
                 };
 
                 grpcRequest.SelectedOptionIds.AddRange(
@@ -181,6 +182,9 @@ namespace ApiGateway.Controllers
 
                 Grpc.Core.StatusCode.Unimplemented =>
                     StatusCode(501, exception.Status.Detail),
+
+                Grpc.Core.StatusCode.FailedPrecondition =>
+                    BadRequest(exception.Status.Detail),
 
                 _ => StatusCode(500, "Ошибка при обращении к TaskService.")
             };

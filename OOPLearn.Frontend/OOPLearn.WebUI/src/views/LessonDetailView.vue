@@ -1,9 +1,10 @@
-
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import AppIcon from '../components/AppIcon.vue';
 import { api } from '../services/api';
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 
 interface LessonMedia {
   id: string;
@@ -48,6 +49,12 @@ const activeSection = computed(() => {
   return sortedSections.value[activeSectionIndex.value] ?? null;
 });
 
+const renderedMarkdown = computed(() => {
+  const markdown = activeSection.value?.contentMarkdown ?? '';
+
+  return DOMPurify.sanitize(marked.parse(markdown) as string);
+});
+
 const fetchLessonDetail = async () => {
   loading.value = true;
   error.value = '';
@@ -67,19 +74,36 @@ const fetchLessonDetail = async () => {
 };
 
 const goBack = () => {
-  router.push('/lessons');
+  router.push({
+    path: '/lessons',
+    query: {
+      categoryId: route.query.categoryId,
+      scrollY: route.query.scrollY
+    }
+  });
+};
+
+const changeSection = async (index: number) => {
+  if (index < 0 || index >= sortedSections.value.length) {
+    return;
+  }
+
+  activeSectionIndex.value = index;
+
+  await nextTick();
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
 };
 
 const previousSection = () => {
-  if (activeSectionIndex.value > 0) {
-    activeSectionIndex.value--;
-  }
+  changeSection(activeSectionIndex.value - 1);
 };
 
 const nextSection = () => {
-  if (activeSectionIndex.value < sortedSections.value.length - 1) {
-    activeSectionIndex.value++;
-  }
+  changeSection(activeSectionIndex.value + 1);
 };
 
 onMounted(fetchLessonDetail);
@@ -133,7 +157,7 @@ onMounted(fetchLessonDetail);
               'section-btn',
               { active: activeSectionIndex === index }
             ]"
-            @click="activeSectionIndex = index"
+            @click="changeSection(index)"
           >
             {{ index + 1 }}. {{ section.title }}
           </button>
@@ -149,9 +173,10 @@ onMounted(fetchLessonDetail);
             <h2>{{ activeSection.title }}</h2>
           </div>
 
-          <div class="section-text">
-            {{ activeSection.contentMarkdown }}
-          </div>
+          <div
+            class="section-text markdown-content"
+            v-html="renderedMarkdown"
+          ></div>
 
           <div
             v-if="activeSection.codeExample"
@@ -337,7 +362,7 @@ onMounted(fetchLessonDetail);
   color: #334155;
   line-height: 1.8;
   font-size: 1.05rem;
-  white-space: pre-line;
+  white-space: normal;
   margin-bottom: 1.5rem;
 }
 
@@ -365,9 +390,9 @@ onMounted(fetchLessonDetail);
 
 .code-example code {
   font-family: 'Courier New', Courier, monospace;
-  color: #38bdf8;
+  color: #f8fafc;
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .media-placeholder {
@@ -414,5 +439,93 @@ onMounted(fetchLessonDetail);
 
 .next-btn:hover:not(:disabled) {
   background: #1d4ed8;
+}
+
+
+/* Абзацы */
+.markdown-content :deep(p) {
+  margin-bottom: 1rem;
+}
+
+/* Заголовки внутри текста */
+.markdown-content :deep(h1),
+.markdown-content :deep(h2),
+.markdown-content :deep(h3),
+.markdown-content :deep(h4) {
+  color: #1e293b;
+  margin: 1.5rem 0 0.75rem;
+  line-height: 1.4;
+}
+
+/* Жирный текст */
+.markdown-content :deep(strong) {
+  font-weight: 700;
+}
+
+/* Списки */
+.markdown-content :deep(ul),
+.markdown-content :deep(ol) {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.markdown-content :deep(li) {
+  margin-bottom: 0.4rem;
+}
+
+/* Inline-код */
+.markdown-content :deep(code) {
+  background: #f1f5f9;
+  color: #db2777;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* Блоки кода из Markdown */
+.markdown-content :deep(pre) {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+}
+
+/* Не применять оформление inline-кода к коду внутри pre */
+.markdown-content :deep(pre code) {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.95rem;
+}
+
+/* Таблицы */
+.markdown-content :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.markdown-content :deep(th),
+.markdown-content :deep(td) {
+  border: 1px solid #e2e8f0;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.markdown-content :deep(th) {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+/* Цитаты */
+.markdown-content :deep(blockquote) {
+  border-left: 4px solid #3b82f6;
+  padding-left: 1rem;
+  color: #64748b;
+  margin: 1rem 0;
 }
 </style>

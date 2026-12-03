@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Основы ООП",
+  "title": "Геттеры и сеттеры",
+  "description": "Изучите свойства C# и контролируемый доступ к состоянию объекта: get, set, автоматические и вычисляемые свойства, private set, init и проверки значений.",
+  "orderIndex": 5,
+  "estimatedMinutes": 65,
+  "sections": [
+    {
+      "title": "Зачем нужны геттеры и сеттеры",
+      "contentMarkdown": "Геттер получает значение, сеттер задаёт его. В C# эти операции обычно оформляют как **свойства**. Они позволяют обращаться к данным объекта привычным способом, но при этом контролировать чтение и изменение.\n\nЕсли сделать поля публичными, любой внешний код сможет записать в них некорректные данные. Свойство позволяет проверить новое значение, ограничить доступ или вообще запретить изменение. Например, цена товара не должна быть отрицательной.\n\nСвойства помогают отделить внешний контракт класса от его внутреннего устройства. Внутри можно хранить значение в поле, вычислять его или получать из другого источника, не меняя код, который использует свойство.",
+      "codeExample": "public class Product\n{\n    private decimal _price;\n\n    public decimal Price\n    {\n        get => _price;\n        set\n        {\n            if (value < 0)\n                throw new ArgumentOutOfRangeException(nameof(value));\n            _price = value;\n        }\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 1
+    },
+    {
+      "title": "Поля и свойства",
+      "contentMarkdown": "**Поле** — переменная, непосредственно хранящая состояние. **Свойство** — член класса с аксессорами `get` и/или `set`. Свойство может обращаться к полю, выполнять проверку или вычислять результат.\n\nОбычно поля делают `private`, а наружу предоставляют свойства. Так внешний код зависит от публичного интерфейса, а не от способа хранения данных. Позже внутреннюю реализацию можно изменить, сохранив имя свойства.\n\nСвойство не обязано иметь отдельное поле. Например, площадь прямоугольника можно вычислять по ширине и высоте. В таком случае хранить дополнительное значение площади необязательно.",
+      "codeExample": "public class Rectangle\n{\n    public double Width { get; set; }\n    public double Height { get; set; }\n\n    public double Area => Width * Height;\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 2
+    },
+    {
+      "title": "Автоматические свойства",
+      "contentMarkdown": "Если при чтении и записи не требуется дополнительная логика, применяют **автоматические свойства**. Компилятор создаёт скрытое поле для хранения значения.\n\nЗапись `public string Name { get; set; }` означает, что свойство можно читать и изменять. Это удобно для простых моделей данных, DTO и конфигурационных объектов.\n\nНо простота синтаксиса не означает, что такой доступ всегда безопасен. Например, открытый сеттер баланса позволяет любому коду установить произвольную сумму. Если у объекта есть бизнес-правила, нужно выбрать более строгую модель доступа.",
+      "codeExample": "public class Customer\n{\n    public int Id { get; set; }\n    public string Name { get; set; } = string.Empty;\n    public string Email { get; set; } = string.Empty;\n}\n\nvar customer = new Customer\n{\n    Id = 1,\n    Name = \"Анна\",\n    Email = \"anna@example.com\"\n};",
+      "codeLanguage": "csharp",
+      "orderIndex": 3
+    },
+    {
+      "title": "private set и свойства только для чтения",
+      "contentMarkdown": "Доступ к аксессорам можно ограничивать независимо. Например, `public string Status { get; private set; }` разрешает всем читать статус, но изменять его может только код самого класса.\n\nТакой подход полезен, если изменение состояния должно происходить только через специальные методы. Заказ можно перевести в состояние «Оплачен» методом `MarkAsPaid`, который проверяет, допустим ли переход.\n\nСвойство только с `get` подходит для значений, которые задаются при создании и затем не меняются. Однако если оно возвращает ссылку на изменяемый объект, содержимое этого объекта всё ещё может изменяться через полученную ссылку.",
+      "codeExample": "public class Order\n{\n    public string Status { get; private set; } = \"Создан\";\n\n    public void MarkAsPaid()\n    {\n        if (Status != \"Создан\")\n            throw new InvalidOperationException(\"Недопустимый переход.\");\n\n        Status = \"Оплачен\";\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 4
+    },
+    {
+      "title": "Проверки в сеттерах и инварианты",
+      "contentMarkdown": "Внутри сеттера доступно специальное слово `value` — значение, которое передали при присваивании. До сохранения его можно проверить: например, запретить пустое имя или отрицательную цену.\n\nПравило, которое должно оставаться истинным для корректного объекта, называют **инвариантом**. Свойства помогают поддерживать такие правила при изменении состояния.\n\nЕсли несколько свойств связаны между собой, независимые сеттеры могут временно создавать некорректную комбинацию. Например, дата начала периода должна быть раньше даты окончания. В таких случаях лучше предоставить один метод, который принимает оба значения и проверяет их вместе.",
+      "codeExample": "public class Product\n{\n    private decimal _price;\n\n    public decimal Price\n    {\n        get => _price;\n        set\n        {\n            if (value <= 0)\n                throw new ArgumentOutOfRangeException(nameof(value),\n                    \"Цена должна быть положительной.\");\n\n            _price = value;\n        }\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 5
+    },
+    {
+      "title": "Вычисляемые свойства",
+      "contentMarkdown": "Свойство может не хранить значение, а вычислять его при каждом обращении. Для этого используют только `get`. Например, площадь и периметр прямоугольника зависят от его сторон.\n\nКороткие вычисления удобно записывать через `=>`. Такое свойство должно быть понятным и не должно неожиданно менять состояние объекта. Если операция выполняет длительную работу, обращается к сети или имеет побочные эффекты, лучше оформить её методом.\n\nВычисляемые свойства позволяют не хранить данные, которые можно надёжно получить из уже имеющихся значений. Это уменьшает риск рассогласования состояния.",
+      "codeExample": "public class Rectangle\n{\n    public double Width { get; }\n    public double Height { get; }\n\n    public double Area => Width * Height;\n    public double Perimeter => 2 * (Width + Height);\n\n    public Rectangle(double width, double height)\n    {\n        if (width <= 0 || height <= 0)\n            throw new ArgumentOutOfRangeException();\n\n        Width = width;\n        Height = height;\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 6
+    },
+    {
+      "title": "Инициализатор init",
+      "contentMarkdown": "Аксессор `init` разрешает установить значение во время создания объекта, но не позволяет обычному коду менять его после завершения инициализации. Он удобен для конфигураций и моделей, которые должны быть настроены один раз.\n\n`init` отличается от `private set`: `init` разрешает присваивание при создании извне через инициализатор объекта, а `private set` оставляет изменение доступным коду самого класса.\n\n`init` не гарантирует глубокую неизменяемость. Если свойство содержит ссылку на изменяемую коллекцию, её элементы всё ещё могут изменяться. Поэтому важно учитывать не только доступ к самому свойству, но и изменяемость объекта, на который оно ссылается.",
+      "codeExample": "public class AppSettings\n{\n    public string ApplicationName { get; init; } = \"OOPLearn\";\n    public int MaxAttempts { get; init; } = 3;\n}\n\nvar settings = new AppSettings\n{\n    ApplicationName = \"TrainingApp\",\n    MaxAttempts = 5\n};",
+      "codeLanguage": "csharp",
+      "orderIndex": 7
+    },
+    {
+      "title": "Практика: банковский счёт",
+      "contentMarkdown": "Создайте `BankAccount`, который защищает своё состояние с помощью свойств.\n\n**Требования:**\n1. Номер счёта доступен только для чтения.\n2. Баланс можно читать, но нельзя напрямую менять извне.\n3. Методы `Deposit` и `Withdraw` проверяют сумму.\n4. Нельзя пополнить счёт на нулевую или отрицательную сумму.\n5. Нельзя снять больше средств, чем есть на счёте.\n6. Добавьте вычисляемое свойство `HasFunds`.\n\n**Дополнительно:** добавьте владельца с проверкой, дату открытия через `init` и метод перевода средств между счетами.\n\n**Самопроверка:** чем поле отличается от свойства? Что означает `value`? Когда нужен `private set`? Чем `init` отличается от `set`?",
+      "codeExample": "public class BankAccount\n{\n    public string Number { get; }\n    public decimal Balance { get; private set; }\n    public bool HasFunds => Balance > 0;\n\n    public BankAccount(string number) => Number = number;\n\n    public void Deposit(decimal amount)\n    {\n        if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));\n        Balance += amount;\n    }\n\n    public void Withdraw(decimal amount)\n    {\n        if (amount <= 0 || amount > Balance)\n            throw new ArgumentOutOfRangeException(nameof(amount));\n        Balance -= amount;\n    }\n}\n\nvar account = new BankAccount(\"40817\");\naccount.Deposit(5000m);\naccount.Withdraw(1200m);\nConsole.WriteLine(account.Balance);",
+      "codeLanguage": "csharp",
+      "orderIndex": 8
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Язык программирования C#",
+  "title": "Методы",
+  "description": "Разберитесь, как выделять повторяющуюся логику в методы, передавать параметры и возвращать результаты.",
+  "orderIndex": 6,
+  "estimatedMinutes": 45,
+  "sections": [
+    {
+      "title": "Что такое метод",
+      "orderIndex": 1,
+      "contentMarkdown": "**Метод** — именованный блок кода, который выполняет определённую задачу. Вместо того чтобы многократно копировать одинаковые инструкции, их можно оформить в метод и вызывать по имени.\n\nМетоды помогают разделять программу на логические части, повторно использовать код и упрощать его проверку.\n\n```csharp\nstatic void ShowWelcome()\n{\n    Console.WriteLine(\"Добро пожаловать!\");\n}\n\nShowWelcome();\nShowWelcome();\n```\n\nВ примере `ShowWelcome` — имя метода, `void` означает, что он не возвращает результат, а вызов выполняет его тело. Ключевое слово `static` здесь связано с тем, что метод вызывается из статического контекста `Main`. Подробности о статических и нестатических членах будут рассмотрены при изучении классов.",
+      "codeExample": "static void ShowWelcome()\n{\n    Console.WriteLine(\"Добро пожаловать!\");\n}\n\nShowWelcome();",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Параметры и аргументы",
+      "orderIndex": 2,
+      "contentMarkdown": "Метод может получать данные извне. Переменные, указанные в объявлении метода, называются **параметрами**. Конкретные значения, переданные при вызове, — **аргументами**.\n\n```csharp\nstatic void Greet(string name)\n{\n    Console.WriteLine($\"Привет, {name}!\");\n}\n\nGreet(\"Мария\");\n```\n\nУ метода может быть несколько параметров разных типов:\n\n```csharp\nstatic void PrintOrder(string product, int quantity)\n{\n    Console.WriteLine($\"Товар: {product}, количество: {quantity}\");\n}\n\nPrintOrder(\"Книга\", 3);\n```\n\nПри обычном вызове аргументы должны соответствовать параметрам по количеству, порядку и совместимости типов. Параметры позволяют использовать один метод с разными входными данными.",
+      "codeExample": "static void PrintOrder(string product, int quantity)\n{\n    Console.WriteLine($\"{product}: {quantity}\");\n}",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Возвращаемое значение и return",
+      "orderIndex": 3,
+      "contentMarkdown": "Если метод должен передать результат вызывающему коду, вместо `void` указывают тип возвращаемого значения. Для передачи результата используется `return`.\n\n```csharp\nstatic int Add(int a, int b)\n{\n    return a + b;\n}\n\nint result = Add(4, 6);\nConsole.WriteLine(result); // 10\n```\n\nТип результата должен соответствовать объявленному типу метода. После выполнения `return` метод завершает работу.\n\nМетод может возвращать `bool`, `string`, числовые типы и другие типы данных:\n\n```csharp\nstatic bool IsAdult(int age)\n{\n    return age >= 18;\n}\n```\n\nЕсли метод объявлен как `void`, возвращать значение нельзя. При этом допустим отдельный `return;`, который досрочно завершает выполнение метода.",
+      "codeExample": "static int Add(int a, int b)\n{\n    return a + b;\n}",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Параметры по умолчанию и именованные аргументы",
+      "orderIndex": 4,
+      "contentMarkdown": "Параметру можно задать значение по умолчанию. Тогда при вызове соответствующий аргумент разрешается не указывать.\n\n```csharp\nstatic void Log(string message, string level = \"INFO\")\n{\n    Console.WriteLine($\"[{level}] {message}\");\n}\n\nLog(\"Приложение запущено\");\nLog(\"Не удалось подключиться\", \"ERROR\");\n```\n\nТакже можно передавать аргументы по имени параметра. Это повышает читаемость, особенно если параметров несколько:\n\n```csharp\nstatic void CreateUser(string name, int age, bool isActive)\n{\n    // Создание пользователя\n}\n\nCreateUser(name: \"Ирина\", age: 25, isActive: true);\n```\n\nПараметры со значениями по умолчанию обычно располагают после обязательных параметров. Именованные аргументы позволяют явно показать, какое значение за что отвечает.",
+      "codeExample": "static void Log(string message, string level = \"INFO\")\n{\n    Console.WriteLine($\"[{level}] {message}\");\n}",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Перегрузка методов",
+      "orderIndex": 5,
+      "contentMarkdown": "В C# можно объявить несколько методов с одним именем, если их сигнатуры различаются. Это называется **перегрузкой**.\n\n```csharp\nstatic int Multiply(int a, int b)\n{\n    return a * b;\n}\n\nstatic double Multiply(double a, double b)\n{\n    return a * b;\n}\n\nstatic int Multiply(int a, int b, int c)\n{\n    return a * b * c;\n}\n```\n\nКомпилятор выбирает подходящий вариант по переданным аргументам. Одного лишь различия в типе возвращаемого значения недостаточно: нельзя объявить две перегрузки, отличающиеся только возвращаемым типом.\n\nПерегрузка полезна, когда одна операция логически одинакова, но должна работать с разными типами или количеством входных данных. Не стоит создавать множество перегрузок, если они выполняют совершенно разные задачи.",
+      "codeExample": "static int Multiply(int a, int b) => a * b;\n\nstatic double Multiply(double a, double b) => a * b;",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Передача параметров: значение и ref/out",
+      "orderIndex": 6,
+      "contentMarkdown": "По умолчанию аргумент передаётся параметру по значению. Для значимых типов метод получает копию значения, поэтому изменение параметра не меняет исходную переменную.\n\n```csharp\nstatic void Increase(int number)\n{\n    number++;\n}\n\nint value = 5;\nIncrease(value);\nConsole.WriteLine(value); // 5\n```\n\nМодификатор `ref` позволяет методу работать с исходной переменной. Переменная должна быть инициализирована до вызова:\n\n```csharp\nstatic void Increase(ref int number)\n{\n    number++;\n}\n\nint value = 5;\nIncrease(ref value);\n```\n\n`out` тоже позволяет передать переменную для записи результата, но вызывающий код не обязан предварительно её инициализировать. Метод обязан присвоить ей значение до завершения.\n\n```csharp\nstatic bool TryGetNumber(string text, out int number)\n{\n    return int.TryParse(text, out number);\n}\n```\n\nИспользуйте `ref` и `out` осознанно: часто понятнее вернуть результат обычным `return` или вернуть объект с несколькими значениями.",
+      "codeExample": "static void Increase(ref int number)\n{\n    number++;\n}",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Практика и итоги",
+      "orderIndex": 7,
+      "contentMarkdown": "Создайте небольшой набор методов для работы с числами:\n- `IsEven`, который проверяет, является ли число чётным;\n- `GetSquare`, который возвращает квадрат числа;\n- `GetMax`, который возвращает большее из двух чисел;\n- `PrintNumbers`, который выводит числа от 1 до заданной границы.\n\nПример реализации:\n\n```csharp\nstatic bool IsEven(int number)\n{\n    return number % 2 == 0;\n}\n\nstatic int GetSquare(int number)\n{\n    return number * number;\n}\n```\n\nПроверьте методы с несколькими разными аргументами, включая ноль и отрицательные числа там, где это имеет смысл.\n\n**Итоги:** метод объединяет инструкции под одним именем; параметры принимают входные данные; `return` возвращает результат; значения по умолчанию упрощают вызовы; перегрузка позволяет использовать одно имя для разных сигнатур; `ref` и `out` дают возможность передавать переменную для изменения или записи результата.",
+      "codeExample": "static bool IsEven(int number) => number % 2 == 0;\n\nstatic int GetSquare(int number) => number * number;",
+      "codeLanguage": "csharp",
+      "media": []
+    }
+  ]
+}

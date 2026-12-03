@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Основы ООП",
+  "title": "Наследование",
+  "description": "Изучите, как наследование позволяет создавать специализированные классы на основе общих, повторно использовать поведение и переопределять его. Разберите базовые и производные классы, конструкторы, protected, virtual, override и ограничения наследования.",
+  "orderIndex": 2,
+  "estimatedMinutes": 70,
+  "sections": [
+    {
+      "title": "Что такое наследование",
+      "contentMarkdown": "Наследование — механизм ООП, с помощью которого один класс может получить доступ к доступным членам другого класса и дополнить или изменить его поведение. Класс, от которого наследуются, называется **базовым**, а новый класс — **производным**.\n\nНаследование уместно, когда между типами есть отношение «является»: разработчик является сотрудником, менеджер является сотрудником. Общие данные и поведение можно поместить в `Employee`, а особенности конкретных ролей — в производные классы.\n\nПроизводный объект содержит базовую часть и собственные данные. Это один объект, а не два независимых экземпляра. Благодаря этому объект производного типа можно передать туда, где ожидается базовый тип.\n\nНе стоит применять наследование только ради сокращения повторяющегося кода. Если один объект содержит другой, например автомобиль содержит двигатель, это отношение «имеет», а не «является». Для него обычно подходит композиция.",
+      "codeExample": "public class Employee\n{\n    public string Name { get; }\n\n    public Employee(string name) => Name = name;\n\n    public void Introduce() =>\n        Console.WriteLine($\"Сотрудник: {Name}\");\n}\n\npublic class Developer : Employee\n{\n    public string Language { get; }\n\n    public Developer(string name, string language) : base(name)\n    {\n        Language = language;\n    }\n\n    public void WriteCode() =>\n        Console.WriteLine($\"{Name} пишет на {Language}\");\n}\n\nvar developer = new Developer(\"Анна\", \"C#\");\ndeveloper.Introduce();\ndeveloper.WriteCode();",
+      "codeLanguage": "csharp",
+      "orderIndex": 1
+    },
+    {
+      "title": "Базовые и производные классы",
+      "contentMarkdown": "Наследование объявляется через двоеточие: `class Derived : Base`. Производный класс получает доступ к открытым и защищённым членам базового класса. Члены `private` напрямую из наследника недоступны, хотя они остаются частью базового объекта и могут использоваться методами самого базового класса.\n\nПроизводный класс может добавлять свои поля, свойства и методы. Базовый класс описывает общую часть, производный — специализацию. Например, `Person` хранит имя и фамилию, а `Student` добавляет учебную группу.\n\nC# поддерживает наследование реализации только от одного класса. Нельзя наследоваться сразу от двух классов. Если типу нужно поддерживать несколько независимых контрактов, он может реализовать несколько интерфейсов.",
+      "codeExample": "public class Person\n{\n    public string FirstName { get; }\n    public string LastName { get; }\n\n    public Person(string firstName, string lastName)\n    {\n        FirstName = firstName;\n        LastName = lastName;\n    }\n\n    public string FullName => $\"{FirstName} {LastName}\";\n}\n\npublic class Student : Person\n{\n    public string Group { get; }\n\n    public Student(string firstName, string lastName, string group)\n        : base(firstName, lastName)\n    {\n        Group = group;\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 2
+    },
+    {
+      "title": "Конструкторы и base",
+      "contentMarkdown": "При создании производного объекта сначала должна быть инициализирована базовая часть. Поэтому конструктор наследника вызывает конструктор базового класса, а затем выполняет собственную инициализацию.\n\nКлючевое слово `base(...)` используется для явного вызова конструктора базового класса. Если у базового класса нет конструктора без параметров, наследник обязан вызвать доступный конструктор с нужными аргументами. Иначе компилятор не сможет построить объект.\n\n`base` также позволяет обратиться к реализации метода базового класса, например если переопределённый метод должен дополнить исходное поведение. Не путайте `base` с `this`: `this` обращается к текущему объекту, `base` — к членам базового класса.",
+      "codeExample": "public class User\n{\n    public string Email { get; }\n\n    public User(string email)\n    {\n        if (string.IsNullOrWhiteSpace(email))\n            throw new ArgumentException(\"Email обязателен.\");\n\n        Email = email;\n    }\n}\n\npublic class Admin : User\n{\n    public int AccessLevel { get; }\n\n    public Admin(string email, int accessLevel) : base(email)\n    {\n        if (accessLevel < 1)\n            throw new ArgumentOutOfRangeException(nameof(accessLevel));\n\n        AccessLevel = accessLevel;\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 3
+    },
+    {
+      "title": "Модификатор protected",
+      "contentMarkdown": "`protected` открывает член внутри самого класса и его наследников. Внешний произвольный код не может обратиться к нему напрямую. Это полезно, когда базовый класс предоставляет наследникам вспомогательную возможность, которая не должна становиться частью публичного API.\n\nОднако `protected` не следует использовать для всех полей. Если наследники могут напрямую менять внутреннее состояние, базовый класс теряет часть контроля, а изменение его реализации может затронуть все производные типы.\n\nЧасто безопаснее оставить данные `private`, а наследникам предоставить защищённые методы, выполняющие конкретные разрешённые действия. Так базовый класс сохраняет контроль над своими правилами.",
+      "codeExample": "public class Document\n{\n    public string Title { get; }\n\n    protected bool IsTitleValid(string title) =>\n        !string.IsNullOrWhiteSpace(title);\n\n    public Document(string title)\n    {\n        if (!IsTitleValid(title))\n            throw new ArgumentException(\"Некорректный заголовок.\");\n\n        Title = title;\n    }\n}\n\npublic class Report : Document\n{\n    public Report(string title) : base(title) { }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 4
+    },
+    {
+      "title": "virtual и override",
+      "contentMarkdown": "Базовый класс иногда может описать общий смысл операции, но конкретные наследники должны выполнять её по-разному. Для этого используется `virtual`: метод разрешено переопределить. В наследнике пишут `override` и предоставляют свою реализацию.\n\nКогда виртуальный метод вызывается через переменную базового типа, во время выполнения выбирается реализация фактического типа объекта. Это называется динамическим связыванием и лежит в основе полиморфизма.\n\nПереопределение должно сохранять смысл базового контракта. Если базовый метод обещает отправить уведомление, наследник не должен выполнять совершенно несвязанное действие. Иначе код, работающий с базовым типом, будет вести себя непредсказуемо.",
+      "codeExample": "public class Notification\n{\n    public virtual void Send() =>\n        Console.WriteLine(\"Отправка уведомления\");\n}\n\npublic class EmailNotification : Notification\n{\n    public override void Send() =>\n        Console.WriteLine(\"Отправка email\");\n}\n\npublic class SmsNotification : Notification\n{\n    public override void Send() =>\n        Console.WriteLine(\"Отправка SMS\");\n}\n\nNotification item = new EmailNotification();\nitem.Send(); // Отправка email",
+      "codeLanguage": "csharp",
+      "orderIndex": 5
+    },
+    {
+      "title": "sealed: запрет расширения",
+      "contentMarkdown": "`sealed` запрещает дальнейшее наследование от класса. Это может быть полезно, если тип не рассчитан на расширение или дальнейшие наследники могут нарушить важные гарантии его поведения.\n\nМодификатор можно применить и к переопределённому методу. Тогда класс может оставаться наследуемым, но последующие наследники уже не смогут изменить конкретную реализацию этого метода.\n\nНе нужно автоматически помечать `sealed` каждый класс. Решение зависит от назначения типа и того, предполагает ли его публичный контракт расширение. Но и открывать класс для наследования без причины не стоит: наследование создаёт обязательства по совместимости.",
+      "codeExample": "public class Payment\n{\n    public virtual void Process() =>\n        Console.WriteLine(\"Обработка платежа\");\n}\n\npublic class CardPayment : Payment\n{\n    public sealed override void Process() =>\n        Console.WriteLine(\"Оплата картой\");\n}\n\npublic sealed class FinalReceipt\n{\n    public string Number { get; }\n\n    public FinalReceipt(string number) => Number = number;\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 6
+    },
+    {
+      "title": "Когда наследование полезно, а когда мешает",
+      "contentMarkdown": "Удачное наследование отражает устойчивое отношение «является»: производный тип действительно является разновидностью базового и может использоваться вместо него. Базовый класс содержит общую функциональность, а наследник уточняет поведение, не нарушая ожиданий.\n\nНаследование становится проблемой, если класс получает базовый тип только ради пары удобных методов, вынужден игнорировать большую часть унаследованного поведения или базовый класс содержит множество проверок конкретных типов наследников.\n\nФормально верное отношение в предметной области не всегда превращается в удачную программную иерархию. Например, квадрат математически является прямоугольником, но если у прямоугольника ширину и высоту можно менять независимо, квадрату сложно сохранить это ожидание.\n\nВ таких случаях пересмотрите модель или используйте композицию. Наследование — инструмент моделирования отношений между типами, а не универсальный способ повторного использования кода.",
+      "codeExample": "public class Report\n{\n    public string Title { get; }\n\n    public Report(string title) => Title = title;\n\n    public virtual string Export() => $\"Отчёт: {Title}\";\n}\n\npublic class PdfReport : Report\n{\n    public PdfReport(string title) : base(title) { }\n\n    public override string Export() =>\n        $\"PDF-документ: {base.Export()}\";\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 7
+    },
+    {
+      "title": "Практика: система сотрудников",
+      "contentMarkdown": "Создайте модель сотрудников компании.\n\n**Требования:**\n1. Базовый класс `Employee` содержит имя и виртуальный метод `CalculateMonthlySalary`.\n2. `FixedSalaryEmployee` получает фиксированную месячную сумму.\n3. `HourlyEmployee` рассчитывает зарплату как часы, умноженные на ставку.\n4. Создайте `List<Employee>` с объектами обоих типов.\n5. Обойдите список и вызовите расчёт зарплаты через переменную базового типа.\n\n**Дополнительно:** добавьте `CommissionEmployee`, проверку отрицательных значений и объясните выбор `private`, `protected` и `public`.\n\n**Самопроверка:** что наследник получает от базы? Зачем нужен `base(...)`? Чем `virtual` отличается от обычного метода? Почему наследование не всегда лучше композиции?",
+      "codeExample": "public class Employee\n{\n    public string Name { get; }\n\n    public Employee(string name) => Name = name;\n\n    public virtual decimal CalculateMonthlySalary() => 0;\n}\n\npublic class FixedSalaryEmployee : Employee\n{\n    private readonly decimal _salary;\n\n    public FixedSalaryEmployee(string name, decimal salary) : base(name)\n    {\n        if (salary < 0) throw new ArgumentOutOfRangeException(nameof(salary));\n        _salary = salary;\n    }\n\n    public override decimal CalculateMonthlySalary() => _salary;\n}\n\npublic class HourlyEmployee : Employee\n{\n    private readonly decimal _rate;\n    private readonly int _hours;\n\n    public HourlyEmployee(string name, decimal rate, int hours) : base(name)\n    {\n        if (rate < 0 || hours < 0) throw new ArgumentOutOfRangeException();\n        _rate = rate;\n        _hours = hours;\n    }\n\n    public override decimal CalculateMonthlySalary() => _rate * _hours;\n}\n\nvar employees = new List<Employee>\n{\n    new FixedSalaryEmployee(\"Анна\", 120000),\n    new HourlyEmployee(\"Иван\", 800, 140)\n};\n\nforeach (Employee employee in employees)\n    Console.WriteLine($\"{employee.Name}: {employee.CalculateMonthlySalary()}\");",
+      "codeLanguage": "csharp",
+      "orderIndex": 8
+    }
+  ]
+}

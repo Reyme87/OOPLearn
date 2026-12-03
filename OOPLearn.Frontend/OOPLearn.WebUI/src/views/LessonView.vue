@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref, onMounted, nextTick } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 import AppIcon from '../components/AppIcon.vue';
 import { api } from '../services/api';
 
@@ -21,6 +21,7 @@ interface Lesson {
 }
 
 const router = useRouter();
+const route = useRoute();
 
 const categories = ref<Category[]>([]);
 const lessons = ref<Lesson[]>([]);
@@ -40,8 +41,39 @@ const fetchCategories = async () => {
     );
 
     if (categories.value.length > 0) {
-      selectedCategoryId.value = categories.value[0].id;
+      // Восстанавливаем категорию из параметров URL.
+      const categoryIdFromQuery = route.query.categoryId;
+
+      const savedCategoryId =
+        typeof categoryIdFromQuery === 'string'
+          ? categoryIdFromQuery
+          : '';
+
+      const categoryExists = categories.value.some(
+        category => category.id === savedCategoryId
+      );
+
+      selectedCategoryId.value = categoryExists
+        ? savedCategoryId
+        : categories.value[0].id;
+
       await fetchLessons(selectedCategoryId.value);
+
+      // Восстанавливаем позицию прокрутки после загрузки уроков.
+      const scrollYFromQuery = route.query.scrollY;
+
+      if (typeof scrollYFromQuery === 'string') {
+        const savedScrollY = Number(scrollYFromQuery);
+
+        if (Number.isFinite(savedScrollY) && savedScrollY >= 0) {
+          await nextTick();
+
+          window.scrollTo({
+            top: savedScrollY,
+            behavior: 'auto'
+          });
+        }
+      }
     }
   } catch (error) {
     console.error('Ошибка загрузки категорий:', error);
@@ -78,7 +110,13 @@ const selectCategory = async (categoryId: string) => {
 };
 
 const openLesson = (id: string) => {
-  router.push(`/lesson/${id}`);
+  router.push({
+    path: `/lesson/${id}`,
+    query: {
+      categoryId: selectedCategoryId.value,
+      scrollY: String(window.scrollY)
+    }
+  });
 };
 
 onMounted(fetchCategories);

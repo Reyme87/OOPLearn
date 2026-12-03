@@ -19,4 +19,10 @@
     <ProjectReference Include="..\LessonService.Application\LessonService.Application.csproj" />
   </ItemGroup>
 
+    <ItemGroup>
+      <None Update="Content/Lessons/**/*.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </None>
+    </ItemGroup>
 </Project>

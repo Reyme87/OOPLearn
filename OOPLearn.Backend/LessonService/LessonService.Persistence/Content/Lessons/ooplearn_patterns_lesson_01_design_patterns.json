@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Паттерны",
+  "title": "Виды паттернов проектирования",
+  "description": "Познакомьтесь с тремя группами паттернов GoF: порождающими, структурными и поведенческими. Разберите назначение распространённых решений, примеры на C# и критерии выбора подходящего паттерна.",
+  "orderIndex": 1,
+  "estimatedMinutes": 80,
+  "sections": [
+    {
+      "title": "Что такое паттерны проектирования",
+      "contentMarkdown": "**Паттерн проектирования** — проверенный подход к часто встречающейся задаче при проектировании программ. Это не готовый фрагмент кода, а общая идея организации классов и взаимодействия объектов.\n\nПаттерны дают разработчикам общий язык: название Strategy, например, обозначает подход, при котором алгоритм можно заменить независимо от кода, который его использует.\n\nПаттерн не делает программу лучше автоматически. У него есть цена: дополнительные классы, интерфейсы и сложность. Сначала определите проблему, а затем решите, нужен ли паттерн. Не стоит добавлять его только ради самого факта использования.",
+      "codeExample": "public interface IDiscountStrategy\n{\n    decimal Apply(decimal price);\n}\n\npublic class NoDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal price) => price;\n}\n\npublic class TenPercentDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal price) => price * 0.9m;\n}\n\npublic class Checkout\n{\n    private readonly IDiscountStrategy _discount;\n\n    public Checkout(IDiscountStrategy discount) => _discount = discount;\n\n    public decimal GetTotal(decimal price) => _discount.Apply(price);\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 1
+    },
+    {
+      "title": "Три группы паттернов GoF",
+      "contentMarkdown": "Классическая классификация GoF (Gang of Four) включает 23 паттерна, объединённых в три группы.\n\n**Порождающие (Creational)** отвечают за создание объектов и отделяют использование объекта от деталей его создания. Примеры: Factory Method, Abstract Factory, Builder, Singleton и Prototype.\n\n**Структурные (Structural)** описывают способы организации классов и объектов в более крупные структуры. Примеры: Adapter, Decorator, Facade, Composite и Proxy.\n\n**Поведенческие (Behavioral)** посвящены взаимодействию объектов и распределению обязанностей между ними. Примеры: Strategy, Observer, Command, State и Mediator.\n\nКлассификация помогает ориентироваться в каталоге, но в одном решении могут сочетаться идеи из разных групп.",
+      "codeExample": "public interface IReportExporter\n{\n    byte[] Export(string report);\n}\n\npublic class PdfExporter : IReportExporter\n{\n    public byte[] Export(string report) =>\n        System.Text.Encoding.UTF8.GetBytes($\"PDF: {report}\");\n}\n\npublic class CsvExporter : IReportExporter\n{\n    public byte[] Export(string report) =>\n        System.Text.Encoding.UTF8.GetBytes($\"CSV: {report}\");\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 2
+    },
+    {
+      "title": "Порождающие паттерны",
+      "contentMarkdown": "Порождающие паттерны управляют созданием объектов. Они полезны, когда нужно выбирать конкретный тип, выполнять несколько этапов настройки или учитывать конфигурацию.\n\n**Factory Method** делегирует выбор создаваемого объекта отдельному методу. **Abstract Factory** создаёт семейства связанных объектов. **Builder** пошагово собирает сложный объект. **Prototype** создаёт экземпляры на основе образца. **Singleton** ограничивает создание экземпляра одним объектом и предоставляет общую точку доступа.\n\nНапример, приложению могут требоваться разные отправители уведомлений. Фабрика может скрыть выбор между EmailSender и SmsSender.\n\nНе каждый `new` требует фабрики. Если объект прост и тип не меняется, обычный конструктор обычно понятнее.",
+      "codeExample": "public interface IMessageSender\n{\n    void Send(string message);\n}\n\npublic class EmailSender : IMessageSender\n{\n    public void Send(string message) => Console.WriteLine($\"Email: {message}\");\n}\n\npublic class SmsSender : IMessageSender\n{\n    public void Send(string message) => Console.WriteLine($\"SMS: {message}\");\n}\n\npublic static class SenderFactory\n{\n    public static IMessageSender Create(string type) =>\n        type.ToLowerInvariant() switch\n        {\n            \"email\" => new EmailSender(),\n            \"sms\" => new SmsSender(),\n            _ => throw new ArgumentException(\"Неизвестный тип отправителя.\")\n        };\n}\n\nIMessageSender sender = SenderFactory.Create(\"email\");\nsender.Send(\"Урок завершён\");",
+      "codeLanguage": "csharp",
+      "orderIndex": 3
+    },
+    {
+      "title": "Структурные паттерны",
+      "contentMarkdown": "Структурные паттерны помогают организовать взаимодействие объектов и объединять их в удобные конструкции.\n\n**Adapter** преобразует один интерфейс в другой, ожидаемый клиентом. **Decorator** добавляет поведение, оборачивая исходный объект. **Facade** предоставляет простой интерфейс к сложной подсистеме. **Composite** позволяет одинаково работать с отдельными объектами и группами. **Proxy** выступает посредником при доступе к объекту.\n\nЕсли сторонняя библиотека имеет неудобный интерфейс, адаптер может преобразовать его в контракт приложения. Если нужно добавить логирование или кэширование, может подойти декоратор.\n\nАдаптер меняет форму интерфейса, декоратор расширяет поведение, фасад упрощает работу с подсистемой.",
+      "codeExample": "public interface IDataProvider\n{\n    string GetData();\n}\n\npublic class LegacyDataSource\n{\n    public string ReadText() => \"Данные из старой системы\";\n}\n\npublic class LegacyDataAdapter : IDataProvider\n{\n    private readonly LegacyDataSource _source;\n\n    public LegacyDataAdapter(LegacyDataSource source) => _source = source;\n\n    public string GetData() => _source.ReadText();\n}\n\nIDataProvider provider = new LegacyDataAdapter(new LegacyDataSource());\nConsole.WriteLine(provider.GetData());",
+      "codeLanguage": "csharp",
+      "orderIndex": 4
+    },
+    {
+      "title": "Поведенческие паттерны",
+      "contentMarkdown": "Поведенческие паттерны распределяют обязанности между объектами и определяют способы их взаимодействия.\n\n**Strategy** позволяет заменять алгоритм через общий контракт. **Observer** уведомляет подписчиков о событии. **Command** представляет действие отдельным объектом. **State** меняет поведение в зависимости от состояния. **Mediator** централизует взаимодействие между компонентами.\n\nНапример, стоимость доставки может рассчитываться разными алгоритмами. Вместо большого условного оператора можно создать стратегии обычной доставки, экспресс-доставки и самовывоза. Сервис оформления заказа будет работать с общим интерфейсом.\n\nЭти паттерны полезны, когда поведение меняется, зависит от состояния или должно подключаться независимо от вызывающего кода.",
+      "codeExample": "public interface IDeliveryStrategy\n{\n    decimal Calculate(decimal orderTotal);\n}\n\npublic class StandardDelivery : IDeliveryStrategy\n{\n    public decimal Calculate(decimal orderTotal) => 300m;\n}\n\npublic class ExpressDelivery : IDeliveryStrategy\n{\n    public decimal Calculate(decimal orderTotal) => 600m;\n}\n\npublic class DeliveryCalculator\n{\n    public decimal Calculate(decimal total, IDeliveryStrategy strategy) =>\n        strategy.Calculate(total);\n}\n\nvar calculator = new DeliveryCalculator();\ndecimal cost = calculator.Calculate(1500m, new ExpressDelivery());",
+      "codeLanguage": "csharp",
+      "orderIndex": 5
+    },
+    {
+      "title": "Паттерны в C# и .NET",
+      "contentMarkdown": "Многие паттерны уже встречаются в повседневной разработке .NET.\n\n- **Iterator** используется при переборе коллекций через `foreach` и `IEnumerable<T>`.\n- **Decorator** подходит для добавления логирования, кэширования или проверки доступа.\n- **Strategy** часто выражается через интерфейсы и внедрение зависимостей.\n- **Factory** применяется, когда создание зависит от параметров или конфигурации.\n- **Observer** встречается в событиях C#.\n- **Builder** используется в API с пошаговой настройкой объекта.\n\nВажно понимать идею, а не только запоминать название. Иногда делегат заменяет отдельный интерфейс стратегии, если алгоритм достаточно прост.",
+      "codeExample": "public class OrderService\n{\n    private readonly ILogger<OrderService> _logger;\n\n    public OrderService(ILogger<OrderService> logger) => _logger = logger;\n\n    public void CreateOrder(int orderId)\n    {\n        _logger.LogInformation(\"Создан заказ {OrderId}\", orderId);\n    }\n}\n\n// ILogger<T> — абстракция логирования,\n// обычно получаемая через DI-контейнер.",
+      "codeLanguage": "csharp",
+      "orderIndex": 6
+    },
+    {
+      "title": "Как выбрать паттерн",
+      "contentMarkdown": "Начинайте с описания проблемы. Что неудобно: создание объектов, несовместимость интерфейсов, изменение алгоритмов, сложные зависимости или взаимодействие множества компонентов?\n\nЗатем оцените, действительно ли паттерн решает задачу. Учитывайте количество новых типов, сложность отладки, вероятные изменения и размер проекта. Если решение добавляет больше сложности, чем устраняет, лучше оставить простой код.\n\nПаттерн проектирования обычно решает локальную задачу взаимодействия объектов или классов. Архитектурный паттерн задаёт более крупную организацию приложения или его частей.\n\nВ одном проекте подходы могут сочетаться: например, слоистая архитектура, DI для создания сервисов и Strategy для выбора бизнес-алгоритма.",
+      "codeExample": "public class PriceCalculator\n{\n    public decimal Calculate(decimal price, Func<decimal, decimal> discount)\n    {\n        return discount(price);\n    }\n}\n\nvar calculator = new PriceCalculator();\ndecimal regular = calculator.Calculate(1000m, price => price * 0.95m);\ndecimal premium = calculator.Calculate(1000m, price => price * 0.8m);",
+      "codeLanguage": "csharp",
+      "orderIndex": 7
+    },
+    {
+      "title": "Практика: расширяемая система оплаты",
+      "contentMarkdown": "Создайте систему оплаты, которую можно расширять без переписывания основного сервиса.\n\n**Требования:**\n1. Определите интерфейс `IPaymentMethod` с методом оплаты.\n2. Реализуйте оплату банковской картой и электронным кошельком.\n3. Создайте `PaymentService`, который получает способ оплаты через конструктор.\n4. Добавьте компонент для создания способа оплаты по настройке.\n5. Проверьте, что новый способ можно добавить отдельным классом.\n\n**Дополнительно:** используйте декоратор для логирования операций. Добавьте проверку суммы и обработку неизвестного способа оплаты.\n\n**Самопроверка:** к какой группе относится Strategy? Чем Factory отличается от обычного создания объекта? Для чего нужен Adapter? Почему не следует применять паттерн без конкретной причины?",
+      "codeExample": "public interface IPaymentMethod\n{\n    void Pay(decimal amount);\n}\n\npublic class CardPayment : IPaymentMethod\n{\n    public void Pay(decimal amount) => Console.WriteLine($\"Картой: {amount}\");\n}\n\npublic class WalletPayment : IPaymentMethod\n{\n    public void Pay(decimal amount) => Console.WriteLine($\"Кошельком: {amount}\");\n}\n\npublic static class PaymentFactory\n{\n    public static IPaymentMethod Create(string type) =>\n        type.ToLowerInvariant() switch\n        {\n            \"card\" => new CardPayment(),\n            \"wallet\" => new WalletPayment(),\n            _ => throw new ArgumentException(\"Способ оплаты не поддерживается.\")\n        };\n}\n\npublic class PaymentService\n{\n    private readonly IPaymentMethod _payment;\n\n    public PaymentService(IPaymentMethod payment) => _payment = payment;\n\n    public void Process(decimal amount)\n    {\n        if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));\n        _payment.Pay(amount);\n    }\n}\n\nvar payment = PaymentFactory.Create(\"card\");\nnew PaymentService(payment).Process(1200m);",
+      "codeLanguage": "csharp",
+      "orderIndex": 8
+    }
+  ]
+}

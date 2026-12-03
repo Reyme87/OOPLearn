@@ -1,0 +1,57 @@
+{
+  "categoryTitle": "Язык программирования C#",
+  "title": "Интерфейсы",
+  "description": "Контракты, реализация, полиморфизм, несколько интерфейсов, наследование, явная реализация и применение в архитектуре.",
+  "orderIndex": 10,
+  "estimatedMinutes": 75,
+  "sections": [
+    {
+      "title": "Зачем нужны интерфейсы",
+      "orderIndex": 1,
+      "contentMarkdown": "Интерфейс описывает набор возможностей, которые тип обязуется предоставить. Он задаёт контракт — методы, свойства и другие члены, — но обычно не определяет конкретный способ выполнения работы.\n\nПредставим отправку уведомлений по email и SMS. Если прикладной код зависит от конкретного класса, добавление нового способа доставки заставит менять потребителей. Если они зависят от `INotificationSender`, можно подставить любую реализацию этого контракта.\n\nИнтерфейс полезен, когда разным типам нужно предоставить общий способ взаимодействия, несмотря на разное внутреннее устройство.",
+      "codeExample": "public interface INotificationSender\n{\n    void Send(string recipient, string message);\n}\npublic class EmailSender : INotificationSender\n{\n    public void Send(string recipient, string message)\n        => Console.WriteLine($\"Email для {recipient}: {message}\");\n}"
+    },
+    {
+      "title": "Объявление и реализация",
+      "orderIndex": 2,
+      "contentMarkdown": "Имена интерфейсов по соглашению начинаются с `I`: `IRepository`, `ILogger`, `IDisposable`. Класс указывает интерфейс после двоеточия и реализует все обязательные члены. Если требуемый метод не реализован, конкретный класс не удовлетворяет контракту.\n\nОдин класс может реализовывать несколько интерфейсов. В контракт стоит включать только те операции, которые действительно нужны его потребителям. Интерфейс не должен автоматически повторять весь публичный API класса.",
+      "codeExample": "public interface IReportGenerator\n{\n    string Generate();\n}\npublic class SalesReportGenerator : IReportGenerator\n{\n    public string Generate() => \"Отчёт по продажам\";\n}\nIReportGenerator generator = new SalesReportGenerator();\nConsole.WriteLine(generator.Generate());"
+    },
+    {
+      "title": "Полиморфизм через интерфейсы",
+      "orderIndex": 3,
+      "contentMarkdown": "Переменная интерфейсного типа может ссылаться на объект любого класса, реализующего этот интерфейс. Вызов метода через интерфейс выполнит реализацию конкретного объекта.\n\nМетоду `Notify` достаточно знать, что переданный объект поддерживает `Send`. Ему не нужно проверять, email это или SMS. Новый способ доставки добавляется отдельным классом, а общий алгоритм остаётся прежним.\n\nИнтерфейс не создаёт экземпляр автоматически: конкретный объект всё равно должен быть создан и передан коду.",
+      "codeExample": "public class SmsSender : INotificationSender\n{\n    public void Send(string recipient, string message)\n        => Console.WriteLine($\"SMS для {recipient}: {message}\");\n}\nstatic void Notify(INotificationSender sender)\n    => sender.Send(\"user@example.com\", \"Заказ готов\");\nNotify(new EmailSender());\nNotify(new SmsSender());"
+    },
+    {
+      "title": "Несколько интерфейсов и наследование",
+      "orderIndex": 4,
+      "contentMarkdown": "Класс может реализовать несколько независимых контрактов, например `IPrintable` и `ISavable`. Это позволяет потребителю зависеть только от нужной возможности. Интерфейс также может наследовать другие интерфейсы; реализующий его класс должен выполнить требования всех унаследованных контрактов.\n\nНаследование интерфейсов выражает отношение «этот контракт включает другой». Не объединяйте несвязанные обязанности только ради сокращения кода. Небольшие специализированные интерфейсы проще реализовывать и тестировать.",
+      "codeExample": "public interface IPrintable { void Print(); }\npublic interface ISavable { void Save(string path); }\npublic interface IDocument : IPrintable, ISavable\n{\n    string Title { get; }\n}"
+    },
+    {
+      "title": "Явная реализация интерфейса",
+      "orderIndex": 5,
+      "contentMarkdown": "Обычно члены интерфейса реализуются публичными методами класса. При явной реализации член указывается с именем интерфейса и доступен через переменную интерфейсного типа. Это полезно, если два интерфейса содержат одинаковые имена методов, но классу нужно разное поведение для каждого контракта.\n\nЯвную реализацию не стоит использовать без причины: если потребителям постоянно приходится приводить объект к интерфейсу, API становится менее удобным.",
+      "codeExample": "interface IEnglishGreeting { void Greet(); }\ninterface IRussianGreeting { void Greet(); }\nclass Greeter : IEnglishGreeting, IRussianGreeting\n{\n    void IEnglishGreeting.Greet() => Console.WriteLine(\"Hello\");\n    void IRussianGreeting.Greet() => Console.WriteLine(\"Привет\");\n}\nvar g = new Greeter();\n((IEnglishGreeting)g).Greet();\n((IRussianGreeting)g).Greet();"
+    },
+    {
+      "title": "Интерфейсы и Dependency Injection",
+      "orderIndex": 6,
+      "contentMarkdown": "Интерфейсы помогают отделить бизнес-логику от инфраструктуры. Например, сервису заказа нужно сохранить данные, но ему не обязательно знать, используется ли PostgreSQL или другой способ хранения. Он зависит от `IOrderRepository`, а конкретная реализация передаётся извне через конструктор.\n\nТакой способ передачи называется Dependency Injection (внедрение зависимостей). В ASP.NET Core интерфейс связывают с реализацией в DI-контейнере, указывая время жизни: `Transient`, `Scoped` или `Singleton`.\n\nИнтерфейс и DI — не одно и то же: интерфейс задаёт контракт, а DI отвечает за передачу экземпляра.",
+      "codeExample": "public interface IOrderRepository\n{\n    Task SaveAsync(Order order);\n}\npublic class OrderService\n{\n    private readonly IOrderRepository _repository;\n    public OrderService(IOrderRepository repository)\n        => _repository = repository;\n    public Task CreateAsync(Order order)\n        => _repository.SaveAsync(order);\n}\n// services.AddScoped<IOrderRepository, SqlOrderRepository>();"
+    },
+    {
+      "title": "Ошибки проектирования интерфейсов",
+      "orderIndex": 7,
+      "contentMarkdown": "Не создавайте интерфейс для каждого класса автоматически. Он полезен, если задаёт значимую границу, позволяет заменить реализацию или упрощает тестирование. Если интерфейс лишь повторяет единственный класс и нигде не даёт преимуществ, он может усложнить проект.\n\nИзбегайте слишком больших интерфейсов. Если потребителям нужны разные наборы методов, разделите контракт. Не помещайте в интерфейс детали реализации вроде SQL-запросов. Компилятор проверит наличие членов, но не гарантирует, что реализация действительно соблюдает смысл контракта — это проверяют тестами.",
+      "codeExample": "public interface IReadable { string Read(); }\npublic interface IWritable { void Write(string content); }\nstatic void Display(IReadable source)\n{\n    Console.WriteLine(source.Read());\n}"
+    },
+    {
+      "title": "Практика: система уведомлений",
+      "orderIndex": 8,
+      "contentMarkdown": "Создайте `INotificationSender` с методом отправки сообщения. Реализуйте `EmailSender` и `SmsSender`. Затем создайте `NotificationService`, который принимает интерфейс через конструктор и отправляет приветствие, не зная конкретного канала.\n\nПроверьте сервис с обеими реализациями. Дополнительно добавьте третий канал, отдельный интерфейс для отправки вложений и пример явной реализации двух интерфейсов с одинаковым методом. Объясните, почему сервису лучше зависеть от контракта, а не от конкретного отправителя.",
+      "codeExample": "public class NotificationService\n{\n    private readonly INotificationSender _sender;\n    public NotificationService(INotificationSender sender)\n        => _sender = sender;\n    public void SendWelcome(string recipient)\n        => _sender.Send(recipient, \"Добро пожаловать!\");\n}\nvar service = new NotificationService(new EmailSender());\nservice.SendWelcome(\"user@example.com\");"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Основы ООП",
+  "title": "Полиморфизм",
+  "description": "Изучите, как полиморфизм позволяет работать с объектами разных типов через общий базовый тип или контракт. Разберите динамическое связывание, полиморфные коллекции, интерфейсы, перегрузку и типичные ошибки.",
+  "orderIndex": 3,
+  "estimatedMinutes": 70,
+  "sections": [
+    {
+      "title": "Что такое полиморфизм",
+      "contentMarkdown": "Полиморфизм — принцип ООП, позволяющий обращаться к объектам разных конкретных типов через общий тип и получать поведение, соответствующее фактическому типу объекта. Одна и та же операция может выполняться по-разному в зависимости от объекта.\n\nПредставим систему уведомлений: приложение отправляет сообщения по email, SMS или push. Если центральный код содержит отдельный `if` для каждого класса, добавление нового канала заставляет менять этот код. Вместо этого можно определить общий контракт `Send`, а каждый конкретный тип реализует свой способ отправки.\n\nВызывающий код знает, что объект умеет отправлять уведомление, но не обязан знать детали способа отправки. Это уменьшает связанность частей приложения и облегчает расширение системы.\n\nПолиморфизм часто строится на виртуальных методах базового класса или на интерфейсах. Важно, чтобы общий тип задавал осмысленную операцию, которую поддерживают все его реализации.",
+      "codeExample": "public class Notification\n{\n    public virtual void Send() =>\n        Console.WriteLine(\"Общее уведомление\");\n}\n\npublic class EmailNotification : Notification\n{\n    public override void Send() =>\n        Console.WriteLine(\"Отправка email\");\n}\n\npublic class SmsNotification : Notification\n{\n    public override void Send() =>\n        Console.WriteLine(\"Отправка SMS\");\n}\n\nvoid SendNotification(Notification item) => item.Send();\n\nSendNotification(new EmailNotification());\nSendNotification(new SmsNotification());",
+      "codeLanguage": "csharp",
+      "orderIndex": 1
+    },
+    {
+      "title": "Тип переменной и фактический тип объекта",
+      "contentMarkdown": "При полиморфизме важно различать тип переменной и фактический тип объекта. Переменная может иметь тип `Notification`, но хранить ссылку на экземпляр `EmailNotification`.\n\nТип переменной определяет, к каким членам можно обращаться в коде. Фактический тип объекта определяет, какая переопределённая реализация виртуального метода будет выполнена во время работы программы.\n\nКогда виртуальный метод вызывается через базовую ссылку, среда выполнения выбирает наиболее конкретное переопределение для фактического типа объекта. Это называется динамическим связыванием.\n\nДля невиртуальных методов такого выбора нет. Если производный класс объявляет одноимённый метод с `new`, он скрывает базовый член, но не переопределяет его полиморфно. Поэтому для обычного объектного полиморфизма используют `virtual`/`override` или интерфейсы.",
+      "codeExample": "public class Animal\n{\n    public virtual void MakeSound() =>\n        Console.WriteLine(\"Неизвестный звук\");\n}\n\npublic class Dog : Animal\n{\n    public override void MakeSound() =>\n        Console.WriteLine(\"Гав!\");\n}\n\nAnimal animal = new Dog();\nanimal.MakeSound(); // Гав!",
+      "codeLanguage": "csharp",
+      "orderIndex": 2
+    },
+    {
+      "title": "Полиморфные коллекции",
+      "contentMarkdown": "Полиморфизм позволяет хранить объекты разных производных классов в одной коллекции базового типа. Например, `List<Notification>` может содержать email- и SMS-уведомления.\n\nПри обходе списка вызывается один и тот же метод `Send`, но фактическое поведение зависит от типа каждого объекта. Циклу не нужно знать все разновидности уведомлений.\n\nЭто удобно при расширении: можно добавить новый класс `PushNotification`, и общий алгоритм отправки останется прежним. Новый тип должен лишь соответствовать базовому контракту.\n\nЕсли же внутри цикла приходится постоянно писать `if (item is EmailNotification)` или `switch` по конкретным классам, стоит проверить, можно ли выразить различия виртуальным методом или интерфейсом. Проверки типов бывают оправданны, но не должны заменять полиморфизм там, где он естественен.",
+      "codeExample": "public class Notification\n{\n    public virtual void Send() { }\n}\n\npublic class EmailNotification : Notification\n{\n    public override void Send() => Console.WriteLine(\"Email отправлен\");\n}\n\npublic class PushNotification : Notification\n{\n    public override void Send() => Console.WriteLine(\"Push отправлен\");\n}\n\nList<Notification> items = new()\n{\n    new EmailNotification(),\n    new PushNotification()\n};\n\nforeach (Notification item in items)\n    item.Send();",
+      "codeLanguage": "csharp",
+      "orderIndex": 3
+    },
+    {
+      "title": "Полиморфизм через интерфейсы",
+      "contentMarkdown": "Для полиморфизма не обязательно иметь общий базовый класс. Интерфейс задаёт контракт, который могут реализовывать классы из разных иерархий.\n\nНапример, файловое и database-хранилище не обязаны быть разновидностями одного предметного объекта. Но оба могут реализовать `IDataStorage` с методом `Save`. Сервис, которому нужно сохранить данные, принимает интерфейс и не зависит от конкретного хранилища.\n\nКласс в C# может реализовывать несколько интерфейсов. Это позволяет одному объекту поддерживать разные контракты без построения сложной цепочки наследования.\n\nТакой подход помогает тестировать код: вместо настоящего хранилища можно передать тестовую реализацию интерфейса. Это один из практических способов ослабить зависимость между компонентами.",
+      "codeExample": "public interface IDataStorage\n{\n    void Save(string data);\n}\n\npublic class FileStorage : IDataStorage\n{\n    public void Save(string data) =>\n        Console.WriteLine($\"Файл: {data}\");\n}\n\npublic class DatabaseStorage : IDataStorage\n{\n    public void Save(string data) =>\n        Console.WriteLine($\"БД: {data}\");\n}\n\npublic class ReportService\n{\n    private readonly IDataStorage _storage;\n\n    public ReportService(IDataStorage storage) => _storage = storage;\n\n    public void SaveReport(string report) => _storage.Save(report);\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 4
+    },
+    {
+      "title": "Перегрузка и переопределение",
+      "contentMarkdown": "Перегрузка и переопределение — разные механизмы.\n\n**Перегрузка**: несколько методов имеют одинаковое имя, но разные параметры. Компилятор выбирает подходящую сигнатуру по аргументам вызова. Это позволяет предоставить удобные варианты одной операции.\n\n**Переопределение**: производный класс меняет реализацию виртуального метода базового класса. При вызове через базовый тип нужная реализация выбирается во время выполнения по фактическому типу объекта.\n\nСуществует также сокрытие метода с помощью `new`. Это не переопределение: одноимённый член производного класса скрывает базовый, а выбор невиртуального метода зависит от типа ссылки.\n\nИтак, перегрузка решает задачу разных наборов входных параметров, переопределение — задачу разного поведения объектов, соответствующих общему базовому контракту.",
+      "codeExample": "public class Printer\n{\n    public void Print(string value) => Console.WriteLine(value);\n    public void Print(int value) => Console.WriteLine(value);\n\n    public virtual void PrintHeader() =>\n        Console.WriteLine(\"Общий заголовок\");\n}\n\npublic class ColorPrinter : Printer\n{\n    public override void PrintHeader() =>\n        Console.WriteLine(\"Цветной заголовок\");\n}\n\nvar printer = new ColorPrinter();\nprinter.Print(\"Текст\");\nprinter.Print(42);\nprinter.PrintHeader();",
+      "codeLanguage": "csharp",
+      "orderIndex": 5
+    },
+    {
+      "title": "Преимущества и ограничения полиморфизма",
+      "contentMarkdown": "Полиморфизм помогает расширять систему без постоянного изменения кода, который использует общий контракт. Например, расчёт доставки может выполняться разными алгоритмами: курьерская доставка, пункт выдачи или международная отправка. Сервис оформления заказа вызывает одну операцию, а конкретная реализация отвечает за расчёт.\n\nНо не для каждой вариации нужен интерфейс или иерархия. Если различие сводится к одному параметру, может быть достаточно обычного метода с параметрами или конфигурации.\n\nПлохой контракт заставляет часть реализаций поддерживать ненужные операции или выбрасывать исключения почти при каждом вызове. Тогда интерфейс или базовый класс стоит разделить или пересмотреть.\n\nПолиморфизм также не выбирает объект автоматически. Приложение должно получить нужную реализацию — например, из конфигурации, фабрики или контейнера внедрения зависимостей. Полиморфизм определяет, как использовать полученный объект через общий контракт.",
+      "codeExample": "public interface IDeliveryCalculator\n{\n    decimal Calculate(decimal orderTotal);\n}\n\npublic class CourierDelivery : IDeliveryCalculator\n{\n    public decimal Calculate(decimal orderTotal) => 500m;\n}\n\npublic class FreeDelivery : IDeliveryCalculator\n{\n    public decimal Calculate(decimal orderTotal) =>\n        orderTotal >= 5000m ? 0m : 300m;\n}\n\npublic class CheckoutService\n{\n    public decimal GetDeliveryPrice(\n        IDeliveryCalculator calculator, decimal total) =>\n        calculator.Calculate(total);\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 6
+    },
+    {
+      "title": "Типичные ошибки",
+      "contentMarkdown": "**Забыли `virtual`.** Метод базового класса без `virtual` нельзя переопределить через `override`.\n\n**Путают тип ссылки и тип объекта.** Базовая переменная может ссылаться на производный объект. Для виртуального метода важен фактический тип.\n\n**Заменяют полиморфизм длинным `switch`.** Если каждый новый тип требует менять центральный алгоритм, возможно, общее действие стоит выразить контрактом.\n\n**Создают слишком общий базовый тип.** Если его операции не имеют смысла для части наследников, контракт неудачен.\n\n**Нарушают смысл базового метода.** Наследник должен сохранять ожидания, которые задаёт базовый контракт.\n\n**Считают интерфейс реализацией.** Интерфейс описывает доступные операции, но для выполнения нужен объект класса, который этот интерфейс реализует.\n\nПолезная проверка: попробуйте написать алгоритм, который знает только интерфейс или базовый тип. Если он решает задачу без проверок конкретных классов, контракт, вероятно, выбран удачно.",
+      "codeExample": "public interface IExporter\n{\n    string Export(string content);\n}\n\npublic class JsonExporter : IExporter\n{\n    public string Export(string content) =>\n        $\"{{\\\"content\\\":\\\"{content}\\\"}}\";\n}\n\npublic class TextExporter : IExporter\n{\n    public string Export(string content) => content;\n}\n\npublic class ExportService\n{\n    public void Run(IExporter exporter, string content)\n    {\n        Console.WriteLine(exporter.Export(content));\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 7
+    },
+    {
+      "title": "Практика: способы оплаты",
+      "contentMarkdown": "Создайте подсистему оплаты с несколькими реализациями общего контракта.\n\n**Требования:**\n1. Объявите `IPaymentMethod` с методом `Pay(decimal amount)`.\n2. Реализуйте `CardPayment`, `CashPayment` и `OnlineWalletPayment`.\n3. Создайте `CheckoutService`, который принимает `IPaymentMethod` и вызывает оплату.\n4. Проверьте все способы оплаты, не меняя код сервиса при добавлении нового типа.\n\n**Дополнительно:** добавьте комиссию, ограничение максимальной суммы и четвёртую реализацию. Создайте тестовый способ оплаты, который записывает суммы в список, не обращаясь к настоящей платёжной системе.\n\n**Самопроверка:** что такое полиморфизм? Чем тип переменной отличается от фактического типа объекта? Как работает динамическое связывание? Чем перегрузка отличается от переопределения? Почему сервису удобнее зависеть от интерфейса?",
+      "codeExample": "public interface IPaymentMethod\n{\n    void Pay(decimal amount);\n}\n\npublic class CardPayment : IPaymentMethod\n{\n    public void Pay(decimal amount) =>\n        Console.WriteLine($\"Оплата картой: {amount}\");\n}\n\npublic class CashPayment : IPaymentMethod\n{\n    public void Pay(decimal amount) =>\n        Console.WriteLine($\"Оплата наличными: {amount}\");\n}\n\npublic class CheckoutService\n{\n    public void Checkout(IPaymentMethod method, decimal amount)\n    {\n        if (amount <= 0)\n            throw new ArgumentOutOfRangeException(nameof(amount));\n\n        method.Pay(amount);\n    }\n}\n\nvar checkout = new CheckoutService();\ncheckout.Checkout(new CardPayment(), 1500m);\ncheckout.Checkout(new CashPayment(), 700m);",
+      "codeLanguage": "csharp",
+      "orderIndex": 8
+    }
+  ]
+}

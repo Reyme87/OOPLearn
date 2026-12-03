@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Основы ООП",
+  "title": "Обобщённые типы",
+  "description": "Изучите generics в C#: обобщённые классы, методы и интерфейсы, параметры типа, ограничения where, типобезопасные коллекции и практическое создание обобщённого хранилища.",
+  "orderIndex": 6,
+  "estimatedMinutes": 70,
+  "sections": [
+    {
+      "title": "Зачем нужны обобщения",
+      "contentMarkdown": "Обобщения (generics) позволяют создавать классы и методы, которые работают с разными типами, сохраняя проверку типов на этапе компиляции. Вместо отдельного класса для чисел, строк и других значений можно написать одну универсальную конструкцию.\n\nБез generics часто используют `object`. Это позволяет хранить любые значения, но при чтении приходится приводить тип вручную. Ошибка может обнаружиться только во время выполнения, а для значимых типов могут возникать лишние операции упаковки и распаковки.\n\nОбобщённый тип принимает параметр типа, например `T`. При использовании указывают конкретный тип: `Box<int>` или `Box<string>`. Компилятор проверяет, что операции с этим типом корректны.",
+      "codeExample": "public class Box<T>\n{\n    public T Value { get; set; }\n\n    public Box(T value) => Value = value;\n}\n\nvar numberBox = new Box<int>(42);\nvar textBox = new Box<string>(\"Привет\");\n\nConsole.WriteLine(numberBox.Value);\nConsole.WriteLine(textBox.Value);",
+      "codeLanguage": "csharp",
+      "orderIndex": 1
+    },
+    {
+      "title": "Параметры типа",
+      "contentMarkdown": "`T` — распространённое имя параметра типа, но это не ключевое слово. Можно использовать более понятные имена: `TKey`, `TValue`, `TItem` или `TResult`. Название помогает показать назначение параметра.\n\nПараметр типа используется в свойствах, полях, параметрах методов и возвращаемых значениях. Обобщённый класс может принимать несколько параметров. Например, пара значений может иметь типы `int` и `string`, а словарь связывает ключ одного типа со значением другого.\n\nКогда создаётся `Pair<int, string>`, компилятор знает конкретные типы обоих элементов. Благодаря этому не требуется вручную приводить значения из `object`.",
+      "codeExample": "public class Pair<TFirst, TSecond>\n{\n    public TFirst First { get; }\n    public TSecond Second { get; }\n\n    public Pair(TFirst first, TSecond second)\n    {\n        First = first;\n        Second = second;\n    }\n}\n\nvar pair = new Pair<int, string>(7, \"Седьмой\");\nConsole.WriteLine($\"{pair.First}: {pair.Second}\");",
+      "codeLanguage": "csharp",
+      "orderIndex": 2
+    },
+    {
+      "title": "Обобщённые методы",
+      "contentMarkdown": "Обобщённым может быть отдельный метод, даже если его класс не является обобщённым. Параметр типа указывается после имени метода и может использоваться в параметрах и возвращаемом значении.\n\nКомпилятор часто определяет тип автоматически по аргументам. Поэтому вызов `PrintValue(10)` обычно можно написать без явного `PrintValue<int>(10)`. Явное указание типа тоже допустимо.\n\nОбобщённые методы удобны для алгоритмов, не зависящих от конкретного типа: обмена значений, поиска, преобразования или обработки элементов. Если метод использует только операции, доступные любому типу, дополнительные ограничения ему не нужны.",
+      "codeExample": "public static class Helpers\n{\n    public static void PrintValue<T>(T value) =>\n        Console.WriteLine(value);\n\n    public static void Swap<T>(ref T first, ref T second)\n    {\n        (first, second) = (second, first);\n    }\n}\n\nHelpers.PrintValue(100);\nHelpers.PrintValue(\"Текст\");\n\nint a = 10, b = 20;\nHelpers.Swap(ref a, ref b);",
+      "codeLanguage": "csharp",
+      "orderIndex": 3
+    },
+    {
+      "title": "Обобщённые интерфейсы",
+      "contentMarkdown": "Интерфейс может иметь параметр типа. Это позволяет описать контракт, работающий с элементами конкретного типа, без перехода к `object`.\n\nНапример, `IRepository<T>` может определять операции добавления и получения сущностей. Реализация для пользователей будет работать с `IRepository<User>`, а реализация для заказов — с `IRepository<Order>`.\n\nОбобщённые интерфейсы помогают отделять контракт от реализации. Код, которому нужен репозиторий пользователей, работает с типизированным интерфейсом и не обязан знать, хранит ли реализация данные в памяти, файле или базе данных.\n\nВ стандартной библиотеке .NET используются `IEnumerable<T>`, `ICollection<T>` и `IList<T>`. Они описывают распространённые способы работы с последовательностями и коллекциями.",
+      "codeExample": "public interface IRepository<T>\n{\n    void Add(T item);\n    T? GetById(int id);\n}\n\npublic class User\n{\n    public int Id { get; set; }\n    public string Name { get; set; } = string.Empty;\n}\n\npublic class UserRepository : IRepository<User>\n{\n    private readonly List<User> _users = new();\n\n    public void Add(User item) => _users.Add(item);\n\n    public User? GetById(int id) =>\n        _users.FirstOrDefault(user => user.Id == id);\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 4
+    },
+    {
+      "title": "Ограничения типов where",
+      "contentMarkdown": "Иногда обобщённому коду нужны определённые возможности параметра типа. Например, хранилищу нужно обращаться к идентификатору сущности. Но компилятор не может предполагать, что у любого `T` есть свойство `Id`.\n\nОграничения `where` сообщают компилятору, какие типы можно подставлять и какие члены доступны внутри обобщённого кода. Частые варианты: `where T : class` — ссылочный тип; `where T : struct` — тип-значение; `where T : notnull` — не-null тип; `where T : new()` — публичный конструктор без параметров; `where T : IEntity` — реализация интерфейса.\n\nОграничения следует добавлять только тогда, когда они действительно нужны алгоритму. Они делают контракт точнее, но избыточные требования ограничивают повторное использование класса или метода.",
+      "codeExample": "public interface IEntity\n{\n    int Id { get; }\n}\n\npublic class EntityStore<T> where T : IEntity\n{\n    private readonly List<T> _items = new();\n\n    public void Add(T item) => _items.Add(item);\n\n    public T? Find(int id) =>\n        _items.FirstOrDefault(item => item.Id == id);\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 5
+    },
+    {
+      "title": "Обобщённые коллекции .NET",
+      "contentMarkdown": "Generics активно используются в стандартной библиотеке .NET. `List<T>` хранит последовательность элементов одного типа, `Dictionary<TKey, TValue>` связывает ключи со значениями, `Queue<T>` реализует очередь, а `Stack<T>` — стек.\n\nКомпилятор проверяет типы элементов. В `List<int>` нельзя добавить строку, а из `Dictionary<int, User>` по ключу получается значение типа `User`. Не нужно приводить `object` к ожидаемому классу после каждого извлечения.\n\nКоллекцию выбирают по характеру задачи: список — для последовательности и доступа по индексу; словарь — для поиска по ключу; очередь — для обработки в порядке поступления; стек — для принципа «последним пришёл — первым вышел».",
+      "codeExample": "List<string> names = new() { \"Анна\", \"Иван\" };\nnames.Add(\"Мария\");\n\nDictionary<int, string> users = new()\n{\n    [1] = \"Анна\",\n    [2] = \"Иван\"\n};\n\nQueue<string> tasks = new();\ntasks.Enqueue(\"Задача 1\");\ntasks.Enqueue(\"Задача 2\");\n\nstring nextTask = tasks.Dequeue();\nConsole.WriteLine(users[1]);\nConsole.WriteLine(nextTask);",
+      "codeLanguage": "csharp",
+      "orderIndex": 6
+    },
+    {
+      "title": "Типобезопасность и рекомендации",
+      "contentMarkdown": "Основное преимущество generics — типобезопасность. Если коллекция объявлена как `List<int>`, компилятор не позволит добавить туда строку. Код становится понятнее, а ошибки несоответствия типов обнаруживаются до запуска программы.\n\nОбобщения также позволяют повторно использовать алгоритмы и структуры данных. Но не нужно делать обобщённым каждый класс. Если компонент работает только с одной конкретной сущностью и не предполагает повторного использования, обычный класс может быть проще.\n\nПри проектировании спросите себя: одинаков ли алгоритм для разных типов? Какие операции ему нужны? Можно ли выразить эти операции через интерфейсное ограничение? Не стоит без необходимости использовать `object` внутри обобщённого решения — это лишает его части преимуществ.",
+      "codeExample": "public class Result<T>\n{\n    public bool IsSuccess { get; }\n    public T? Value { get; }\n    public string? Error { get; }\n\n    private Result(bool success, T? value, string? error)\n    {\n        IsSuccess = success;\n        Value = value;\n        Error = error;\n    }\n\n    public static Result<T> Success(T value) =>\n        new(true, value, null);\n\n    public static Result<T> Failure(string error) =>\n        new(false, default, error);\n}\n\nvar result = Result<int>.Success(25);",
+      "codeLanguage": "csharp",
+      "orderIndex": 7
+    },
+    {
+      "title": "Практика: обобщённое хранилище",
+      "contentMarkdown": "Создайте `Repository<T>`, которое хранит объекты разных типов.\n\n**Требования:**\n1. Используйте внутри `List<T>`.\n2. Реализуйте `Add`, `GetAll` и `Find`.\n3. Метод `Find` принимает `Func<T, bool>` и возвращает первый подходящий элемент.\n4. Проверьте решение на типах `User` и `Product`.\n\n**Дополнительно:** создайте `IIdentifiable` с идентификатором и ограничьте `Repository<T>` этим интерфейсом. Добавьте поиск по ID и запрет повторного добавления одинакового идентификатора.\n\n**Самопроверка:** что означает `T`? Чем обобщённый класс отличается от метода? Для чего нужны `where`-ограничения? Какие преимущества даёт `List<T>` по сравнению с коллекцией `object`?",
+      "codeExample": "public interface IIdentifiable\n{\n    int Id { get; }\n}\n\npublic class Repository<T> where T : IIdentifiable\n{\n    private readonly List<T> _items = new();\n\n    public void Add(T item)\n    {\n        if (_items.Any(x => x.Id == item.Id))\n            throw new InvalidOperationException(\"ID уже существует.\");\n\n        _items.Add(item);\n    }\n\n    public IReadOnlyList<T> GetAll() => _items;\n\n    public T? Find(Func<T, bool> predicate) =>\n        _items.FirstOrDefault(predicate);\n\n    public T? FindById(int id) =>\n        _items.FirstOrDefault(x => x.Id == id);\n}\n\npublic class User : IIdentifiable\n{\n    public int Id { get; init; }\n    public string Name { get; init; } = string.Empty;\n}\n\nvar repository = new Repository<User>();\nrepository.Add(new User { Id = 1, Name = \"Анна\" });\nConsole.WriteLine(repository.FindById(1)?.Name);",
+      "codeLanguage": "csharp",
+      "orderIndex": 8
+    }
+  ]
+}

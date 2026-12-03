@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Паттерны",
+  "title": "Виды архитектурных паттернов",
+  "description": "Изучите распространённые способы организации программных систем: монолитную и слоистую архитектуру, клиент-сервер, MVC, микросервисы, событийно-ориентированный подход и CQRS. Разберите назначение, преимущества, ограничения и области применения каждого варианта.",
+  "orderIndex": 2,
+  "estimatedMinutes": 85,
+  "sections": [
+    {
+      "title": "Что такое архитектурный паттерн",
+      "contentMarkdown": "**Архитектурный паттерн** — типовое решение на уровне организации приложения или системы. Он описывает крупные компоненты, их ответственность и способы взаимодействия.\n\nПаттерн проектирования помогает решить локальную задачу внутри кода, а архитектурный паттерн влияет на устройство приложения в целом: где находится бизнес-логика, как компоненты обмениваются данными, как система масштабируется и развёртывается.\n\nАрхитектура влияет на разработку, тестирование, сопровождение и стоимость эксплуатации. Универсально лучшего варианта нет: небольшому приложению может быть достаточно монолита, а большой системе с независимыми командами могут подойти микросервисы.",
+      "codeExample": "public class LessonController\n{\n    private readonly LessonService _service;\n\n    public LessonController(LessonService service) => _service = service;\n\n    public LessonDto GetLesson(int id) => _service.GetById(id);\n}\n\npublic class LessonService\n{\n    public LessonDto GetById(int id) => new(id, \"Инкапсуляция\");\n}\n\npublic record LessonDto(int Id, string Title);",
+      "codeLanguage": "csharp",
+      "orderIndex": 1
+    },
+    {
+      "title": "Монолитная архитектура",
+      "contentMarkdown": "В монолитном приложении основная функциональность собирается и развёртывается как единое приложение. Это не означает отсутствие внутреннего разделения: монолит может иметь модули, слои и чёткие границы ответственности.\n\nПреимущества — простой запуск, отладка и развёртывание, а также возможность выполнять операции внутри одного процесса без сетевого взаимодействия. Для небольших и средних систем это часто рациональный выбор.\n\nСложности могут появиться при росте приложения: компоненты тесно связываются, сборка и выпуск становятся тяжелее, а масштабировать приходится всё приложение. Но это не означает, что любой монолит нужно немедленно разделять на сервисы.",
+      "codeExample": "public class LessonModule\n{\n    public void PublishLesson(int id) =>\n        Console.WriteLine($\"Урок {id} опубликован\");\n}\n\npublic class UserModule\n{\n    public void RegisterUser(string email) =>\n        Console.WriteLine($\"Зарегистрирован {email}\");\n}\n\npublic class Application\n{\n    public LessonModule Lessons { get; } = new();\n    public UserModule Users { get; } = new();\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 2
+    },
+    {
+      "title": "Слоистая архитектура",
+      "contentMarkdown": "Слоистая архитектура разделяет приложение на уровни с разными обязанностями. Типичный вариант включает Presentation (представление), Application или Business Logic (сценарии и правила), Domain (предметная модель) и Infrastructure (база данных, файловая система, внешние сервисы).\n\nВнешний слой принимает запросы и передаёт управление внутрь. Бизнес-логика не должна зависеть от деталей интерфейса или конкретного способа хранения данных. Это позволяет менять базу данных или пользовательский интерфейс с меньшим влиянием на предметную логику.\n\nВажно следить за направлением зависимостей. Если доменная модель напрямую использует конкретный ORM или веб-фреймворк, разделение теряет часть смысла. Слоистая архитектура удобна для приложений с понятными границами ответственности.",
+      "codeExample": "public class Course\n{\n    public int Id { get; private set; }\n    public string Title { get; private set; }\n\n    public Course(int id, string title)\n    {\n        Id = id;\n        Title = title;\n    }\n}\n\npublic interface ICourseRepository\n{\n    Course? GetById(int id);\n}\n\npublic class GetCourseService\n{\n    private readonly ICourseRepository _repository;\n\n    public GetCourseService(ICourseRepository repository) =>\n        _repository = repository;\n\n    public Course? Execute(int id) => _repository.GetById(id);\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 3
+    },
+    {
+      "title": "Клиент-серверная архитектура",
+      "contentMarkdown": "В клиент-серверной архитектуре клиент отправляет запросы, а сервер предоставляет данные или выполняет операции. Клиентом может быть браузер, мобильное приложение или другая программа.\n\nКлиент и сервер могут находиться на разных устройствах и взаимодействовать через сеть. Для обмена данными используют HTTP и REST, gRPC, WebSocket и другие протоколы.\n\nТакое разделение позволяет иметь несколько типов клиентов для одного серверного API. При этом нужно учитывать сетевые задержки, ошибки соединения, безопасность, версионирование контрактов и проверку входных данных. Клиент не должен считаться доверенной стороной.",
+      "codeExample": "var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\n\napp.MapGet(\"/api/lessons/{id:int}\", (int id) =>\n{\n    return Results.Ok(new { Id = id, Title = \"Инкапсуляция\" });\n});\n\napp.Run();\n\n// Клиент отправляет HTTP GET-запрос:\n// GET /api/lessons/1",
+      "codeLanguage": "csharp",
+      "orderIndex": 4
+    },
+    {
+      "title": "MVC: Model–View–Controller",
+      "contentMarkdown": "MVC разделяет приложение на три роли. **Model** представляет данные и логику предметной области. **View** отвечает за отображение информации пользователю. **Controller** принимает действия пользователя, взаимодействует с моделью и выбирает результат для отображения.\n\nТакое разделение помогает не смешивать обработку запросов, работу с данными и представление. MVC широко применяется в веб-разработке, в том числе в ASP.NET Core MVC.\n\nMVC подходит не для каждого приложения. API без серверного HTML-представления может использовать контроллеры, но не иметь классических View. Во frontend также встречаются другие подходы, например компонентная архитектура и MVVM.",
+      "codeExample": "public class LessonsController : Controller\n{\n    private readonly ILessonService _lessons;\n\n    public LessonsController(ILessonService lessons) => _lessons = lessons;\n\n    public IActionResult Details(int id)\n    {\n        var lesson = _lessons.GetById(id);\n        if (lesson is null) return NotFound();\n        return View(lesson);\n    }\n}\n\npublic interface ILessonService\n{\n    LessonViewModel? GetById(int id);\n}\n\npublic record LessonViewModel(int Id, string Title);",
+      "codeLanguage": "csharp",
+      "orderIndex": 5
+    },
+    {
+      "title": "Микросервисная архитектура",
+      "contentMarkdown": "Микросервисная архитектура делит систему на небольшие автономные сервисы, каждый из которых отвечает за отдельную область функциональности. Сервисы могут иметь собственные базы данных, независимо развёртываться и взаимодействовать через сетевые контракты.\n\nПреимущества — независимое развитие компонентов, возможность масштабировать отдельные части и выбирать подходящие технологии. Но микросервисы добавляют распределённую сложность: сетевые сбои, задержки, согласованность данных, мониторинг, трассировку запросов, версионирование API и развёртывание нескольких компонентов.\n\nНе следует выбирать микросервисы только потому, что они кажутся современнее монолита. Для небольшой команды и тесно связанных сценариев модульный монолит может быть проще и дешевле. Микросервисы оправданы, когда независимое развитие и эксплуатация сервисов действительно дают пользу.",
+      "codeExample": "// Пример контракта gRPC в файле .proto:\nsyntax = \"proto3\";\n\nservice LessonService {\n    rpc GetLesson (GetLessonRequest) returns (LessonResponse);\n}\n\nmessage GetLessonRequest {\n    int32 id = 1;\n}\n\nmessage LessonResponse {\n    int32 id = 1;\n    string title = 2;\n}\n\n// Другой сервис обращается к LessonService\n// по сетевому контракту, а не вызывает его классы напрямую.",
+      "codeLanguage": "csharp",
+      "orderIndex": 6
+    },
+    {
+      "title": "Событийная архитектура и CQRS",
+      "contentMarkdown": "В событийно-ориентированной архитектуре компоненты взаимодействуют через события: один компонент публикует факт произошедшего действия, а другие подписчики реагируют на него. Например, `OrderPaid` может запускать отправку уведомления и обновление статистики.\n\nСобытия ослабляют прямые связи, но требуют продумать повторную доставку, идемпотентность обработчиков, порядок сообщений и наблюдаемость. При асинхронной обработке результат может появиться не мгновенно.\n\n**CQRS** (Command Query Responsibility Segregation) разделяет операции изменения состояния — команды — и чтение данных — запросы. Для чтения можно подготовить отдельные модели. CQRS полезен, когда сценарии чтения и записи существенно различаются, но для простого CRUD-приложения может быть избыточен. Эти подходы можно сочетать, но они не являются одним и тем же паттерном.",
+      "codeExample": "public record OrderPaid(int OrderId, decimal Amount);\n\npublic interface IEventHandler<TEvent>\n{\n    Task HandleAsync(TEvent notification);\n}\n\npublic class SendReceiptHandler : IEventHandler<OrderPaid>\n{\n    public Task HandleAsync(OrderPaid notification)\n    {\n        Console.WriteLine($\"Отправить чек для заказа {notification.OrderId}\");\n        return Task.CompletedTask;\n    }\n}\n\n// CQRS: команды и запросы — разные модели операций.\npublic record CreateOrderCommand(int CustomerId);\npublic record GetOrderQuery(int OrderId);",
+      "codeLanguage": "csharp",
+      "orderIndex": 7
+    },
+    {
+      "title": "Как выбрать архитектуру",
+      "contentMarkdown": "Учитывайте размер приложения, количество разработчиков, ожидаемую нагрузку, требования к доступности, независимому развёртыванию и безопасности. Оцените также опыт команды и стоимость эксплуатации.\n\nДля небольшого приложения часто достаточно монолита со слоями и чёткими модулями. Для системы с несколькими типами клиентов подойдёт клиент-серверная модель. MVC помогает организовать приложения с серверным представлением. Микросервисы полезны при наличии независимых бизнес-областей и необходимости отдельно развивать и масштабировать сервисы.\n\nАрхитектуру можно развивать постепенно. Начните с понятных границ модулей, выделяйте отдельные сервисы тогда, когда для этого появляется причина. Важнее не количество технологий, а способность системы оставаться понятной, тестируемой и удобной для изменений.",
+      "codeExample": "public interface ILessonStore\n{\n    Task<Lesson?> GetAsync(int id);\n}\n\npublic class LessonQueryService\n{\n    private readonly ILessonStore _store;\n\n    public LessonQueryService(ILessonStore store) => _store = store;\n\n    public Task<Lesson?> GetAsync(int id) => _store.GetAsync(id);\n}\n\npublic record Lesson(int Id, string Title);\n\n// Реализация ILessonStore может обращаться к PostgreSQL,\n// файлу или тестовой коллекции — сервису это неизвестно.",
+      "codeLanguage": "csharp",
+      "orderIndex": 8
+    }
+  ]
+}

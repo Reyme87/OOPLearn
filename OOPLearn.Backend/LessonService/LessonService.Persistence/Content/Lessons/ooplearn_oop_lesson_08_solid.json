@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Основы ООП",
+  "title": "Принципы SOLID",
+  "description": "Изучите пять принципов SOLID, которые помогают проектировать расширяемые и поддерживаемые объектно-ориентированные приложения. Разберите ответственность классов, расширение поведения, подстановку типов, разделение интерфейсов и инверсию зависимостей на примерах C#.",
+  "orderIndex": 8,
+  "estimatedMinutes": 75,
+  "sections": [
+    {
+      "title": "Что такое SOLID и зачем он нужен",
+      "contentMarkdown": "**SOLID** — набор из пяти принципов проектирования объектно-ориентированных систем. Они помогают уменьшать связанность компонентов, упрощать тестирование и делать изменения менее рискованными.\n\nSOLID не является набором обязательных правил, которые нужно механически применять к каждому классу. Это ориентиры для принятия решений. Иногда небольшая простая реализация лучше сложной системы интерфейсов и абстракций.\n\nПять принципов: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation и Dependency Inversion. Далее рассмотрим каждый из них на примерах и разберём, какие проблемы возникают при его нарушении.",
+      "codeExample": "// Пример зависимости через интерфейс\npublic interface IMessageSender\n{\n    void Send(string message);\n}\n\npublic class NotificationService\n{\n    private readonly IMessageSender _sender;\n\n    public NotificationService(IMessageSender sender)\n    {\n        _sender = sender;\n    }\n\n    public void Notify(string message)\n    {\n        _sender.Send(message);\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 1
+    },
+    {
+      "title": "Single Responsibility Principle — принцип единственной ответственности",
+      "contentMarkdown": "Класс должен иметь одну основную ответственность и одну причину для изменения. Это не означает, что в классе может быть только один метод. Важно, чтобы его обязанности относились к одной области.\n\nНапример, класс отчёта может отвечать за формирование данных отчёта, но сохранение файла и отправку письма лучше вынести в отдельные компоненты. Тогда изменение формата файла не затронет логику расчётов, а изменение способа отправки не потребует переписывать отчёт.\n\nРазделение ответственности делает классы понятнее и упрощает тестирование. Однако не нужно дробить программу на десятки крошечных классов без реальной пользы: границы должны отражать смысловые обязанности.",
+      "codeExample": "public class Order\n{\n    public decimal Total { get; set; }\n}\n\npublic class OrderCalculator\n{\n    public decimal CalculateTotal(Order order)\n    {\n        return order.Total;\n    }\n}\n\npublic class OrderRepository\n{\n    public void Save(Order order)\n    {\n        // Сохранение заказа в хранилище\n    }\n}\n\npublic class OrderReport\n{\n    public string Create(Order order)\n    {\n        return $\"Сумма заказа: {order.Total}\";\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 2
+    },
+    {
+      "title": "Open/Closed Principle — принцип открытости/закрытости",
+      "contentMarkdown": "Программные сущности должны быть открыты для расширения, но закрыты для изменения. Идея в том, чтобы добавление нового поведения по возможности не требовало переписывать уже проверенный код.\n\nПредставим расчёт скидок. Если для каждого нового типа клиента добавлять ещё один `if` в большой метод, логика будет постоянно изменяться. Вместо этого можно определить общий контракт скидки и реализовать отдельные стратегии.\n\nТогда новый вариант поведения добавляется новым классом, а код, который использует контракт, остаётся прежним. Такой подход особенно полезен, когда набор вариантов действительно расширяется. Для двух простых условий отдельная иерархия может быть избыточной.",
+      "codeExample": "public interface IDiscount\n{\n    decimal Apply(decimal price);\n}\n\npublic class RegularDiscount : IDiscount\n{\n    public decimal Apply(decimal price) => price * 0.95m;\n}\n\npublic class PremiumDiscount : IDiscount\n{\n    public decimal Apply(decimal price) => price * 0.85m;\n}\n\npublic class PriceCalculator\n{\n    public decimal Calculate(decimal price, IDiscount discount)\n    {\n        return discount.Apply(price);\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 3
+    },
+    {
+      "title": "Liskov Substitution Principle — принцип подстановки Барбары Лисков",
+      "contentMarkdown": "Объекты производного класса должны корректно использоваться там, где ожидается базовый класс, не нарушая ожидаемого поведения программы.\n\nЕсли наследник усиливает предусловия, ослабляет гарантии результата или неожиданно меняет смысл методов базового класса, подстановка становится проблемой. Например, если базовый тип обещает возможность изменять ширину и высоту независимо, наследник, который принудительно делает стороны равными, может нарушить этот контракт.\n\nНаследование должно отражать корректное отношение «является». Если два типа имеют похожие данные, но разное поведение, иногда лучше использовать композицию или общий интерфейс с подходящими операциями.",
+      "codeExample": "public interface IShape\n{\n    double GetArea();\n}\n\npublic class Rectangle : IShape\n{\n    public double Width { get; }\n    public double Height { get; }\n\n    public Rectangle(double width, double height)\n    {\n        Width = width;\n        Height = height;\n    }\n\n    public double GetArea() => Width * Height;\n}\n\npublic class Circle : IShape\n{\n    public double Radius { get; }\n\n    public Circle(double radius) => Radius = radius;\n\n    public double GetArea() => Math.PI * Radius * Radius;\n}\n\nstatic double CalculateArea(IShape shape) => shape.GetArea();",
+      "codeLanguage": "csharp",
+      "orderIndex": 4
+    },
+    {
+      "title": "Interface Segregation Principle — принцип разделения интерфейсов",
+      "contentMarkdown": "Клиенты не должны зависеть от методов, которые они не используют. Большой интерфейс с множеством несвязанных операций вынуждает классы реализовывать методы, которые им не нужны.\n\nНапример, общий интерфейс устройства с методами печати, сканирования и отправки факса неудобен для простого принтера, который умеет только печатать. Лучше разделить контракт на небольшие интерфейсы по возможностям.\n\nКласс может реализовать несколько интерфейсов, если поддерживает несколько ролей. В результате зависимости становятся точнее, а изменения одного контракта затрагивают меньше компонентов.",
+      "codeExample": "public interface IPrinter\n{\n    void Print(string document);\n}\n\npublic interface IScanner\n{\n    void Scan();\n}\n\npublic class SimplePrinter : IPrinter\n{\n    public void Print(string document)\n    {\n        Console.WriteLine($\"Печать: {document}\");\n    }\n}\n\npublic class MultiFunctionDevice : IPrinter, IScanner\n{\n    public void Print(string document)\n    {\n        Console.WriteLine($\"Печать: {document}\");\n    }\n\n    public void Scan()\n    {\n        Console.WriteLine(\"Сканирование...\");\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 5
+    },
+    {
+      "title": "Dependency Inversion Principle — принцип инверсии зависимостей",
+      "contentMarkdown": "Модули высокого уровня не должны зависеть от конкретных модулей низкого уровня. Оба должны зависеть от абстракций. Детали реализации должны зависеть от абстракций, а не наоборот.\n\nНапример, сервис уведомлений не должен быть жёстко связан с конкретным SMTP-клиентом. Он может зависеть от интерфейса отправителя сообщений. Тогда реализацию можно заменить: отправлять через электронную почту, SMS или тестовый компонент.\n\nЭто также упрощает модульное тестирование: вместо реального внешнего сервиса можно передать тестовую реализацию интерфейса. В .NET такие зависимости часто передают через конструктор, а конкретные реализации регистрируют в контейнере внедрения зависимостей.",
+      "codeExample": "public interface INotificationSender\n{\n    void Send(string recipient, string message);\n}\n\npublic class EmailSender : INotificationSender\n{\n    public void Send(string recipient, string message)\n    {\n        Console.WriteLine($\"Email для {recipient}: {message}\");\n    }\n}\n\npublic class NotificationService\n{\n    private readonly INotificationSender _sender;\n\n    public NotificationService(INotificationSender sender)\n    {\n        _sender = sender;\n    }\n\n    public void Notify(string recipient, string message)\n    {\n        _sender.Send(recipient, message);\n    }\n}\n\nvar service = new NotificationService(new EmailSender());\nservice.Notify(\"user@example.com\", \"Урок завершён\");",
+      "codeLanguage": "csharp",
+      "orderIndex": 6
+    },
+    {
+      "title": "Как применять SOLID на практике",
+      "contentMarkdown": "Принципы SOLID взаимосвязаны, но не требуют обязательного применения всех пяти в каждом фрагменте программы.\n\n- Если класс выполняет несколько независимых задач, подумайте о разделении ответственности.\n- Если добавление нового поведения постоянно меняет существующий код, рассмотрите расширение через интерфейсы или композицию.\n- Если наследники нарушают ожидания от базового типа, пересмотрите иерархию.\n- Если реализация вынуждена поддерживать ненужные методы, разделите интерфейс.\n- Если бизнес-логика напрямую зависит от инфраструктуры, введите подходящую абстракцию.\n\nНачинайте с реальной проблемы, а не с желания использовать паттерн или интерфейс. Слишком раннее усложнение может сделать код труднее для понимания. Хороший дизайн помогает изменениям, которые действительно вероятны в проекте.",
+      "codeExample": "public interface IPaymentMethod\n{\n    void Pay(decimal amount);\n}\n\npublic class CardPayment : IPaymentMethod\n{\n    public void Pay(decimal amount)\n    {\n        Console.WriteLine($\"Оплата картой: {amount}\");\n    }\n}\n\npublic class CheckoutService\n{\n    private readonly IPaymentMethod _paymentMethod;\n\n    public CheckoutService(IPaymentMethod paymentMethod)\n    {\n        _paymentMethod = paymentMethod;\n    }\n\n    public void Checkout(decimal amount)\n    {\n        if (amount <= 0)\n            throw new ArgumentOutOfRangeException(nameof(amount));\n\n        _paymentMethod.Pay(amount);\n    }\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 7
+    },
+    {
+      "title": "Практика: проектирование системы уведомлений",
+      "contentMarkdown": "Спроектируйте небольшую систему уведомлений, применив принципы SOLID.\n\n**Требования:**\n1. Создайте интерфейс отправки уведомлений.\n2. Реализуйте отправку по электронной почте и SMS (достаточно вывода в консоль).\n3. Создайте сервис, который отправляет уведомление через переданную ему абстракцию.\n4. Не смешивайте формирование текста уведомления и его отправку.\n5. Добавьте возможность подключить новый способ отправки без переписывания сервиса.\n6. Убедитесь, что каждая реализация поддерживает только те операции, которые действительно умеет выполнять.\n\n**Дополнительно:** добавьте несколько получателей и возможность выбирать способ отправки для каждого. Напишите простую тестовую реализацию отправителя, которая сохраняет отправленные сообщения в список.\n\n**Самопроверка:** какую проблему решает каждый принцип SOLID? Почему сервису лучше зависеть от интерфейса? В каких случаях разделение на дополнительные классы будет излишним?",
+      "codeExample": "public interface IMessageSender\n{\n    void Send(string recipient, string message);\n}\n\npublic class EmailSender : IMessageSender\n{\n    public void Send(string recipient, string message)\n    {\n        Console.WriteLine($\"Email -> {recipient}: {message}\");\n    }\n}\n\npublic class SmsSender : IMessageSender\n{\n    public void Send(string recipient, string message)\n    {\n        Console.WriteLine($\"SMS -> {recipient}: {message}\");\n    }\n}\n\npublic class MessageFormatter\n{\n    public string Format(string userName, string lessonName)\n    {\n        return $\"Здравствуйте, {userName}! Вы завершили урок «{lessonName}».\";\n    }\n}\n\npublic class NotificationService\n{\n    private readonly IMessageSender _sender;\n    private readonly MessageFormatter _formatter;\n\n    public NotificationService(\n        IMessageSender sender,\n        MessageFormatter formatter)\n    {\n        _sender = sender;\n        _formatter = formatter;\n    }\n\n    public void SendLessonCompleted(\n        string recipient,\n        string userName,\n        string lessonName)\n    {\n        string message = _formatter.Format(userName, lessonName);\n        _sender.Send(recipient, message);\n    }\n}\n\nvar notifications = new NotificationService(\n    new EmailSender(),\n    new MessageFormatter());\n\nnotifications.SendLessonCompleted(\n    \"student@example.com\",\n    \"Анна\",\n    \"Инкапсуляция\");",
+      "codeLanguage": "csharp",
+      "orderIndex": 8
+    }
+  ]
+}

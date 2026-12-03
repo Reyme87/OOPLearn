@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Основы ООП",
+  "title": "Структуры данных",
+  "description": "Разберитесь, как структуры данных помогают хранить и организовывать информацию в программе. Изучите массивы, списки, словари, множества, очереди и стеки в C#, их особенности и выбор подходящей коллекции для конкретной задачи.",
+  "orderIndex": 7,
+  "estimatedMinutes": 70,
+  "sections": [
+    {
+      "title": "Что такое структура данных",
+      "contentMarkdown": "**Структура данных** — способ организации и хранения информации, который определяет, как данные добавляются, извлекаются, изменяются и ищутся. Выбор структуры влияет на удобство кода и эффективность операций.\n\nНапример, для списка покупок важен порядок элементов, для поиска пользователя по идентификатору удобнее словарь, а для обработки задач по очереди подходит очередь. Одна структура не является лучшей для всех случаев.\n\nВ C# многие готовые структуры доступны в пространстве имён `System.Collections.Generic`. Они позволяют хранить элементы определённого типа и обеспечивают проверку типов на этапе компиляции.",
+      "codeExample": "using System.Collections.Generic;\n\nList<string> shoppingList = new()\n{\n    \"Хлеб\",\n    \"Молоко\",\n    \"Яблоки\"\n};\n\nDictionary<int, string> users = new()\n{\n    [1] = \"Анна\",\n    [2] = \"Иван\"\n};\n\nConsole.WriteLine(shoppingList[0]);\nConsole.WriteLine(users[1]);",
+      "codeLanguage": "csharp",
+      "orderIndex": 1
+    },
+    {
+      "title": "Массивы",
+      "contentMarkdown": "Массив хранит фиксированное количество элементов одного типа. После создания его длина не меняется. Элементы располагаются по индексам, начиная с нуля, поэтому к элементу можно обратиться напрямую по его позиции.\n\nМассив подходит, когда количество элементов заранее известно или не должно изменяться. Он обеспечивает быстрый доступ по индексу, но добавление и удаление элементов требует отдельной логики: например, создания нового массива и копирования значений.\n\nЕсли размер коллекции должен часто меняться, обычно удобнее использовать `List<T>`. При этом массив остаётся полезным для фиксированных наборов значений и сценариев, где важны простота и компактность.",
+      "codeExample": "int[] scores = { 85, 90, 78, 96 };\n\nConsole.WriteLine(scores[0]);\n\nscores[1] = 92;\n\nforeach (int score in scores)\n{\n    Console.WriteLine(score);\n}\n\nConsole.WriteLine($\"Элементов: {scores.Length}\");",
+      "codeLanguage": "csharp",
+      "orderIndex": 2
+    },
+    {
+      "title": "Списки List<T>",
+      "contentMarkdown": "`List<T>` — динамическая коллекция, которая может увеличивать и уменьшать количество элементов. В отличие от массива, список предоставляет методы `Add`, `Remove`, `Insert`, `Contains` и другие операции для управления содержимым.\n\nСписок сохраняет порядок добавления элементов и позволяет обращаться к ним по индексу. Это удобный выбор, когда программа работает с последовательностью объектов, а количество элементов заранее неизвестно.\n\nДобавление в конец обычно выполняется эффективно. Однако вставка или удаление в середине списка требует сдвига следующих элементов. Если часто нужно находить значение по ключу, лучше рассмотреть `Dictionary<TKey, TValue>`.",
+      "codeExample": "List<string> tasks = new();\n\ntasks.Add(\"Изучить классы\");\ntasks.Add(\"Повторить свойства\");\ntasks.Insert(1, \"Написать практику\");\n\ntasks.Remove(\"Изучить классы\");\n\nforeach (string task in tasks)\n{\n    Console.WriteLine(task);\n}\n\nConsole.WriteLine($\"Всего задач: {tasks.Count}\");",
+      "codeLanguage": "csharp",
+      "orderIndex": 3
+    },
+    {
+      "title": "Словари Dictionary<TKey, TValue>",
+      "contentMarkdown": "Словарь хранит пары «ключ — значение». Каждый ключ должен быть уникальным, а по нему можно быстро получить связанное значение. Например, идентификатор пользователя может выступать ключом, а объект пользователя — значением.\n\n`Dictionary<TKey, TValue>` полезен, когда основной сценарий работы — поиск по ключу. В отличие от списка, для получения нужного элемента не требуется перебирать коллекцию по индексам или искать объект вручную.\n\nПри добавлении уже существующего ключа метод `Add` выбросит исключение. Если нужно добавить или заменить значение, можно использовать индексатор. Для безопасной проверки наличия ключа подходит `TryGetValue`.",
+      "codeExample": "Dictionary<int, string> users = new();\n\nusers.Add(101, \"Анна\");\nusers.Add(102, \"Иван\");\n\nusers[102] = \"Иван Петров\";\n\nif (users.TryGetValue(101, out string? userName))\n{\n    Console.WriteLine(userName);\n}\n\nforeach (var pair in users)\n{\n    Console.WriteLine($\"{pair.Key}: {pair.Value}\");\n}",
+      "codeLanguage": "csharp",
+      "orderIndex": 4
+    },
+    {
+      "title": "Множества HashSet<T>",
+      "contentMarkdown": "`HashSet<T>` хранит уникальные элементы и не предназначен для доступа по индексу. Если попытаться добавить значение, которое уже присутствует, коллекция не создаст дубликат.\n\nМножество удобно, когда важно проверить, встречалось ли значение ранее, или получить набор уникальных элементов. Например, можно хранить ID пользователей, уже прошедших тест, или удалять повторяющиеся значения из исходной последовательности.\n\nУ `HashSet<T>` есть операции объединения, пересечения и разности множеств. Для пользовательских классов важно корректно определить равенство и хеш-код, если требуется сравнивать объекты по содержимому, а не по ссылке.",
+      "codeExample": "HashSet<string> visitedPages = new();\n\nvisitedPages.Add(\"/home\");\nvisitedPages.Add(\"/profile\");\nvisitedPages.Add(\"/home\");\n\nConsole.WriteLine(visitedPages.Count); // 2\n\nif (visitedPages.Contains(\"/profile\"))\n{\n    Console.WriteLine(\"Страница уже посещалась.\");\n}\n\nHashSet<int> first = new() { 1, 2, 3 };\nHashSet<int> second = new() { 3, 4, 5 };\n\nfirst.IntersectWith(second);\n\nConsole.WriteLine(string.Join(\", \", first)); // 3",
+      "codeLanguage": "csharp",
+      "orderIndex": 5
+    },
+    {
+      "title": "Очереди Queue<T> и стеки Stack<T>",
+      "contentMarkdown": "Очередь работает по принципу **FIFO**: первым извлекается элемент, который был добавлен раньше. Она подходит для обработки задач в порядке поступления, очереди сообщений или запросов.\n\nСтек работает по принципу **LIFO**: последним извлекается элемент, добавленный последним. Он подходит для истории действий, отмены операций, обхода структур и управления последовательностью вызовов.\n\nУ очереди основные операции — `Enqueue` и `Dequeue`, у стека — `Push` и `Pop`. Перед извлечением можно проверить `Count` или использовать `TryDequeue` и `TryPop`, чтобы не получать исключение при пустой коллекции.",
+      "codeExample": "Queue<string> queue = new();\n\nqueue.Enqueue(\"Задача A\");\nqueue.Enqueue(\"Задача B\");\n\nstring? next = queue.Dequeue();\nConsole.WriteLine(next); // Задача A\n\nStack<string> history = new();\n\nhistory.Push(\"Главная\");\nhistory.Push(\"Профиль\");\n\nstring? previous = history.Pop();\nConsole.WriteLine(previous); // Профиль",
+      "codeLanguage": "csharp",
+      "orderIndex": 6
+    },
+    {
+      "title": "Как выбрать подходящую структуру",
+      "contentMarkdown": "При выборе структуры данных отталкивайтесь от основных операций, которые чаще всего выполняет программа.\n\n- **Массив** — фиксированное количество элементов и доступ по индексу.\n- **List<T>** — изменяемая последовательность с сохранением порядка.\n- **Dictionary<TKey, TValue>** — поиск значения по уникальному ключу.\n- **HashSet<T>** — хранение уникальных элементов и проверка наличия.\n- **Queue<T>** — обработка в порядке поступления.\n- **Stack<T>** — работа по принципу «последним добавлен — первым извлечён».\n\nНе стоит выбирать структуру только потому, что она знакома. Подумайте, какие операции будут выполняться чаще: поиск, вставка, удаление, перебор или обращение по индексу. Также учитывайте, должен ли сохраняться порядок и допустимы ли дубликаты.",
+      "codeExample": "// Последовательность элементов\nList<string> lessons = new()\n{\n    \"Инкапсуляция\",\n    \"Наследование\"\n};\n\n// Поиск по идентификатору\nDictionary<int, string> lessonNames = new()\n{\n    [1] = \"Инкапсуляция\",\n    [2] = \"Наследование\"\n};\n\n// Только уникальные значения\nHashSet<int> completedLessonIds = new() { 1, 2, 2 };\n\nConsole.WriteLine(lessons.Count);\nConsole.WriteLine(lessonNames[2]);\nConsole.WriteLine(completedLessonIds.Count);",
+      "codeLanguage": "csharp",
+      "orderIndex": 7
+    },
+    {
+      "title": "Практика: система обработки заявок",
+      "contentMarkdown": "Создайте небольшую систему обработки заявок.\n\n**Требования:**\n1. Используйте `Queue<Request>` для хранения заявок, ожидающих обработки.\n2. Каждая заявка должна содержать идентификатор и описание.\n3. Добавьте метод создания заявки, который помещает её в очередь.\n4. Реализуйте обработку следующей заявки в порядке поступления.\n5. Используйте `HashSet<int>`, чтобы не допускать повторные идентификаторы.\n6. Храните обработанные заявки в `List<Request>`.\n\n**Дополнительно:** используйте `Dictionary<int, Request>` для быстрого поиска заявки по ID и реализуйте отмену заявки, если она ещё не обработана.\n\n**Самопроверка:** чем массив отличается от списка? Когда нужен словарь? Как множество работает с дубликатами? В чём разница между FIFO и LIFO?",
+      "codeExample": "public record Request(int Id, string Description);\n\npublic class RequestProcessor\n{\n    private readonly Queue<Request> _queue = new();\n    private readonly HashSet<int> _ids = new();\n    private readonly List<Request> _processed = new();\n\n    public void Add(Request request)\n    {\n        if (!_ids.Add(request.Id))\n            throw new InvalidOperationException(\"ID уже используется.\");\n\n        _queue.Enqueue(request);\n    }\n\n    public Request? ProcessNext()\n    {\n        if (!_queue.TryDequeue(out Request? request))\n            return null;\n\n        _processed.Add(request);\n        return request;\n    }\n\n    public IReadOnlyList<Request> Processed => _processed;\n}\n\nvar processor = new RequestProcessor();\nprocessor.Add(new Request(1, \"Проверить домашнее задание\"));\nprocessor.Add(new Request(2, \"Ответить на вопрос\"));\n\nRequest? current = processor.ProcessNext();\nConsole.WriteLine(current?.Description);",
+      "codeLanguage": "csharp",
+      "orderIndex": 8
+    }
+  ]
+}

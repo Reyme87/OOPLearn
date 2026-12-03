@@ -1,0 +1,65 @@
+{
+  "categoryTitle": "Язык программирования C#",
+  "title": "Классы и объекты",
+  "description": "Познакомьтесь с классами как описаниями объектов, их полями, свойствами, методами и конструкторами.",
+  "orderIndex": 7,
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "title": "Класс и объект",
+      "orderIndex": 1,
+      "contentMarkdown": "**Класс** — описание структуры и поведения объектов. **Объект** — конкретный экземпляр класса, созданный во время выполнения программы.\n\nНапример, класс `Car` может описывать общие характеристики автомобиля: марку, скорость и возможность ускоряться. Отдельные объекты будут представлять конкретные автомобили с разными значениями характеристик.\n\n```csharp\nclass Car\n{\n    public string Brand = \"\";\n    public int Speed;\n}\n\nCar firstCar = new Car();\nfirstCar.Brand = \"Volvo\";\nfirstCar.Speed = 60;\n```\n\nКлючевое слово `new` создаёт экземпляр класса. Переменная `firstCar` хранит ссылку на созданный объект. Несколько объектов одного класса имеют одинаковый набор объявленных членов, но могут содержать разные данные.",
+      "codeExample": "Car firstCar = new Car();\nfirstCar.Brand = \"Volvo\";\nfirstCar.Speed = 60;",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Поля и свойства",
+      "orderIndex": 2,
+      "contentMarkdown": "**Поле** хранит данные внутри объекта. В C# обычно не открывают поля напрямую для внешнего кода, а предоставляют доступ через **свойства**.\n\n```csharp\nclass Person\n{\n    private int age;\n\n    public int Age\n    {\n        get { return age; }\n        set\n        {\n            if (value >= 0)\n                age = value;\n        }\n    }\n}\n```\n\n`get` возвращает значение свойства, а `set` задаёт его. Внутри `set` ключевое слово `value` обозначает переданное значение.\n\nЕсли дополнительная логика не нужна, используют автоматическое свойство:\n\n```csharp\nclass Product\n{\n    public string Name { get; set; } = \"\";\n    public decimal Price { get; set; }\n}\n```\n\nСвойства позволяют контролировать чтение и изменение состояния объекта, не раскрывая детали хранения данных.",
+      "codeExample": "public string Name { get; set; } = \"\";\npublic decimal Price { get; set; }",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Методы экземпляра",
+      "orderIndex": 3,
+      "contentMarkdown": "nМетоды класса описывают действия, которые может выполнять объект. Такие методы могут обращаться к полям и свойствам конкретного экземпляра.\n\n```csharp\nclass Counter\n{\n    public int Value { get; private set; }\n\n    public void Increase()\n    {\n        Value++;\n    }\n}\n\nCounter counter = new Counter();\ncounter.Increase();\nConsole.WriteLine(counter.Value); // 1\n```\n\nВызов метода экземпляра выполняется через объект и точку. `private set` означает, что свойство можно читать извне, но изменять его напрямую разрешено только внутри класса.\n\nКаждый экземпляр `Counter` имеет собственное значение `Value`. Изменение одного счётчика не изменяет другой.",
+      "codeExample": "public void Increase()\n{\n    Value++;\n}",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Конструкторы",
+      "orderIndex": 4,
+      "contentMarkdown": "**Конструктор** — специальный член класса, который вызывается при создании объекта. Он имеет имя класса и не указывает тип возвращаемого значения.\n\nКонструктор часто используют, чтобы задать начальное состояние объекта:\n\n```csharp\nclass Person\n{\n    public string Name { get; set; }\n    public int Age { get; set; }\n\n    public Person(string name, int age)\n    {\n        Name = name;\n        Age = age;\n    }\n}\n\nPerson person = new Person(\"Алексей\", 30);\n```\n\nЕсли конструктор не объявлен, компилятор предоставляет конструктор без параметров. Но если вы объявили собственный конструктор, автоматический конструктор без параметров уже не добавляется.\n\nМожно объявить несколько конструкторов с разными параметрами — это называется перегрузкой конструкторов.",
+      "codeExample": "public Person(string name, int age)\n{\n    Name = name;\n    Age = age;\n}",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Модификаторы доступа",
+      "orderIndex": 5,
+      "contentMarkdown": "Модификаторы доступа определяют, откуда можно обращаться к членам класса.\n\n- `public` — доступен из любого кода, которому доступен сам тип;\n- `private` — доступен только внутри содержащего типа;\n- `protected` — доступен внутри содержащего типа и его производных типов;\n- `internal` — доступен в пределах той же сборки.\n\n```csharp\nclass BankAccount\n{\n    private decimal balance;\n\n    public decimal Balance => balance;\n\n    public void Deposit(decimal amount)\n    {\n        if (amount > 0)\n            balance += amount;\n    }\n}\n```\n\nПоле `balance` нельзя изменить напрямую из внешнего кода. Вместо этого вызывается метод `Deposit`, который проверяет входное значение. Такой подход помогает защищать объект от некорректного состояния.\n\nВыбирайте минимально необходимый уровень доступа. Не делайте все поля и методы `public` без причины.",
+      "codeExample": "private decimal balance;\n\npublic decimal Balance => balance;",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Статические члены и ссылочная природа объектов",
+      "orderIndex": 6,
+      "contentMarkdown": "Обычные поля и методы принадлежат конкретному экземпляру. Члены с модификатором `static` принадлежат самому типу и доступны через имя класса.\n\n```csharp\nclass MathHelper\n{\n    public static int Square(int number)\n    {\n        return number * number;\n    }\n}\n\nint result = MathHelper.Square(5);\n```\n\nКлассы являются ссылочными типами. При присваивании одной переменной класса другой копируется ссылка на объект, а не сам объект:\n\n```csharp\nPerson first = new Person(\"Ольга\", 28);\nPerson second = first;\nsecond.Age = 29;\nConsole.WriteLine(first.Age); // 29\n```\n\nОбе переменные указывают на один экземпляр. Поэтому изменение объекта через одну ссылку видно при обращении через другую. Это важно учитывать при передаче объектов в методы и работе с коллекциями.",
+      "codeExample": "Person first = new Person(\"Ольга\", 28);\nPerson second = first;\nsecond.Age = 29;",
+      "codeLanguage": "csharp",
+      "media": []
+    },
+    {
+      "title": "Практика и итоги",
+      "orderIndex": 7,
+      "contentMarkdown": "Создайте класс `Book`, который описывает книгу. Добавьте свойства `Title`, `Author` и `Year`, а также конструктор, который принимает эти значения. Добавьте метод `PrintInfo`, выводящий сведения о книге.\n\nПример:\n\n```csharp\nclass Book\n{\n    public string Title { get; set; }\n    public string Author { get; set; }\n    public int Year { get; set; }\n\n    public Book(string title, string author, int year)\n    {\n        Title = title;\n        Author = author;\n        Year = year;\n    }\n\n    public void PrintInfo()\n    {\n        Console.WriteLine($\"{Title} — {Author}, {Year}\");\n    }\n}\n```\n\nСоздайте два объекта `Book` с разными данными и вызовите `PrintInfo` для каждого. Затем попробуйте добавить проверку года издания в конструктор или свойство.\n\n**Итоги:** класс описывает состояние и поведение; объект является экземпляром класса; поля и свойства хранят данные; методы задают действия; конструкторы инициализируют объект; модификаторы доступа контролируют видимость; `static` относится к типу, а не к отдельному экземпляру.",
+      "codeExample": "Book book = new Book(\"Чистый код\", \"Роберт Мартин\", 2008);\nbook.PrintInfo();",
+      "codeLanguage": "csharp",
+      "media": []
+    }
+  ]
+}

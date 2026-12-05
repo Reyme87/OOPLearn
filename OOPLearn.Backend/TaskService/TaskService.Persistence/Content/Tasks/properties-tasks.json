@@ -1,0 +1,113 @@
+{
+  "LessonId": "11ac2bbe-5d42-4f45-93b4-dcb6075c8985",
+  "Tasks": [
+    {
+      "Title": "Поле и свойство",
+      "Description": "В чём главное различие поля и свойства в C#?",
+      "Content": "Класс содержит закрытое поле `_price` и публичное свойство `Price`, которое проверяет присваиваемое значение. Какое утверждение верно?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Поле хранит состояние, а свойство предоставляет доступ через аксессоры и может выполнять логику",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Свойство всегда является отдельным полем с тем же именем",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Поле может быть только публичным, а свойство — только приватным",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Свойства не могут возвращать вычисляемые значения",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Ограничение доступа к свойствам",
+      "Description": "Выберите все верные утверждения.",
+      "Content": "Рассматриваются свойства `public int Id { get; }`, `public string Status { get; private set; }` и `public string Name { get; set; }`. Какие утверждения верны?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "`Id` нельзя присвоить обычным внешним присваиванием после создания объекта",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "`Status` можно читать извне, но его сеттер доступен только внутри самого класса",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "`Name` можно читать и изменять через обычный внешний код",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "У `Status` нет аксессора `get`, поэтому прочитать его нельзя",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Назначение init",
+      "Description": "Как `init` отличается от обычного `set`?",
+      "Content": "```csharp\npublic class AppSettings\n{\n    public int MaxAttempts { get; init; }\n}\n```\nКакое утверждение верно?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "Значение можно задать при создании объекта, но нельзя обычным присваиванием изменить после завершения инициализации",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Значение можно менять в любой момент, как у `set`",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Свойство доступно только внутри класса",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "`init` автоматически проверяет, что значение положительное",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Вычисляемое свойство",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\npublic class Rectangle\n{\n    public double Width { get; }\n    public double Height { get; }\n    public double Area => Width * Height;\n\n    public Rectangle(double width, double height)\n    {\n        Width = width;\n        Height = height;\n    }\n}\n\npublic class Program\n{\n    public static void Main()\n    {\n        var rectangle = new Rectangle(4, 3);\n        Console.WriteLine(rectangle.Area);\n    }\n}\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "12"
+    },
+    {
+      "Title": "Значение value в сеттере",
+      "Description": "Как называется специальное ключевое слово, содержащее значение, переданное свойству при присваивании?",
+      "Content": "Заполните пропуск: `set { _price = _____; }`",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "value"
+    }
+  ]
+}

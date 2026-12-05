@@ -1,0 +1,136 @@
+{
+  "LessonId": "072982d0-0189-4ee2-a11b-9c695b58b91e",
+  "Tasks": [
+    {
+      "Title": "Назначение интерфейса",
+      "Description": "Выберите основное назначение интерфейса в объектно-ориентированной программе.",
+      "Content": "Почему `NotificationService` удобнее зависеть от `INotificationSender`, а не напрямую от `EmailSender`?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Интерфейс автоматически создаёт объект нужного класса",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Контракт позволяет подставлять разные реализации без изменения общего алгоритма",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Интерфейс хранит все данные конкретного отправителя",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Интерфейс заменяет необходимость создавать классы",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Реализация и наследование интерфейсов",
+      "Description": "Отметьте все верные утверждения.",
+      "Content": "Какие утверждения об интерфейсах C# верны?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Класс может реализовывать несколько интерфейсов",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Интерфейс может наследовать другие интерфейсы",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Конкретный класс должен выполнить требования унаследованных интерфейсов",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Интерфейсный тип сам по себе создаёт экземпляр реализации",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "Каждый интерфейс обязан повторять весь публичный API реализующего класса",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        }
+      ]
+    },
+    {
+      "Title": "Предсказание результата: полиморфизм",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\ninterface INotificationSender\n{\n    void Send();\n}\nclass EmailSender : INotificationSender\n{\n    public void Send() => Console.WriteLine(\"Email\");\n}\nclass SmsSender : INotificationSender\n{\n    public void Send() => Console.WriteLine(\"SMS\");\n}\nstatic void Notify(INotificationSender sender) => sender.Send();\n\nNotify(new EmailSender());\nNotify(new SmsSender());\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "Email\nSMS"
+    },
+    {
+      "Title": "Предсказание результата: явная реализация",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\ninterface IEnglishGreeting { void Greet(); }\ninterface IRussianGreeting { void Greet(); }\nclass Greeter : IEnglishGreeting, IRussianGreeting\n{\n    void IEnglishGreeting.Greet() => Console.WriteLine(\"Hello\");\n    void IRussianGreeting.Greet() => Console.WriteLine(\"Привет\");\n}\nvar g = new Greeter();\n((IEnglishGreeting)g).Greet();\n((IRussianGreeting)g).Greet();\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "Hello\nПривет"
+    },
+    {
+      "Title": "Dependency Injection",
+      "Description": "Заполните пропуск названием подхода, при котором зависимость передаётся объекту извне, например через конструктор.",
+      "Content": "`OrderService` получает `IOrderRepository` через конструктор. Такой подход называется `_____` (внедрение зависимостей).",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "Dependency Injection"
+    },
+    {
+      "Title": "Явная реализация интерфейса",
+      "Description": "Заполните пропуск именем типа, через который доступен член явной реализации.",
+      "Content": "Если метод реализован как `void IEnglishGreeting.Greet()`, вызвать его можно через переменную типа `_____`, а не через обычную переменную класса `Greeter`.",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 6,
+      "CorrectAnswer": "IEnglishGreeting"
+    },
+    {
+      "Title": "Проектирование небольших контрактов",
+      "Description": "Выберите наиболее удачное решение для потребителей, которым нужны разные возможности документа.",
+      "Content": "Одним компонентам требуется только чтение документа, другим — только запись. Как лучше спроектировать контракты?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 7,
+      "Options": [
+        {
+          "Text": "Создать один большой интерфейс со всеми возможными методами",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Разделить возможности на небольшие интерфейсы, например `IReadable` и `IWritable`",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Поместить SQL-запросы в интерфейс документа",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Создать интерфейс для каждого метода каждого класса",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

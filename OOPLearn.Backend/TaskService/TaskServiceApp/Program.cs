@@ -24,9 +24,7 @@ using (var scope = app.Services.CreateScope())
     var context = scope.ServiceProvider
         .GetRequiredService<AppDbContext>();
 
-    await DbInitializer.InitializeAsync(
-        context,
-        app.Configuration);
+    await DbInitializer.InitializeAsync(context);
 }
 
 app.MapGrpcService<TaskServiceApi>();

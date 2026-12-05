@@ -1,0 +1,134 @@
+{
+  "LessonId": "0cc65db2-5580-419f-a3b4-cf3dcca423d3",
+  "Tasks": [
+    {
+      "Title": "Группы паттернов GoF",
+      "Description": "Определите назначение группы паттернов.",
+      "Content": "К какой группе GoF относится Strategy?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Порождающие",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Структурные",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Поведенческие",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Архитектурные",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Adapter и Decorator",
+      "Description": "Различайте назначение структурных паттернов.",
+      "Content": "Сторонняя библиотека предоставляет несовместимый интерфейс, который нужно преобразовать к интерфейсу приложения. Какой паттерн подходит?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Decorator",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Adapter",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Observer",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Builder",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Factory",
+      "Description": "Определите назначение порождающего паттерна.",
+      "Content": "В приложении по настройке выбирается EmailSender или SmsSender. Какую задачу решает фабрика в таком случае?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "Уведомляет подписчиков о событии.",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Преобразует один интерфейс в другой.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Скрывает выбор и создание конкретного объекта.",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Добавляет логирование к уже созданному объекту.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Strategy",
+      "Description": "Предскажите результат применения стратегии.",
+      "Content": "```csharp\npublic interface IDeliveryStrategy\n{\n    decimal Calculate(decimal total);\n}\n\npublic class ExpressDelivery : IDeliveryStrategy\n{\n    public decimal Calculate(decimal total) => 600m;\n}\n\nIDeliveryStrategy strategy = new ExpressDelivery();\nConsole.WriteLine(strategy.Calculate(1500m));\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "600"
+    },
+    {
+      "Title": "Паттерны в .NET",
+      "Description": "Выберите верные соответствия.",
+      "Content": "Какие утверждения верны?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "Iterator связан с перебором через IEnumerable<T>.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Observer встречается в механизме событий C#.",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Decorator преобразует несовместимый интерфейс в ожидаемый клиентом.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Strategy позволяет заменять алгоритм через общий контракт.",
+          "IsCorrect": true,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

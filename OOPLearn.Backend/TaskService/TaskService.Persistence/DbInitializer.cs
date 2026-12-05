@@ -1,136 +1,117 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using TaskService.Domain;
+﻿using System.Text.Json;
+using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
 using TaskService.Domain.Models;
+using TaskService.Persistence.Import;
 
 namespace TaskService.Persistence
 {
     public static class DbInitializer
     {
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true,
+            Converters = { new JsonStringEnumConverter() }
+        };
+
         public static async Task InitializeAsync(
             AppDbContext context,
-            IConfiguration configuration,
             CancellationToken cancellationToken = default)
         {
             await context.Database.MigrateAsync(cancellationToken);
 
-            if (await context.Tasks.AnyAsync(cancellationToken))
-                return;
+            var contentDirectory = Path.Combine(
+                AppContext.BaseDirectory,
+                "Content",
+                "Tasks");
 
-            var lessonIdValue = configuration["SeedData:LessonId"];
+            if (!Directory.Exists(contentDirectory))
+                throw new DirectoryNotFoundException(
+                    $"Папка с заданиями не найдена: {contentDirectory}");
 
-            if (!Guid.TryParse(lessonIdValue, out var lessonId))
+            var files = Directory.GetFiles(contentDirectory, "*.json");
+
+            foreach (var file in files)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                var json = await File.ReadAllTextAsync(
+                    file, cancellationToken);
+
+                var taskData = JsonSerializer.Deserialize<TaskImportDto>(
+                    json, JsonOptions);
+
+                if (taskData == null)
+                    throw new InvalidOperationException(
+                        $"Не удалось прочитать файл: {file}");
+
+                await ImportTasksAsync(
+                    context, taskData, cancellationToken);
+            }
+        }
+
+        private static async Task ImportTasksAsync(
+            AppDbContext context,
+            TaskImportDto data,
+            CancellationToken cancellationToken)
+        {
+            if (data.LessonId == Guid.Empty)
                 throw new InvalidOperationException(
-                    "Не задан корректный SeedData:LessonId в appsettings.json.");
+                    "В файле заданий указан пустой LessonId.");
+
+            if (data.Tasks == null || data.Tasks.Count == 0)
+                throw new InvalidOperationException(
+                    $"В файле для урока {data.LessonId} нет заданий.");
+
+            var alreadyExists = await context.Tasks
+                .AnyAsync(
+                    t => t.LessonId == data.LessonId,
+                    cancellationToken);
+
+            if (alreadyExists)
+            {
+                Console.WriteLine(
+                    $"Задания для урока {data.LessonId} уже существуют. Импорт пропущен.");
+
+                return;
             }
 
-            var singleChoiceTask = new TaskModel
+            var tasks = data.Tasks.Select(taskData => new TaskModel
             {
-                LessonId = lessonId,
-                Title = "Проверка знаний об инкапсуляции",
-                Description = "Выберите правильное определение инкапсуляции.",
-                Content = "Что означает инкапсуляция в ООП?",
-                Type = TaskType.SingleChoice,
-                Points = 5,
-                OrderIndex = 1,
-                Options = new List<TaskOption>
-            {
-                new()
-                {
-                    Text = "Объединение данных и методов работы с ними внутри класса.",
-                    IsCorrect = true,
-                    OrderIndex = 1
-                },
-                new()
-                {
-                    Text = "Создание нескольких классов с одинаковыми методами.",
-                    IsCorrect = false,
-                    OrderIndex = 2
-                },
-                new()
-                {
-                    Text = "Наследование свойств одного класса другим.",
-                    IsCorrect = false,
-                    OrderIndex = 3
-                }
-            }
-            };
+                LessonId = data.LessonId,
+                Title = taskData.Title,
+                Description = taskData.Description,
+                Content = taskData.Content,
+                Type = taskData.Type,
+                Points = taskData.Points,
+                OrderIndex = taskData.OrderIndex,
+                CodeLanguage = taskData.CodeLanguage,
+                StarterCode = taskData.StarterCode,
+                CorrectAnswer = taskData.CorrectAnswer,
 
-            var multipleChoiceTask = new TaskModel
-            {
-                LessonId = lessonId,
-                Title = "Принципы ООП",
-                Description = "Выберите все правильные варианты.",
-                Content = "Какие из перечисленных понятий являются основными принципами ООП?",
-                Type = TaskType.MultipleChoice,
-                Points = 10,
-                OrderIndex = 2,
-                Options = new List<TaskOption>
-            {
-                new()
+                Options = taskData.Options.Select(option => new TaskOption
                 {
-                    Text = "Инкапсуляция",
-                    IsCorrect = true,
-                    OrderIndex = 1
-                },
-                new()
-                {
-                    Text = "Наследование",
-                    IsCorrect = true,
-                    OrderIndex = 2
-                },
-                new()
-                {
-                    Text = "Полиморфизм",
-                    IsCorrect = true,
-                    OrderIndex = 3
-                },
-                new()
-                {
-                    Text = "Компиляция",
-                    IsCorrect = false,
-                    OrderIndex = 4
-                }
-            }
-            };
+                    Text = option.Text,
+                    IsCorrect = option.IsCorrect,
+                    OrderIndex = option.OrderIndex
+                }).ToList(),
 
-            var codeTask = new TaskModel
-            {
-                LessonId = lessonId,
-                Title = "Первый метод",
-                Description = "Напишите простой метод на C#.",
-                Content = "Создайте метод, который возвращает сумму двух целых чисел.",
-                Type = TaskType.Code,
-                Points = 15,
-                OrderIndex = 3,
-                CodeLanguage = "csharp",
-                StarterCode = "public int Sum(int a, int b)\n{\n    \n}",
-                TestCases = new List<TaskTestCase>
-            {
-                new()
+                TestCases = taskData.TestCases.Select(testCase => new TaskTestCase
                 {
-                    Input = "2 3",
-                    ExpectedOutput = "5",
-                    IsHidden = false,
-                    OrderIndex = 1
-                },
-                new()
-                {
-                    Input = "10 20",
-                    ExpectedOutput = "30",
-                    IsHidden = true,
-                    OrderIndex = 2
-                }
-            }
-            };
+                    Input = testCase.Input,
+                    ExpectedOutput = testCase.ExpectedOutput,
+                    IsHidden = testCase.IsHidden,
+                    OrderIndex = testCase.OrderIndex
+                }).ToList()
 
-            context.Tasks.AddRange(
-                singleChoiceTask,
-                multipleChoiceTask,
-                codeTask);
+            }).ToList();
+
+            context.Tasks.AddRange(tasks);
 
             await context.SaveChangesAsync(cancellationToken);
+
+            Console.WriteLine(
+                $"Для урока {data.LessonId} импортировано заданий: {tasks.Count}.");
         }
     }
 }

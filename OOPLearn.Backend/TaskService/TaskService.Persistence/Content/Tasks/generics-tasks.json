@@ -1,0 +1,113 @@
+{
+  "LessonId": "0fc2f21c-e154-4c6b-849a-ed7eebb78767",
+  "Tasks": [
+    {
+      "Title": "Зачем нужны обобщения",
+      "Description": "Проверьте понимание назначения generics.",
+      "Content": "Какое преимущество даёт `List<int>` по сравнению с коллекцией `List<object>`?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Компилятор проверяет, что в список добавляются значения типа int, и не требуется приведение при чтении.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Список автоматически сортирует числа.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Список может хранить только одно значение.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Обобщения позволяют менять тип элементов во время выполнения.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Параметр типа",
+      "Description": "Вспомните обозначение параметра типа.",
+      "Content": "Как обычно называют параметр типа в объявлении `public class Box<...>`?",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 2,
+      "CorrectAnswer": "T"
+    },
+    {
+      "Title": "Ограничение where",
+      "Description": "Определите, зачем задаются ограничения типа.",
+      "Content": "Есть интерфейс `IEntity` со свойством `Id`. Какое ограничение позволит обобщённому классу обращаться к `item.Id`?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "where T : class",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "where T : IEntity",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "where T : new()",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "where T : struct",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Обобщённый класс",
+      "Description": "Предскажите вывод программы.",
+      "Content": "```csharp\npublic class Box<T>\n{\n    public T Value { get; set; }\n    public Box(T value) => Value = value;\n}\n\nvar box = new Box<int>(42);\nConsole.WriteLine(box.Value);\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "42"
+    },
+    {
+      "Title": "Где применяются generics",
+      "Description": "Выберите верные утверждения о generics.",
+      "Content": "Какие утверждения верны?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "Обобщённый метод может находиться в необобщённом классе.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Обобщённый интерфейс может описывать типизированный репозиторий.",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Параметр типа T является ключевым словом языка C#.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Ограничения where сообщают компилятору, какие типы допустимы и какие операции доступны.",
+          "IsCorrect": true,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

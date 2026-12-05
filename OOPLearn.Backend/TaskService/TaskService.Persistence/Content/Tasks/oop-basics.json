@@ -1,0 +1,60 @@
+{
+  "LessonId": "e0e9263b-e4cd-4d4e-a3e9-8bbf28f696b3",
+  "Tasks": [
+    {
+      "Title": "Проверка знаний об инкапсуляции",
+      "Description": "Выберите правильное определение инкапсуляции.",
+      "Content": "Что означает инкапсуляция в ООП?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Объединение данных и методов работы с ними внутри класса.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Создание нескольких классов с одинаковыми методами.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Наследование свойств одного класса другим.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        }
+      ]
+    },
+    {
+      "Title": "Принципы ООП",
+      "Description": "Выберите все правильные варианты.",
+      "Content": "Какие из перечисленных понятий являются основными принципами ООП?",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Инкапсуляция",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Наследование",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Полиморфизм",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Компиляция",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '../services/api'
+import { marked } from 'marked'
+import DOMPurify from 'dompurify'
 import AppIcon from '../components/AppIcon.vue'
 
 interface TaskOption {
@@ -73,6 +75,13 @@ const isCodeTask = computed(() => task.value?.type === 'CodeSnippet')
 const isTextAnswerTask = computed(
     () => isFillBlank.value || isOutputPrediction.value
 )
+
+const renderedTaskContent = computed(() => {
+    const content = task.value?.content ?? ''
+
+    return DOMPurify.sanitize(marked.parse(content) as string)
+})
+
 const isAlreadyCompleted = computed(
   () => previousSubmission.value?.status === 'Accepted'
 );
@@ -267,7 +276,10 @@ onMounted(loadTask)
                     <p>Повторное выполнение этого задания не требуется.</p>
                 </div>
                 <h2>Условие задания</h2>
-                <p class="task-question">{{ task.content }}</p>
+                <div
+                    class="task-question markdown-content"
+                    v-html="renderedTaskContent"
+                ></div>
                 
                 <div v-if="isSingleChoice || isMultipleChoice" class="options">
                     <h3>
@@ -605,5 +617,86 @@ onMounted(loadTask)
 
 .text-answer textarea::placeholder {
     color: #94a3b8;
+}
+
+/* Markdown-контент задания */
+.task-question {
+    white-space: normal;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.markdown-content :deep(p) {
+    margin: 0 0 1rem;
+}
+
+.markdown-content :deep(p:last-child) {
+    margin-bottom: 0;
+}
+
+/* Встроенный код */
+.markdown-content :deep(code) {
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.35rem;
+    background: #f1f5f9;
+    color: #db2777;
+    font-family: Consolas, monospace;
+    font-size: 0.9em;
+}
+
+/* Блоки кода */
+.markdown-content :deep(pre) {
+    margin: 1rem 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+.markdown-content :deep(pre code) {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Списки */
+.markdown-content :deep(ul),
+.markdown-content :deep(ol) {
+    padding-left: 1.5rem;
+    margin: 0.75rem 0 1rem;
+}
+
+.markdown-content :deep(li) {
+    margin-bottom: 0.4rem;
+}
+
+/* Заголовки */
+.markdown-content :deep(h1),
+.markdown-content :deep(h2),
+.markdown-content :deep(h3),
+.markdown-content :deep(h4) {
+    margin: 1.25rem 0 0.75rem;
+    color: #1e293b;
+}
+
+/* Таблицы */
+.markdown-content :deep(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.markdown-content :deep(th),
+.markdown-content :deep(td) {
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.markdown-content :deep(th) {
+    background: #f1f5f9;
 }
 </style>

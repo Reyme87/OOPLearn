@@ -1,0 +1,134 @@
+{
+  "LessonId": "f924b6da-d834-4955-99d2-f1970540b957",
+  "Tasks": [
+    {
+      "Title": "Назначение наследования",
+      "Description": "Какова основная роль наследования в объектно-ориентированной модели?",
+      "Content": "Есть базовый класс `Employee` и производный `Manager`. Как лучше описать связь между ними?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "`Manager` является специализированным видом `Employee` и наследует его доступные члены",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "`Employee` хранит ссылку на каждый созданный `Manager`",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "`Manager` автоматически становится интерфейсом",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Наследование копирует исходный код базового класса в файл производного класса",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Вызов конструктора base",
+      "Description": "Что делает `base(...)` в конструкторе производного класса?",
+      "Content": "Рассмотрите конструктор:\n```csharp\npublic Manager(string name, int level) : base(name)\n{\n    Level = level;\n}\n```\nКаково назначение `base(name)`?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Вызывает конструктор базового класса, передавая ему `name`",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Создаёт новый объект базового класса отдельно от `Manager`",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Вызывает метод `Name` у текущего объекта",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Запрещает переопределение методов базового класса",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "virtual, override и sealed",
+      "Description": "Выберите верные утверждения о механизмах наследования C#.",
+      "Content": "Какие утверждения верны?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "Метод `virtual` может быть переопределён в производном классе",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "`override` используется для переопределения виртуального или абстрактного члена базового класса",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "`sealed` на классе запрещает наследоваться от него",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "`protected` делает член доступным из любого несвязанного класса",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Вызов переопределённого метода",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\nclass Employee\n{\n    public virtual string GetRole() => \"Сотрудник\";\n}\n\nclass Manager : Employee\n{\n    public override string GetRole() => \"Менеджер\";\n}\n\npublic class Program\n{\n    public static void Main()\n    {\n        Employee employee = new Manager();\n        Console.WriteLine(employee.GetRole());\n    }\n}\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "Менеджер"
+    },
+    {
+      "Title": "Когда наследование мешает",
+      "Description": "Какой признак указывает, что наследование, вероятно, выбрано неудачно?",
+      "Content": "Класс `Report` наследуется от `File`, потому что отчёт сохраняется в файл. При этом отчёт не является разновидностью файла и может сохраняться в базу данных. Как лучше оценить такую модель?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "Связь «является» не отражает предметную область; лучше рассмотреть композицию или отдельный контракт хранения",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Наследование всегда предпочтительнее композиции",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Нужно сделать `File` sealed, чтобы модель стала корректной",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Следует перенести все методы `Report` в `object`",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

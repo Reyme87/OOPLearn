@@ -1,0 +1,136 @@
+{
+  "LessonId": "c80c0d68-2294-4df4-91ae-54c17340a356",
+  "Tasks": [
+    {
+      "Title": "Что копируется при присваивании ссылочного типа?",
+      "Description": "Выберите верное утверждение о присваивании переменной ссылочного типа другой переменной того же типа.",
+      "Content": "Есть класс `Player`. Выполнено присваивание `Player second = first;`. Что именно копируется?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Сам объект целиком создаётся заново",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Копируется ссылка на тот же объект",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Копируются только публичные свойства объекта",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Переменная `first` становится недоступной",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Поведение значимых и ссылочных типов",
+      "Description": "Отметьте все верные утверждения.",
+      "Content": "Какие утверждения соответствуют модели значимых и ссылочных типов в C#?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "При присваивании структуры копируется её значение",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "При присваивании ссылочной переменной копируется ссылка",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Изменение объекта через одну из двух скопированных ссылок видно через другую",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Любой класс автоматически передаётся в метод по `ref`",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "Структура всегда хранится непосредственно в стеке",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        }
+      ]
+    },
+    {
+      "Title": "Предсказание результата: копирование структуры",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\npublic struct Point\n{\n    public int X { get; set; }\n}\n\nvar first = new Point { X = 3 };\nvar second = first;\nsecond.X = 8;\nConsole.WriteLine(first.X);\nConsole.WriteLine(second.X);\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "3\n8"
+    },
+    {
+      "Title": "Предсказание результата: общая ссылка",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\npublic class Player\n{\n    public int Score { get; set; }\n}\n\nvar first = new Player { Score = 10 };\nvar second = first;\nsecond.Score = 25;\nConsole.WriteLine(first.Score);\nConsole.WriteLine(ReferenceEquals(first, second));\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "25\nTrue"
+    },
+    {
+      "Title": "Передача параметров",
+      "Description": "Заполните пропуск ключевым словом, которое позволяет методу изменить значение переменной вызывающего кода.",
+      "Content": "Чтобы метод мог изменить исходную переменную типа `int`, в объявлении параметра и при вызове используют ключевое слово `_____`.",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "ref"
+    },
+    {
+      "Title": "Безопасное обращение к nullable-значению",
+      "Description": "Укажите оператор, который возвращает значение справа, если выражение слева равно `null`.",
+      "Content": "В выражении `int age = optionalAge _____ 18;` нужно использовать оператор, задающий значение по умолчанию при `null`.",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 6,
+      "CorrectAnswer": "??"
+    },
+    {
+      "Title": "Сравнение объектов",
+      "Description": "Выберите корректное описание методов и операторов сравнения.",
+      "Content": "Два разных экземпляра класса `Counter` имеют одинаковое значение свойства `Value`. Какое утверждение верно, если класс не переопределяет сравнение?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 7,
+      "Options": [
+        {
+          "Text": "`ReferenceEquals(x, y)` вернёт `true`, потому что значения свойств совпадают",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "`ReferenceEquals(x, y)` проверяет, ссылаются ли переменные на один экземпляр",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "`==` всегда сравнивает все поля любого класса",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "`GetHashCode` проверяет, являются ли ссылки идентичными",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

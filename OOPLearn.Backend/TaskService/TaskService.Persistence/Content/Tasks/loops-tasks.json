@@ -1,0 +1,89 @@
+{
+  "LessonId": "b04e95ff-f941-49b7-a106-40082c46d5e7",
+  "Tasks": [
+    {
+      "Title": "Выбор подходящего цикла",
+      "Description": "Соотнесите задачу с назначением циклов C#.",
+      "Content": "Какой цикл обычно удобнее использовать для последовательного перебора всех элементов массива, если индекс не нужен?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "foreach",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "do-while",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "switch",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "if",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Работа цикла while",
+      "Description": "Определите количество итераций цикла с предварительной проверкой условия.",
+      "Content": "Сколько раз будет выведено слово \"Попытка\"?\n\nint attempts = 0;\nwhile (attempts < 3)\n{\n    Console.WriteLine(\"Попытка\");\n    attempts++;\n}",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 2,
+      "CorrectAnswer": "3"
+    },
+    {
+      "Title": "Особенность do-while",
+      "Description": "Проверьте, когда выполняется проверка условия do-while.",
+      "Content": "Сколько раз выполнится тело цикла, если условие изначально ложно?\n\ndo\n{\n    Console.WriteLine(\"Выполнено\");\n}\nwhile (false);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "1"
+    },
+    {
+      "Title": "Счётчик цикла for",
+      "Description": "Определите последовательность значений счётчика.",
+      "Content": "Что выведет программа?\n\nfor (int i = 0; i < 5; i++)\n{\n    Console.Write(i);\n}",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "01234"
+    },
+    {
+      "Title": "Операторы break и continue",
+      "Description": "Различайте досрочное завершение цикла и пропуск итерации.",
+      "Content": "Что выведет программа?\n\nfor (int i = 1; i <= 5; i++)\n{\n    if (i == 3)\n        continue;\n    Console.Write(i);\n}",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "1245"
+    },
+    {
+      "Title": "Вложенные циклы",
+      "Description": "Посчитайте количество выполнений тела внутреннего цикла.",
+      "Content": "Сколько раз выполнится Console.Write(\"*\")?\n\nfor (int row = 1; row <= 3; row++)\n{\n    for (int column = 1; column <= 3; column++)\n    {\n        Console.Write(\"*\");\n    }\n}",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 6,
+      "CorrectAnswer": "9"
+    },
+    {
+      "Title": "Сумма чисел от 1 до N",
+      "Description": "Рассчитайте результат накопления суммы в цикле.",
+      "Content": "Что выведет программа при n = 5?\n\nint n = 5;\nint sum = 0;\nfor (int i = 1; i <= n; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 7,
+      "CorrectAnswer": "15"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "LessonId": "58bae9f3-a450-426f-a899-0a19bc9da127",
+  "Tasks": [
+    {
+      "Title": "Выбор типа для данных",
+      "Description": "Подберите типы данных для разных значений.",
+      "Content": "Какие типы лучше всего подходят для хранения цены товара с десятичной частью и признака активности пользователя?",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Для цены — decimal.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Для признака активности — bool.",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Для цены — bool.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Для признака активности — string.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Целочисленные типы",
+      "Description": "Проверьте знание диапазонов целочисленных типов.",
+      "Content": "Какой из перечисленных типов может хранить значение 8_000_000_000?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "long",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "int",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "short",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "byte",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Дробные типы и денежные значения",
+      "Description": "Разберитесь, какой тип использовать для денежных расчётов.",
+      "Content": "Какой тип обычно выбирают для денежных значений, когда важна десятичная точность?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "decimal",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "float",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "bool",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "char",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Символ или строка",
+      "Description": "Закрепите различие между char и string.",
+      "Content": "Что будет выведено в консоль?\n\nchar grade = 'A';\nstring name = \"Alex\";\nConsole.WriteLine(grade + name);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "AAlex"
+    },
+    {
+      "Title": "Вывод типа через var",
+      "Description": "Проверьте понимание статической типизации переменных var.",
+      "Content": "Какой тип будет у переменной city после выполнения инструкции?\n\nvar city = \"Warsaw\";\n\nУкажите название типа.",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "string"
+    },
+    {
+      "Title": "Преобразование типов",
+      "Description": "Определите результат явного преобразования double в int.",
+      "Content": "Какое значение будет выведено?\n\ndouble value = 9.8;\nint whole = (int)value;\nConsole.WriteLine(whole);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 6,
+      "CorrectAnswer": "9"
+    },
+    {
+      "Title": "Безопасный разбор числа",
+      "Description": "Закрепите использование int.TryParse.",
+      "Content": "Какое значение будет выведено при успешном преобразовании строки \"123\"?\n\nstring input = \"123\";\nif (int.TryParse(input, out int result))\n{\n    Console.WriteLine(result);\n}",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 7,
+      "CorrectAnswer": "123"
+    }
+  ]
+}

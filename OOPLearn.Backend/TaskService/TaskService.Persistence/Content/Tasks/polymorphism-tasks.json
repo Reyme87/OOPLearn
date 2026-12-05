@@ -1,0 +1,134 @@
+{
+  "LessonId": "d6aea2cb-976f-4c76-b066-8788139dcfd9",
+  "Tasks": [
+    {
+      "Title": "Смысл полиморфизма",
+      "Description": "Что позволяет делать полиморфизм?",
+      "Content": "В приложении разные способы оплаты реализуют общий контракт `IPaymentMethod`. Сервис принимает `IPaymentMethod`, не зная конкретного способа оплаты. Какое преимущество это даёт?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Один код может работать с объектами разных реализаций через общий тип или контракт",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Все реализации обязаны иметь одинаковый внутренний код",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Тип объекта всегда определяется только именем переменной",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Полиморфизм запрещает добавлять новые реализации",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Тип переменной и тип объекта",
+      "Description": "Какой метод будет вызван при приведённом коде?",
+      "Content": "```csharp\nclass Animal\n{\n    public virtual string Speak() => \"Звук\";\n}\n\nclass Dog : Animal\n{\n    public override string Speak() => \"Гав\";\n}\n\nAnimal pet = new Dog();\nConsole.WriteLine(pet.Speak());\n```",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Гав — вызывается переопределённая реализация фактического объекта",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Звук — всегда вызывается реализация типа переменной",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Код не скомпилируется из-за типа переменной `Animal`",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Ничего — виртуальные методы нельзя вызывать через базовый тип",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Полиморфная коллекция",
+      "Description": "Выберите верные утверждения о коллекции базового типа.",
+      "Content": "Есть классы `CardPayment` и `CashPayment`, наследующие `PaymentMethod`. Создан список `List<PaymentMethod>`. Какие утверждения верны?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "В список можно поместить экземпляры обоих производных классов",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "При вызове переопределённого метода у элемента будет использоваться реализация фактического объекта",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Все элементы списка после добавления становятся объектами самого `PaymentMethod`",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Коллекция базового типа может содержать только один конкретный производный тип",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Полиморфный вызов через интерфейс",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\ninterface INotifier\n{\n    void Send();\n}\n\nclass EmailNotifier : INotifier\n{\n    public void Send() => Console.WriteLine(\"Email\");\n}\n\nclass SmsNotifier : INotifier\n{\n    public void Send() => Console.WriteLine(\"SMS\");\n}\n\npublic class Program\n{\n    public static void Main()\n    {\n        INotifier notifier = new SmsNotifier();\n        notifier.Send();\n    }\n}\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "SMS"
+    },
+    {
+      "Title": "Перегрузка и переопределение",
+      "Description": "Чем перегрузка метода отличается от переопределения?",
+      "Content": "Сравните методы с одинаковым именем в одном классе и метод `override` в производном классе.",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "Перегрузка использует разные наборы параметров; переопределение заменяет виртуальную реализацию базового класса",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Перегрузка всегда требует наследования, а переопределение — нет",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Это два названия одного и того же механизма",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Переопределение меняет только возвращаемый тип метода",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

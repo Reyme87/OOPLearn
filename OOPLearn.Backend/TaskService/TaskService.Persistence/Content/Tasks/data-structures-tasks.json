@@ -1,0 +1,113 @@
+{
+  "LessonId": "9bcd3123-faad-4f2c-a271-644ef84d92be",
+  "Tasks": [
+    {
+      "Title": "Массив или List<T>",
+      "Description": "Выберите структуру для описанного сценария.",
+      "Content": "Количество элементов заранее известно и после создания не должно меняться. К какой структуре логичнее обратиться?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "List<T>",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Dictionary<TKey, TValue>",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Массив",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Queue<T>",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Поиск по ключу",
+      "Description": "Определите подходящую коллекцию.",
+      "Content": "Нужно быстро получать пользователя по уникальному идентификатору. Какая коллекция лучше всего подходит?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "List<User>",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Dictionary<int, User>",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Stack<User>",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "HashSet<User>",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Работа HashSet<T>",
+      "Description": "Предскажите количество элементов после добавления.",
+      "Content": "```csharp\nHashSet<string> pages = new();\npages.Add(\"/home\");\npages.Add(\"/profile\");\npages.Add(\"/home\");\nConsole.WriteLine(pages.Count);\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "2"
+    },
+    {
+      "Title": "Очередь FIFO",
+      "Description": "Предскажите, какой элемент будет извлечён первым.",
+      "Content": "```csharp\nQueue<string> queue = new();\nqueue.Enqueue(\"Заявка A\");\nqueue.Enqueue(\"Заявка B\");\nConsole.WriteLine(queue.Dequeue());\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "Заявка A"
+    },
+    {
+      "Title": "Свойства коллекций",
+      "Description": "Выберите верные утверждения.",
+      "Content": "Какие утверждения верны?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "List<T> сохраняет порядок элементов и предоставляет доступ по индексу.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "HashSet<T> предназначен для хранения повторяющихся элементов с сохранением их количества.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Stack<T> работает по принципу LIFO.",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Dictionary<TKey, TValue> требует уникальности ключей.",
+          "IsCorrect": true,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

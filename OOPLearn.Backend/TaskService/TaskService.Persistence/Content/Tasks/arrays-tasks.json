@@ -1,0 +1,110 @@
+{
+  "LessonId": "7a83b336-ffc2-4c6e-9b8f-00e4ee3e8395",
+  "Tasks": [
+    {
+      "Title": "Индексация массива",
+      "Description": "Закрепите правило нумерации элементов массива.",
+      "Content": "Какой индекс имеет первый элемент массива в C#?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "0",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "1",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "-1",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Length",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Создание массива",
+      "Description": "Определите начальные значения элементов нового массива int.",
+      "Content": "Что выведет программа?\n\nint[] numbers = new int[4];\nConsole.WriteLine(numbers[2]);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 2,
+      "CorrectAnswer": "0"
+    },
+    {
+      "Title": "Свойство Length",
+      "Description": "Определите количество элементов и последний допустимый индекс.",
+      "Content": "Что выведет программа?\n\nstring[] cities = { \"Варшава\", \"Прага\", \"Берлин\" };\nConsole.WriteLine(cities.Length);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "3"
+    },
+    {
+      "Title": "Перебор элементов массива",
+      "Description": "Выберите верные утверждения о циклах for и foreach при работе с массивами.",
+      "Content": "Какие утверждения верны?",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 4,
+      "Options": [
+        {
+          "Text": "for удобен, когда нужен индекс элемента.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "foreach последовательно получает элементы коллекции без необходимости вручную управлять индексом.",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Индексация массива начинается с единицы.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "foreach автоматически изменяет элементы исходного массива.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Двумерный массив",
+      "Description": "Определите значение элемента по индексу строки и столбца.",
+      "Content": "Что выведет программа?\n\nint[,] matrix =\n{\n    { 1, 2, 3 },\n    { 4, 5, 6 }\n};\nConsole.WriteLine(matrix[1, 2]);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "6"
+    },
+    {
+      "Title": "Поиск элемента",
+      "Description": "Проверьте понимание результата Array.IndexOf, если элемент найден.",
+      "Content": "Что выведет программа?\n\nint[] values = { 7, 2, 9, 1 };\nConsole.WriteLine(Array.IndexOf(values, 9));",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 6,
+      "CorrectAnswer": "2"
+    },
+    {
+      "Title": "Сумма и среднее массива",
+      "Description": "Рассчитайте сумму элементов и среднее значение массива.",
+      "Content": "Какое среднее значение будет выведено?\n\nint[] temperatures = { 10, 20, 30 };\nint sum = 0;\nforeach (int temperature in temperatures)\n{\n    sum += temperature;\n}\ndouble average = (double)sum / temperatures.Length;\nConsole.WriteLine(average);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 7,
+      "CorrectAnswer": "20"
+    }
+  ]
+}

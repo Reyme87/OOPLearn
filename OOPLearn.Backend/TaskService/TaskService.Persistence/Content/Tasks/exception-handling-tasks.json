@@ -1,0 +1,136 @@
+{
+  "LessonId": "a869368d-eba2-4190-b557-48b917a70199",
+  "Tasks": [
+    {
+      "Title": "Когда использовать исключения",
+      "Description": "Выберите подходящий способ обработки ожидаемого некорректного пользовательского ввода.",
+      "Content": "Пользователь вводит возраст. Если строка не является целым числом, программа должна попросить ввести значение повторно. Какой подход предпочтительнее?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Каждый раз вызывать `int.Parse` и использовать исключение для обычного ветвления",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Использовать `int.TryParse` и проверить результат",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Перехватывать любое исключение пустым `catch`",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Выбрасывать `OutOfMemoryException` при неверном вводе",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Правила обработки исключений",
+      "Description": "Отметьте все верные утверждения.",
+      "Content": "Какие рекомендации по обработке исключений соответствуют материалу урока?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Более конкретные типы исключений следует размещать раньше общих",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Пустой `catch` может скрыть проблему",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "`using` автоматически освобождает ресурс через `Dispose`",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Исключения следует использовать для любого обычного ветвления",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "Технические детали исключения всегда нужно показывать конечному пользователю",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        }
+      ]
+    },
+    {
+      "Title": "Предсказание результата: try и catch",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\ntry\n{\n    int age = int.Parse(\"abc\");\n    Console.WriteLine(age);\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"Ошибка формата\");\n}\nConsole.WriteLine(\"Продолжение\");\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "Ошибка формата\nПродолжение"
+    },
+    {
+      "Title": "Предсказание результата: finally",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\ntry\n{\n    Console.WriteLine(\"Try\");\n}\nfinally\n{\n    Console.WriteLine(\"Finally\");\n}\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "Try\nFinally"
+    },
+    {
+      "Title": "Повторный выброс исключения",
+      "Description": "Заполните пропуск ключевым словом, которое повторно выбрасывает текущее исключение, сохраняя исходную информацию о стеке вызовов.",
+      "Content": "Внутри `catch` для повторного выброса того же исключения следует написать `_____;`, а не `throw ex;`.",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "throw"
+    },
+    {
+      "Title": "Проверка аргумента",
+      "Description": "Укажите тип стандартного исключения для аргумента, значение которого выходит за допустимый диапазон.",
+      "Content": "Метод принимает процент скидки. Если значение меньше 0 или больше 100, следует выбросить `_____` для параметра `percent`.",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 6,
+      "CorrectAnswer": "ArgumentOutOfRangeException"
+    },
+    {
+      "Title": "Собственные исключения",
+      "Description": "Выберите верное утверждение о пользовательских типах исключений.",
+      "Content": "Для ситуации «недостаточно товара на складе» создаётся `InsufficientStockException`. От какого базового класса обычно должен наследоваться такой тип?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 7,
+      "Options": [
+        {
+          "Text": "`System.Object` напрямую, без других требований",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "`Exception`",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "`IOException` во всех случаях",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "`AggregateException` обязательно",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "LessonId": "4ba10c10-4925-4117-905b-daf2dfc8102c",
+  "Tasks": [
+    {
+      "Title": "Вызов метода",
+      "Description": "Проверьте понимание объявления и вызова метода без возвращаемого значения.",
+      "Content": "Сколько раз будет выведено сообщение?\n\nstatic void ShowWelcome()\n{\n    Console.WriteLine(\"Добро пожаловать!\");\n}\n\nShowWelcome();\nShowWelcome();",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 1,
+      "CorrectAnswer": "2"
+    },
+    {
+      "Title": "Параметры и аргументы",
+      "Description": "Различайте параметры метода и значения, передаваемые при вызове.",
+      "Content": "В объявлении `static void Greet(string name)` что является параметром метода?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "name",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Greet",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "string",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "значение \"Мария\" при вызове Greet(\"Мария\")",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Возвращаемое значение",
+      "Description": "Определите результат работы метода, использующего return.",
+      "Content": "Что будет выведено?\n\nstatic int Add(int a, int b)\n{\n    return a + b;\n}\n\nConsole.WriteLine(Add(4, 6));",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "10"
+    },
+    {
+      "Title": "Параметры по умолчанию и именованные аргументы",
+      "Description": "Закрепите правила вызова методов с необязательными и именованными аргументами.",
+      "Content": "Какие вызовы корректны для метода?\n\nstatic void Log(string message, string level = \"INFO\") { }",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 4,
+      "Options": [
+        {
+          "Text": "Log(\"Запуск\");",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Log(\"Ошибка\", \"ERROR\");",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Log(level: \"WARN\", message: \"Проверка\");",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Log();",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "Log(\"Запуск\", 10);",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        }
+      ]
+    },
+    {
+      "Title": "Перегрузка методов",
+      "Description": "Проверьте, какие объявления могут быть перегрузками одного метода.",
+      "Content": "Какие варианты можно объявить как перегрузки метода `Multiply`?",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "Multiply(int a, int b)",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Multiply(double a, double b)",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Multiply(int a, int b, int c)",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Multiply(int x, int y), отличающийся только именами параметров",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "Метод с теми же параметрами, но другим возвращаемым типом",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        }
+      ]
+    },
+    {
+      "Title": "Передача параметра по значению и ref",
+      "Description": "Сравните обычную передачу значения и передачу переменной через ref.",
+      "Content": "Что выведет программа?\n\nstatic void Increase(int number)\n{\n    number++;\n}\n\nint value = 5;\nIncrease(value);\nConsole.WriteLine(value);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 6,
+      "CorrectAnswer": "5"
+    },
+    {
+      "Title": "Использование out",
+      "Description": "Проверьте понимание назначения out и требования к параметру.",
+      "Content": "Какое утверждение о параметре out верно?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 7,
+      "Options": [
+        {
+          "Text": "Метод обязан присвоить параметру out значение до завершения.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Переменная обязательно должна быть инициализирована до вызова метода.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Параметр out нельзя использовать для возврата результата.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "out полностью совпадает с обычной передачей по значению.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "LessonId": "af976f0d-4f8c-457b-ae0f-79348a2c327c",
+  "Tasks": [
+    {
+      "Title": "Основные арифметические операторы",
+      "Description": "Проверьте назначение арифметических операторов C#.",
+      "Content": "Выберите все операторы, которые относятся к основным арифметическим операторам из урока.",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "+",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "-",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "*",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "/",
+          "IsCorrect": true,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "%",
+          "IsCorrect": true,
+          "OrderIndex": 5
+        },
+        {
+          "Text": "&&",
+          "IsCorrect": false,
+          "OrderIndex": 6
+        }
+      ]
+    },
+    {
+      "Title": "Целочисленное деление",
+      "Description": "Определите результат деления двух значений типа int.",
+      "Content": "Что выведет программа?\n\nint result = 7 / 2;\nConsole.WriteLine(result);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 2,
+      "CorrectAnswer": "3"
+    },
+    {
+      "Title": "Приоритет операций",
+      "Description": "Проверьте понимание приоритета умножения и сложения.",
+      "Content": "Какое значение будет выведено?\n\nint result = 2 + 3 * 4;\nConsole.WriteLine(result);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "14"
+    },
+    {
+      "Title": "Составные операторы присваивания",
+      "Description": "Рассчитайте результат последовательного изменения переменной.",
+      "Content": "Что выведет программа?\n\nint score = 10;\nscore += 5;\nscore *= 2;\nConsole.WriteLine(score);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "30"
+    },
+    {
+      "Title": "Префиксный и постфиксный инкремент",
+      "Description": "Различайте порядок изменения и получения значения переменной.",
+      "Content": "Какие значения будут выведены?\n\nint a = 5;\nint b = ++a;\nint x = 5;\nint y = x++;\nConsole.WriteLine($\"{a},{b},{x},{y}\");",
+      "Type": "OutputPrediction",
+      "Points": 10,
+      "OrderIndex": 5,
+      "CorrectAnswer": "6,6,6,5"
+    },
+    {
+      "Title": "Типы и точность деления",
+      "Description": "Определите результат целочисленного деления перед преобразованием в double.",
+      "Content": "Что будет выведено?\n\ndouble result = 5 / 2;\nConsole.WriteLine(result);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 6,
+      "CorrectAnswer": "2"
+    },
+    {
+      "Title": "Остаток от деления",
+      "Description": "Используйте оператор % для определения чётности числа.",
+      "Content": "Какое значение выведет программа?\n\nint number = 14;\nConsole.WriteLine(number % 2 == 0);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 7,
+      "CorrectAnswer": "True"
+    }
+  ]
+}

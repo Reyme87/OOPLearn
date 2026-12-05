@@ -1,0 +1,178 @@
+{
+  "LessonId": "88cecf63-1bf2-4497-a3ae-5c3e1e472b5a",
+  "Tasks": [
+    {
+      "Title": "Класс и объект",
+      "Description": "Различайте описание типа и конкретный экземпляр.",
+      "Content": "Что представляет собой объект в C#?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Конкретный экземпляр класса, созданный во время выполнения программы.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Только шаблон, описывающий поля и методы.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Специальный модификатор доступа.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Метод, который вызывается при завершении программы.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Поля и свойства",
+      "Description": "Закрепите назначение get и set в свойствах.",
+      "Content": "Что делает блок `set` в свойстве C#?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Позволяет задать значение свойства; переданное значение доступно через value.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Возвращает текущее значение свойства.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Создаёт новый экземпляр класса.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Делает свойство статическим.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Методы экземпляра",
+      "Description": "Определите, как метод экземпляра работает с состоянием объекта.",
+      "Content": "Что выведет программа?\n\nclass Counter\n{\n    public int Value { get; private set; }\n    public void Increase() { Value++; }\n}\n\nCounter counter = new Counter();\ncounter.Increase();\nConsole.WriteLine(counter.Value);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 3,
+      "CorrectAnswer": "1"
+    },
+    {
+      "Title": "Конструктор класса",
+      "Description": "Проверьте правила объявления и вызова конструктора.",
+      "Content": "Выберите все верные утверждения о конструкторах классов.",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 4,
+      "Options": [
+        {
+          "Text": "Конструктор имеет имя класса.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Конструктор не объявляет тип возвращаемого значения.",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Конструктор часто используется для начальной настройки объекта.",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Если объявлен собственный конструктор, компилятор всегда автоматически добавляет конструктор без параметров.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "Конструктор вызывается через уже созданный объект как обычный метод.",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        }
+      ]
+    },
+    {
+      "Title": "Модификаторы доступа",
+      "Description": "Определите область доступности членов класса.",
+      "Content": "Какой модификатор ограничивает доступ к члену содержащим его типом?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "private",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "public",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "internal",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "protected",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Статические члены",
+      "Description": "Различайте члены экземпляра и члены самого типа.",
+      "Content": "Как правильно вызвать статический метод `Square` класса `MathHelper`?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 6,
+      "Options": [
+        {
+          "Text": "MathHelper.Square(5)",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "new MathHelper().static Square(5)",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Square.MathHelper(5)",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "this.Square(5) только из любого внешнего метода",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Ссылочная природа объектов",
+      "Description": "Определите последствия копирования ссылки на объект класса.",
+      "Content": "Что выведет программа?\n\nclass Person\n{\n    public int Age { get; set; }\n}\n\nPerson first = new Person { Age = 28 };\nPerson second = first;\nsecond.Age = 29;\nConsole.WriteLine(first.Age);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 7,
+      "CorrectAnswer": "29"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "LessonId": "092435ee-79e9-4ee9-a108-c866cb3942d1",
+  "Tasks": [
+    {
+      "Title": "Назначение структур",
+      "Description": "Определите, для каких моделей данных структура обычно подходит лучше всего.",
+      "Content": "В каком случае использование структуры обычно наиболее естественно?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Для небольшого значения, например координаты или размера, которое естественно копировать.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Для сервиса с долгим жизненным циклом и общей изменяемой идентичностью.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Для любого типа, если требуется максимальная производительность без измерений.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Для модели, которой обязательно нужно наследование от другого класса.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Копирование структуры",
+      "Description": "Проверьте семантику присваивания типов значения.",
+      "Content": "Что выведет программа?\n\nstruct Point\n{\n    public int X;\n}\n\nPoint first = new Point { X = 10 };\nPoint second = first;\nsecond.X = 99;\nConsole.WriteLine(first.X);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 2,
+      "CorrectAnswer": "10"
+    },
+    {
+      "Title": "Поля и свойства структуры",
+      "Description": "Проверьте, какие элементы может содержать структура.",
+      "Content": "Выберите все элементы, которые структура C# может содержать.",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "Поля",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Свойства",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Методы",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Конструкторы",
+          "IsCorrect": true,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "Только поля, но не методы и свойства",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        }
+      ]
+    },
+    {
+      "Title": "Значение по умолчанию",
+      "Description": "Определите начальное значение полей структуры при создании default.",
+      "Content": "Что выведет программа?\n\nstruct Measurement\n{\n    public int Value;\n    public bool IsValid;\n}\n\nMeasurement measurement = default;\nConsole.WriteLine($\"{measurement.Value},{measurement.IsValid}\");",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "0,False"
+    },
+    {
+      "Title": "Передача структуры в метод",
+      "Description": "Разберитесь, что происходит при передаче структуры обычным параметром.",
+      "Content": "Что выведет программа?\n\nstruct Point\n{\n    public int X;\n}\n\nstatic void Change(Point point)\n{\n    point.X = 50;\n}\n\nPoint original = new Point { X = 10 };\nChange(original);\nConsole.WriteLine(original.X);",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "10"
+    },
+    {
+      "Title": "Структура со ссылочным полем",
+      "Description": "Проверьте понимание поверхностного копирования структуры с массивом.",
+      "Content": "Что выведет программа?\n\nstruct DataBox\n{\n    public int[] Values;\n    public int Id;\n}\n\nDataBox a = new DataBox { Id = 1, Values = new[] { 10, 20 } };\nDataBox b = a;\nb.Id = 2;\nb.Values[0] = 500;\nConsole.WriteLine($\"{a.Id},{a.Values[0]}\");",
+      "Type": "OutputPrediction",
+      "Points": 10,
+      "OrderIndex": 6,
+      "CorrectAnswer": "1,500"
+    },
+    {
+      "Title": "readonly struct и выбор типа",
+      "Description": "Закрепите назначение readonly struct и критерии выбора между struct и class.",
+      "Content": "Выберите все верные утверждения.",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 7,
+      "Options": [
+        {
+          "Text": "readonly struct предназначена для описания структуры с неизменяемым состоянием экземпляра.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Структура обычно подходит для небольших значений без самостоятельной идентичности.",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Класс часто выбирают для объектов с идентичностью и совместно изменяемым состоянием.",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "readonly автоматически делает неизменяемыми все объекты, на которые ссылаются поля структуры.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "Структуры всегда хранятся только в стеке.",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "LessonId": "04916ae6-5830-4780-bd62-d21b2b590515",
+  "Tasks": [
+    {
+      "Title": "C# и платформа .NET",
+      "Description": "Проверьте понимание различий между языком C# и платформой .NET.",
+      "Content": "Как правильно описать связь C# и .NET?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "C# — язык программирования, а .NET — платформа выполнения и набор библиотек.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "C# и .NET — два названия одного и того же языка.",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": ".NET — редактор кода, а C# — операционная система.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "C# используется только для разработки игр на Unity.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Вывод в консоль",
+      "Description": "Определите, что выведет программа с использованием Console.Write и Console.WriteLine.",
+      "Content": "Какой результат появится в консоли после выполнения кода?\n\nConsole.Write(\"Привет\");\nConsole.WriteLine(\"!\");\nConsole.Write(\"C#\");",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 2,
+      "CorrectAnswer": "Привет!\nC#"
+    },
+    {
+      "Title": "Объявление переменных",
+      "Description": "Проверьте знание синтаксиса объявления переменных и вывода типа через var.",
+      "Content": "Выберите все корректные утверждения о переменных в C#.",
+      "Type": "MultipleChoice",
+      "Points": 10,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "При объявлении переменной можно указать тип перед её именем.",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Ключевое слово var позволяет определить тип по начальному значению.",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Переменная, объявленная через var, не имеет типа.",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "После объявления переменной ей можно присваивать значения другого несовместимого типа без преобразования.",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Соглашения об именовании",
+      "Description": "Закрепите правила именования переменных, методов и классов.",
+      "Content": "Какое имя соответствует принятому в C# соглашению camelCase для локальной переменной, хранящей имя пользователя?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 4,
+      "Options": [
+        {
+          "Text": "userName",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "UserName",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "USER_NAME",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "user-name",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Арифметические и логические операторы",
+      "Description": "Проверьте понимание выражений, приоритета действий и логических операторов.",
+      "Content": "Какое значение будет присвоено переменной result?\n\nint price = 120;\nint quantity = 3;\nint result = price * quantity - 20;",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 5,
+      "CorrectAnswer": "340"
+    },
+    {
+      "Title": "Комментарии в C#",
+      "Description": "Различайте однострочные, многострочные и XML-комментарии.",
+      "Content": "Какой вид комментария предназначен для документирования типов и методов в формате XML?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 6,
+      "Options": [
+        {
+          "Text": "///",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "//",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "/* */",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "##",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Преобразование введённого значения",
+      "Description": "Закрепите применение int.TryParse для безопасного преобразования строки в число.",
+      "Content": "Какое значение вернёт int.TryParse(\"25\", out int age), если строка успешно преобразуется в целое число? Укажите только значение.",
+      "Type": "FillBlank",
+      "Points": 5,
+      "OrderIndex": 7,
+      "CorrectAnswer": "true"
+    }
+  ]
+}

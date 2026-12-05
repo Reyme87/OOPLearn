@@ -1,0 +1,134 @@
+{
+  "LessonId": "1393ed59-d762-4121-a012-7fb3c9acf674",
+  "Tasks": [
+    {
+      "Title": "Главная цель инкапсуляции",
+      "Description": "Выберите наиболее точное описание назначения инкапсуляции.",
+      "Content": "Класс `BankAccount` хранит баланс и предоставляет методы `Deposit` и `Withdraw`, проверяющие допустимость операций. Для чего прежде всего используется такой подход?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Чтобы скрыть внутреннее состояние и контролировать допустимые изменения объекта",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Чтобы любой класс мог напрямую изменять поля объекта",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Чтобы автоматически создавать производные классы",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Чтобы заменить все методы свойствами",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Что помогает защищать инварианты",
+      "Description": "Выберите все решения, которые помогают сохранять корректное состояние объекта.",
+      "Content": "Рассматривается класс банковского счёта. Какие решения соответствуют инкапсуляции бизнес-правил?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Сделать поле баланса закрытым и изменять его через методы класса",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Проверять сумму пополнения и снятия до изменения баланса",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Открыть публичный сеттер баланса без проверок",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Разрешить любому внешнему коду присваивать отрицательный баланс",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Модификатор protected",
+      "Description": "Какой код может обращаться к члену класса, объявленному с модификатором `protected`?",
+      "Content": "В классе `Vehicle` объявлено поле `protected int Speed;`. Какое утверждение верно?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "К нему могут обращаться сам класс и его наследники",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "К нему могут обращаться только любые классы проекта",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "К нему может обращаться только код внутри того же метода",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "К нему нельзя обращаться даже в производном классе",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Контролируемое изменение состояния",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\npublic class Counter\n{\n    public int Value { get; private set; }\n\n    public void Increase() => Value++;\n}\n\npublic class Program\n{\n    public static void Main()\n    {\n        var counter = new Counter();\n        counter.Increase();\n        counter.Increase();\n        Console.WriteLine(counter.Value);\n    }\n}\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "2"
+    },
+    {
+      "Title": "Плохая инкапсуляция",
+      "Description": "Какой вариант хуже всего соответствует принципу инкапсуляции?",
+      "Content": "У класса `Order` есть свойство `Status`. Какой вариант делает состояние объекта наименее защищённым?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "Публичный сеттер позволяет установить любой статус без проверки",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Изменение статуса выполняется методом `Cancel`, проверяющим текущее состояние",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Свойство доступно только для чтения, а состояние меняют методы класса",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Класс проверяет допустимость перехода перед обновлением статуса",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

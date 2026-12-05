@@ -1,0 +1,134 @@
+{
+  "LessonId": "ae7ab658-19b1-4630-be47-d8f9327dfb2d",
+  "Tasks": [
+    {
+      "Title": "Назначение абстракции",
+      "Description": "Что является результатом удачной абстракции?",
+      "Content": "При проектировании библиотечной системы разработчик оставляет в модели книги только сведения, нужные для поиска и выдачи, а не добавляет все возможные характеристики физического экземпляра. Какой принцип здесь применяется?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 1,
+      "Options": [
+        {
+          "Text": "Выделение существенных характеристик и сокрытие неважных для задачи деталей",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Наследование всех свойств одного класса другим",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Открытие внутреннего состояния всем пользователям",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Автоматическое преобразование класса в интерфейс",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Абстрактный метод",
+      "Description": "Какое требование предъявляется к неабстрактному производному классу, если базовый класс содержит абстрактный метод?",
+      "Content": "```csharp\npublic abstract class Exporter\n{\n    public abstract string Export(string data);\n}\n```\nЧто должен сделать конкретный наследник `CsvExporter`?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 2,
+      "Options": [
+        {
+          "Text": "Реализовать `Export` с помощью `override`",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Объявить ещё один метод `Export` без тела и оставить класс обычным",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Скрыть метод с помощью `new`, не предоставляя реализацию",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Сделать конструктор публичным — этого достаточно",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Абстрактный класс и интерфейс",
+      "Description": "Выберите верные утверждения в соответствии с назначением этих средств C#.",
+      "Content": "Какие утверждения верны?",
+      "Type": "MultipleChoice",
+      "Points": 5,
+      "OrderIndex": 3,
+      "Options": [
+        {
+          "Text": "Абстрактный класс может содержать состояние и общую реализацию",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Интерфейс позволяет задать контракт для типов, не связанных общей иерархией",
+          "IsCorrect": true,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Конкретный класс может реализовать несколько интерфейсов",
+          "IsCorrect": true,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Абстрактный класс можно напрямую создать оператором `new`",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    },
+    {
+      "Title": "Общая реализация базового класса",
+      "Description": "Укажите точный вывод программы.",
+      "Content": "```csharp\nabstract class ReportExporter\n{\n    public abstract string Export();\n\n    public void Print() => Console.WriteLine(Export());\n}\n\nclass TextExporter : ReportExporter\n{\n    public override string Export() => \"TXT\";\n}\n\npublic class Program\n{\n    public static void Main()\n    {\n        ReportExporter exporter = new TextExporter();\n        exporter.Print();\n    }\n}\n```",
+      "Type": "OutputPrediction",
+      "Points": 5,
+      "OrderIndex": 4,
+      "CorrectAnswer": "TXT"
+    },
+    {
+      "Title": "Выбор абстракции для сервиса",
+      "Description": "Какой вариант лучше подходит, если сервису важно только сохранять документ, а конкретное хранилище может быть файловым или базой данных?",
+      "Content": "Сервис должен вызывать операцию `Save`, не завися от внутреннего механизма хранения. Какую модель разумнее использовать?",
+      "Type": "SingleChoice",
+      "Points": 5,
+      "OrderIndex": 5,
+      "Options": [
+        {
+          "Text": "Интерфейс `IDocumentStorage` с методом `Save`",
+          "IsCorrect": true,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "Создавать в сервисе конкретный `LocalDocumentStorage` при каждом сохранении",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "Наследовать сервис от файловой системы",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "Сделать все методы сервиса статическими",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        }
+      ]
+    }
+  ]
+}

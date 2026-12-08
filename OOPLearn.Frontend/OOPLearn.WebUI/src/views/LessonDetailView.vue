@@ -8,7 +8,12 @@ import DOMPurify from 'dompurify';
 
 interface LessonMedia {
   id: string;
-  [key: string]: unknown;
+  fileName: string;
+  contentType: string;
+  mediaType: number;
+  description: string | null;
+  url: string;
+  orderIndex: number;
 }
 
 interface LessonSection {
@@ -172,6 +177,30 @@ onMounted(fetchLessonDetail);
 
             <h2>{{ activeSection.title }}</h2>
           </div>
+          
+          <div
+            v-if="activeSection.media?.length"
+            class="section-media"
+          >
+            <figure
+              v-for="item in [...activeSection.media].sort(
+                (a, b) => a.orderIndex - b.orderIndex
+              )"
+              :key="item.id"
+              class="media-item"
+            >
+              <img
+                v-if="item.mediaType === 1 && item.contentType.startsWith('image/')"
+                :src="item.url"
+                :alt="item.description || item.fileName"
+                loading="lazy"
+              />
+
+              <figcaption v-if="item.description">
+                {{ item.description }}
+              </figcaption>
+            </figure>
+          </div>
 
           <div
             class="section-text markdown-content"
@@ -188,14 +217,6 @@ onMounted(fetchLessonDetail);
             </div>
 
             <pre><code>{{ activeSection.codeExample }}</code></pre>
-          </div>
-
-          <div
-            v-if="activeSection.media?.length"
-            class="media-placeholder"
-          >
-            В этой секции есть дополнительные материалы.
-            Отображение медиа подключим после уточнения структуры LessonMediaDto.
           </div>
         </section>
 
@@ -527,5 +548,36 @@ onMounted(fetchLessonDetail);
   padding-left: 1rem;
   color: #64748b;
   margin: 1rem 0;
+}
+
+.section-media {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.media-item {
+  margin: 0;
+  text-align: center;
+}
+
+.media-item img {
+  display: block;
+  max-width: 100%;
+  max-height: 600px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.75rem;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.media-item figcaption {
+  margin-top: 0.75rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 </style>

@@ -14,7 +14,7 @@ namespace LessonService.Application.DTOs
 
         public string? Description { get; set; }
 
-        public string S3Key { get; set; }
+        public string Url { get; set; }
             = string.Empty;
 
         public int OrderIndex { get; set; }

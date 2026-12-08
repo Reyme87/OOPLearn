@@ -1,3 +1,4 @@
+using LessonService.Application.Interfaces;
 using LessonService.Infrastructure;
 using LessonService.Persistence;
 using LessonServiceApp.Services;
@@ -20,8 +21,9 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var fileStorage = scope.ServiceProvider.GetRequiredService<IFileStorage>();
 
-    await DbInitializer.InitializeAsync(dbContext);
+    await DbInitializer.InitializeAsync(dbContext, fileStorage);
 }
 
 app.MapGrpcService<LessonServiceApi>();

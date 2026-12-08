@@ -109,7 +109,7 @@ public class LessonServiceApi : LessonsService.LessonsServiceBase
                         LessonService.Domain.MediaType.Document => Lesson.MediaType.Document,
                         _ => Lesson.MediaType.Document
                     },
-                    Url = media.S3Key,
+                    Url = media.Url,
                     OrderIndex = media.OrderIndex
                 }));
 

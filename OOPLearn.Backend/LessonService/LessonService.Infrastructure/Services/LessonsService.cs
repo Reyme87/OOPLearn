@@ -61,7 +61,7 @@ namespace LessonService.Infrastructure.Services
                         ContentType = media.ContentType,
                         MediaType = media.MediaType,
                         Description = media.Description,
-                        S3Key = url,
+                        Url = url,
                         OrderIndex = media.OrderIndex
                     });
                 }

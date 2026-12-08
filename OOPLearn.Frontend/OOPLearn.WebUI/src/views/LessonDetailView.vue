@@ -190,11 +190,28 @@ onMounted(fetchLessonDetail);
               class="media-item"
             >
               <img
-                v-if="item.mediaType === 1 && item.contentType.startsWith('image/')"
+                v-if="
+                  (item.mediaType === 1 || item.mediaType === 1) &&
+                  item.contentType.startsWith('image/')
+                "
                 :src="item.url"
                 :alt="item.description || item.fileName"
                 loading="lazy"
               />
+
+              <!-- Видео -->
+              <video
+                v-else-if="
+                  (item.mediaType === 2 || item.mediaType === 2) &&
+                  item.contentType.startsWith('video/')
+                "
+                controls
+                playsinline
+                preload="metadata"
+              >
+                <source :src="item.url" :type="item.contentType" />
+                Ваш браузер не поддерживает воспроизведение видео.
+              </video>
 
               <figcaption v-if="item.description">
                 {{ item.description }}
@@ -579,5 +596,15 @@ onMounted(fetchLessonDetail);
   color: #64748b;
   font-size: 0.9rem;
   line-height: 1.5;
+}
+
+.media-item video {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  max-height: 500px;
+  margin: 0 auto;
+  border-radius: 0.75rem;
+  background: #000;
 }
 </style>

@@ -10,7 +10,16 @@
       "contentMarkdown": "**Архитектурный паттерн** — типовое решение на уровне организации приложения или системы. Он описывает крупные компоненты, их ответственность и способы взаимодействия.\n\nПаттерн проектирования помогает решить локальную задачу внутри кода, а архитектурный паттерн влияет на устройство приложения в целом: где находится бизнес-логика, как компоненты обмениваются данными, как система масштабируется и развёртывается.\n\nАрхитектура влияет на разработку, тестирование, сопровождение и стоимость эксплуатации. Универсально лучшего варианта нет: небольшому приложению может быть достаточно монолита, а большой системе с независимыми командами могут подойти микросервисы.",
       "codeExample": "public class LessonController\n{\n    private readonly LessonService _service;\n\n    public LessonController(LessonService service) => _service = service;\n\n    public LessonDto GetLesson(int id) => _service.GetById(id);\n}\n\npublic class LessonService\n{\n    public LessonDto GetById(int id) => new(id, \"Инкапсуляция\");\n}\n\npublic record LessonDto(int Id, string Title);",
       "codeLanguage": "csharp",
-      "orderIndex": 1
+      "orderIndex": 1,
+      "media": [
+        {
+          "FileName": "Architecture.png",
+          "ContentType": "image/png",
+          "MediaType": "Image",
+          "Description": "Архитектурные паттерны",
+          "OrderIndex": 1
+        }
+      ]
     },
     {
       "title": "Монолитная архитектура",

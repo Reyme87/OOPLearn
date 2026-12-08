@@ -10,7 +10,16 @@
       "contentMarkdown": "**Паттерн проектирования** — проверенный подход к часто встречающейся задаче при проектировании программ. Это не готовый фрагмент кода, а общая идея организации классов и взаимодействия объектов.\n\nПаттерны дают разработчикам общий язык: название Strategy, например, обозначает подход, при котором алгоритм можно заменить независимо от кода, который его использует.\n\nПаттерн не делает программу лучше автоматически. У него есть цена: дополнительные классы, интерфейсы и сложность. Сначала определите проблему, а затем решите, нужен ли паттерн. Не стоит добавлять его только ради самого факта использования.",
       "codeExample": "public interface IDiscountStrategy\n{\n    decimal Apply(decimal price);\n}\n\npublic class NoDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal price) => price;\n}\n\npublic class TenPercentDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal price) => price * 0.9m;\n}\n\npublic class Checkout\n{\n    private readonly IDiscountStrategy _discount;\n\n    public Checkout(IDiscountStrategy discount) => _discount = discount;\n\n    public decimal GetTotal(decimal price) => _discount.Apply(price);\n}",
       "codeLanguage": "csharp",
-      "orderIndex": 1
+      "orderIndex": 1,
+      "media": [
+        {
+          "FileName": "GoF.png",
+          "ContentType": "image/png",
+          "MediaType": "Image",
+          "Description": "Паттерны проектирования",
+          "OrderIndex": 1
+        }
+      ]
     },
     {
       "title": "Три группы паттернов GoF",

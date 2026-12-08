@@ -10,7 +10,16 @@
       "contentMarkdown": "Наследование — механизм ООП, с помощью которого один класс может получить доступ к доступным членам другого класса и дополнить или изменить его поведение. Класс, от которого наследуются, называется **базовым**, а новый класс — **производным**.\n\nНаследование уместно, когда между типами есть отношение «является»: разработчик является сотрудником, менеджер является сотрудником. Общие данные и поведение можно поместить в `Employee`, а особенности конкретных ролей — в производные классы.\n\nПроизводный объект содержит базовую часть и собственные данные. Это один объект, а не два независимых экземпляра. Благодаря этому объект производного типа можно передать туда, где ожидается базовый тип.\n\nНе стоит применять наследование только ради сокращения повторяющегося кода. Если один объект содержит другой, например автомобиль содержит двигатель, это отношение «имеет», а не «является». Для него обычно подходит композиция.",
       "codeExample": "public class Employee\n{\n    public string Name { get; }\n\n    public Employee(string name) => Name = name;\n\n    public void Introduce() =>\n        Console.WriteLine($\"Сотрудник: {Name}\");\n}\n\npublic class Developer : Employee\n{\n    public string Language { get; }\n\n    public Developer(string name, string language) : base(name)\n    {\n        Language = language;\n    }\n\n    public void WriteCode() =>\n        Console.WriteLine($\"{Name} пишет на {Language}\");\n}\n\nvar developer = new Developer(\"Анна\", \"C#\");\ndeveloper.Introduce();\ndeveloper.WriteCode();",
       "codeLanguage": "csharp",
-      "orderIndex": 1
+      "orderIndex": 1,
+      "media": [
+        {
+          "FileName": "Inheritance.png",
+          "ContentType": "image/png",
+          "MediaType": "Image",
+          "Description": "Наследование объектов",
+          "OrderIndex": 1
+        }
+      ]
     },
     {
       "title": "Базовые и производные классы",

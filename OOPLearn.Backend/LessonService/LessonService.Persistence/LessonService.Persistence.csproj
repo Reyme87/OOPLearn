@@ -20,7 +20,7 @@
   </ItemGroup>
 
     <ItemGroup>
-      <None Update="Content/Lessons/**/*.json">
+      <None Update="Content/Lessons/**/*">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       </None>

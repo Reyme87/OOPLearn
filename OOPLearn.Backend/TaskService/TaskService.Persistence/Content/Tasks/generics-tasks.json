@@ -1,5 +1,6 @@
 {
   "LessonId": "0fc2f21c-e154-4c6b-849a-ed7eebb78767",
+  "LessonCode": "generics",
   "Tasks": [
     {
       "Title": "Зачем нужны обобщения",

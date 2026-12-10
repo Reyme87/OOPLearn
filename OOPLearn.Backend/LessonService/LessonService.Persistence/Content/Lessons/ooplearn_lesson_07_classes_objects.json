@@ -4,6 +4,7 @@
   "description": "Познакомьтесь с классами как описаниями объектов, их полями, свойствами, методами и конструкторами.",
   "orderIndex": 7,
   "estimatedMinutes": 30,
+  "code": "classes-objects",
   "sections": [
     {
       "title": "Класс и объект",

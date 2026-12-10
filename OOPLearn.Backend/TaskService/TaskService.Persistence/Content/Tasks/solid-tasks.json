@@ -1,5 +1,6 @@
 {
   "LessonId": "9d517d88-d27b-49b9-84c5-9e3ceb316d49",
+  "LessonCode": "solid",
   "Tasks": [
     {
       "Title": "Single Responsibility Principle",

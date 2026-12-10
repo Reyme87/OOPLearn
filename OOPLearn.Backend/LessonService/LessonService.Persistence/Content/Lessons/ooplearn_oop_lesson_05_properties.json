@@ -4,6 +4,7 @@
   "description": "Изучите свойства C# и контролируемый доступ к состоянию объекта: get, set, автоматические и вычисляемые свойства, private set, init и проверки значений.",
   "orderIndex": 5,
   "estimatedMinutes": 65,
+  "code": "properties",
   "sections": [
     {
       "title": "Зачем нужны геттеры и сеттеры",

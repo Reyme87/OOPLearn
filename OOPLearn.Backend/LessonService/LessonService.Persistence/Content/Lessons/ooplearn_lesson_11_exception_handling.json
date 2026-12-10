@@ -4,6 +4,7 @@
   "description": "Исключения, try/catch/finally, стек вызовов, throw, пользовательские исключения, освобождение ресурсов и правила обработки ошибок.",
   "orderIndex": 11,
   "estimatedMinutes": 80,
+  "code": "exception-handling",
   "sections": [
     {
       "title": "Что такое исключение",

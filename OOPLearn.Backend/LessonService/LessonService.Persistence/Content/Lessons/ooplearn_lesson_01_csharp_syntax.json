@@ -4,6 +4,7 @@
   "description": "Знакомство с языком C#, структурой программы и основными правилами написания кода.",
   "orderIndex": 1,
   "estimatedMinutes": 35,
+  "code": "csharp-syntax",
   "sections": [
     {
       "title": "Что такое C# и где он применяется?",

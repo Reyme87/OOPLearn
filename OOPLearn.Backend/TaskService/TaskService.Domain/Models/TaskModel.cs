@@ -5,6 +5,7 @@
         public Guid Id { get; set; } = Guid.NewGuid();
 
         public Guid LessonId { get; set; }
+        public string LessonCode { get; set; } = string.Empty;
 
         public string Title { get; set; } = string.Empty;
 

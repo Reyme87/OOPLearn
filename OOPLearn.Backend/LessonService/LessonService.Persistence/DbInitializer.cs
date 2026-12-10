@@ -117,7 +117,7 @@ namespace LessonService.Persistence
                     .ThenInclude(s => s.Media)
                 .FirstOrDefaultAsync(
                     l => l.CategoryId == category.Id
-                         && l.Title == data.Title,
+                         && l.Code == data.Code,
                     cancellationToken);
 
             var oldS3Keys = new List<string>();
@@ -129,7 +129,8 @@ namespace LessonService.Persistence
                 {
                     Id = Guid.NewGuid(),
                     CategoryId = category.Id,
-                    Title = data.Title
+                    Title = data.Title,
+                    Code = data.Code
                 };
 
                 dbContext.Lessons.Add(lesson);
@@ -271,6 +272,7 @@ namespace LessonService.Persistence
         {
             public string CategoryTitle { get; set; } = string.Empty;
             public string Title { get; set; } = string.Empty;
+            public string Code { get; set; } = string.Empty;
             public string Description { get; set; } = string.Empty;
             public int OrderIndex { get; set; }
             public int EstimatedMinutes { get; set; }

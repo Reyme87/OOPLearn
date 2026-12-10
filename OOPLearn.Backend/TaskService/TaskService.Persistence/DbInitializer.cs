@@ -55,23 +55,23 @@ namespace TaskService.Persistence
             TaskImportDto data,
             CancellationToken cancellationToken)
         {
-            if (data.LessonId == Guid.Empty)
+            if (string.IsNullOrWhiteSpace(data.LessonCode))
                 throw new InvalidOperationException(
-                    "В файле заданий указан пустой LessonId.");
+                    "В файле заданий указан пустой LessonCode.");
 
             if (data.Tasks == null || data.Tasks.Count == 0)
                 throw new InvalidOperationException(
-                    $"В файле для урока {data.LessonId} нет заданий.");
+                    $"В файле для урока {data.LessonCode} нет заданий.");
 
             var alreadyExists = await context.Tasks
                 .AnyAsync(
-                    t => t.LessonId == data.LessonId,
+                    t => t.LessonCode == data.LessonCode,
                     cancellationToken);
 
             if (alreadyExists)
             {
                 Console.WriteLine(
-                    $"Задания для урока {data.LessonId} уже существуют. Импорт пропущен.");
+                    $"Задания для урока {data.LessonCode} уже существуют. Импорт пропущен.");
 
                 return;
             }
@@ -79,6 +79,7 @@ namespace TaskService.Persistence
             var tasks = data.Tasks.Select(taskData => new TaskModel
             {
                 LessonId = data.LessonId,
+                LessonCode = data.LessonCode,
                 Title = taskData.Title,
                 Description = taskData.Description,
                 Content = taskData.Content,

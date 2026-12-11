@@ -50,7 +50,8 @@ public class LessonServiceApi : LessonsService.LessonsServiceBase
                 Title = lesson.Title,
                 Description = lesson.Description,
                 OrderIndex = lesson.OrderIndex,
-                EstimatedMinutes = lesson.EstimatedMinutes
+                EstimatedMinutes = lesson.EstimatedMinutes,
+                Code = lesson.Code
             }));
 
         return response;

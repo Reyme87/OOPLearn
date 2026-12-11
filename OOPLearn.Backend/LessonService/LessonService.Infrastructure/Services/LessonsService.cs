@@ -20,6 +20,7 @@ namespace LessonService.Infrastructure.Services
             {
                 Id = lesson.Id,
                 CategoryId = lesson.CategoryId,
+                Code = lesson.Code,
                 Title = lesson.Title,
                 Description = lesson.Description,
                 OrderIndex = lesson.OrderIndex,

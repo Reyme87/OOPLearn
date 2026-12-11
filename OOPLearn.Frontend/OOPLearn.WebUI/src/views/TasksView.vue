@@ -12,6 +12,7 @@ interface Category {
 interface Lesson {
   id: string;
   categoryId: string;
+  code: string;
   title: string;
   description: string;
   estimatedMinutes: number;
@@ -89,12 +90,17 @@ async function fetchTasks() {
   }
 }
 
-function openLesson(id: string) {
-  router.push(`/lesson/${id}/tasks`);
+function openLesson(code: string) {
+  router.push(`/lesson/${code}/tasks`);
 }
 
 function openTask(id: string) {
-  router.push(`/tasks/${id}`);
+  router.push({
+    path: `/tasks/${id}`,
+    query: {
+      lessonCode: lessonId.value
+    }
+  });
 }
 
 function goBack() {
@@ -180,7 +186,7 @@ watch(
           v-for="lesson in lessons"
           :key="lesson.id"
           class="task-card"
-          @click="openLesson(lesson.id)"
+          @click="openLesson(lesson.code)"
         >
           <div class="task-number">
             <AppIcon name="book" :size="20" />

@@ -1,5 +1,6 @@
 {
   "LessonId": "0cc65db2-5580-419f-a3b4-cf3dcca423d3",
+  "LessonCode": "design-patterns",
   "Tasks": [
     {
       "Title": "Группы паттернов GoF",

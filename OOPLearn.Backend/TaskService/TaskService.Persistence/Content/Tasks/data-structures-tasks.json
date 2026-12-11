@@ -1,5 +1,6 @@
 {
   "LessonId": "9bcd3123-faad-4f2c-a271-644ef84d92be",
+  "LessonCode": "data-structures",
   "Tasks": [
     {
       "Title": "Массив или List<T>",

@@ -11,11 +11,11 @@ namespace TaskService.Persistence.Repositories
 
         public TaskRepository(IAppDbContext context) => _context = context;
 
-        public async Task<List<TaskModel>> GetByLessonAsync(Guid lessonId, CancellationToken cancellationToken)
+        public async Task<List<TaskModel>> GetByLessonAsync(string lessonCode, CancellationToken cancellationToken)
         {
             return await _context.Tasks
                 .AsNoTracking()
-                .Where(x => x.LessonId == lessonId)
+                .Where(x => x.LessonCode == lessonCode)
                 .OrderBy(x => x.OrderIndex)
                 .ToListAsync(cancellationToken);
         }

@@ -77,10 +77,12 @@ const isTextAnswerTask = computed(
 )
 
 const renderedTaskContent = computed(() => {
-    const content = task.value?.content ?? ''
+    return renderMarkdown(task.value?.content ?? '');
+});
 
-    return DOMPurify.sanitize(marked.parse(content) as string)
-})
+function renderMarkdown(content: string): string {
+    return DOMPurify.sanitize(marked.parse(content) as string);
+}
 
 const isAlreadyCompleted = computed(
   () => previousSubmission.value?.status === 'Accepted'
@@ -179,11 +181,13 @@ async function submitSolution() {
 }
 
 function goBack() {
-    if (task.value) {
-        router.push(`/lesson/${task.value.lessonId}/tasks`)
-    } else {
-        router.back()
-    }
+  const lessonCode = route.query.lessonCode;
+
+  if (lessonCode) {
+    router.push(`/lesson/${lessonCode}/tasks`);
+  } else {
+    router.back();
+  }
 }
 
 function getTaskTypeName(type: string) {
@@ -304,7 +308,10 @@ onMounted(loadTask)
                             @change="toggleOption(option.id)"
                         />
 
-                        <span>{{ option.text }}</span>
+                        <div
+                            class="option-text markdown-content"
+                            v-html="renderMarkdown(option.text)"
+                        ></div>
                     </label>
                 </div>
 
@@ -698,5 +705,18 @@ onMounted(loadTask)
 
 .markdown-content :deep(th) {
     background: #f1f5f9;
+}
+
+.option-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.option-text :deep(p:first-child) {
+    margin-top: 0;
+}
+
+.option-text :deep(p:last-child) {
+    margin-bottom: 0;
 }
 </style>

@@ -16,6 +16,10 @@ namespace LessonService.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(200);
 
+            builder.Property(x => x.Code)
+                .IsRequired()
+                .HasMaxLength(200);
+
             builder.Property(x => x.Description)
                 .IsRequired()
                 .HasMaxLength(1000);

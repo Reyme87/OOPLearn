@@ -1,8 +1,9 @@
 ﻿
-using System.Text.Json;
-using System.Text.Json.Serialization;
+using LessonService.Application.Interfaces;
 using LessonService.Domain;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace LessonService.Persistence
 {
@@ -15,8 +16,9 @@ namespace LessonService.Persistence
         };
 
         public static async Task InitializeAsync(
-            AppDbContext dbContext,
-            CancellationToken cancellationToken = default)
+             AppDbContext dbContext,
+             IFileStorage fileStorage,
+             CancellationToken cancellationToken = default)
         {
             await dbContext.Database.MigrateAsync(cancellationToken);
 
@@ -47,7 +49,11 @@ namespace LessonService.Persistence
                         $"Не удалось прочитать файл: {file}");
 
                 await ImportLessonAsync(
-                    dbContext, lessonData, cancellationToken);
+                    dbContext,
+                    fileStorage,
+                    lessonData,
+                    contentDirectory,
+                    cancellationToken);
             }
         }
 
@@ -89,9 +95,12 @@ namespace LessonService.Persistence
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
+
         private static async Task ImportLessonAsync(
             AppDbContext dbContext,
+            IFileStorage fileStorage,
             LessonImportDto data,
+            string contentDirectory,
             CancellationToken cancellationToken)
         {
             var category = await dbContext.Categories
@@ -108,67 +117,40 @@ namespace LessonService.Persistence
                     .ThenInclude(s => s.Media)
                 .FirstOrDefaultAsync(
                     l => l.CategoryId == category.Id
-                         && l.Title == data.Title,
+                         && l.Code == data.Code,
                     cancellationToken);
 
-            Console.WriteLine("=== TRACKING DIAGNOSTICS ===");
-
-            Console.WriteLine(
-                $"Tracking: {dbContext.ChangeTracker.QueryTrackingBehavior}");
-
-            Console.WriteLine(
-                $"Sections count: {lesson?.Sections.Count ?? 0}");
-
-            Console.WriteLine(
-                $"Tracked entries: {dbContext.ChangeTracker.Entries().Count()}");
-
-            foreach (var entry in dbContext.ChangeTracker.Entries())
-            {
-                Console.WriteLine(
-                    $"{entry.Entity.GetType().Name} | {entry.State}");
-            }
-
-            Console.WriteLine("=== END DIAGNOSTICS ===");
+            var oldS3Keys = new List<string>();
+            var uploadedS3Keys = new List<string>();
 
             if (lesson == null)
             {
                 lesson = new LessonModel
                 {
+                    Id = Guid.NewGuid(),
                     CategoryId = category.Id,
-                    Title = data.Title
+                    Title = data.Title,
+                    Code = data.Code
                 };
 
                 dbContext.Lessons.Add(lesson);
             }
             else
             {
-                foreach (var section in lesson.Sections)
-                {
-                    dbContext.LessonMedia.RemoveRange(section.Media);
-                }
+                // Запоминаем ключи старых файлов.
+                oldS3Keys = lesson.Sections
+                    .SelectMany(s => s.Media)
+                    .Select(m => m.S3Key)
+                    .ToList();
 
-                dbContext.LessonSections.RemoveRange(lesson.Sections);
+                // Удаляем старые медиа и секции.
+                dbContext.LessonMedia.RemoveRange(
+                    lesson.Sections.SelectMany(s => s.Media));
 
-                Console.WriteLine("=== ДО УДАЛЕНИЯ ===");
+                dbContext.LessonSections.RemoveRange(
+                    lesson.Sections);
 
-                dbContext.ChangeTracker.DetectChanges();
-
-                foreach (var entry in dbContext.ChangeTracker.Entries<LessonSection>())
-                {
-                    Console.WriteLine(
-                        $"ID: {entry.Entity.Id}, State: {entry.State}");
-                }
-
-                await dbContext.SaveChangesAsync(cancellationToken);
-
-                Console.WriteLine("=== ПОСЛЕ УДАЛЕНИЯ ===");
-
-                foreach (var entry in dbContext.ChangeTracker.Entries<LessonSection>())
-                {
-                    Console.WriteLine(
-                        $"ID: {entry.Entity.Id}, State: {entry.State}");
-                }
-
+                // Сохраняем прежнюю рабочую логику.
                 lesson.Sections.Clear();
             }
 
@@ -176,48 +158,121 @@ namespace LessonService.Persistence
             lesson.OrderIndex = data.OrderIndex;
             lesson.EstimatedMinutes = data.EstimatedMinutes;
 
-            foreach (var sectionData in data.Sections)
+            try
             {
-                var section = new LessonSection
+                foreach (var sectionData in data.Sections)
                 {
-                    Title = sectionData.Title,
-                    ContentMarkdown = sectionData.ContentMarkdown,
-                    CodeExample = sectionData.CodeExample,
-                    CodeLanguage = sectionData.CodeLanguage,
-                    OrderIndex = sectionData.OrderIndex
-                };
-
-                foreach (var mediaData in sectionData.Media)
-                {
-                    section.Media.Add(new LessonMedia
+                    var section = new LessonSection
                     {
-                        FileName = mediaData.FileName,
-                        S3Key = mediaData.S3Key,
-                        ContentType = mediaData.ContentType,
-                        MediaType = mediaData.MediaType,
-                        Description = mediaData.Description,
-                        OrderIndex = mediaData.OrderIndex
-                    });
+                        Title = sectionData.Title,
+                        ContentMarkdown = sectionData.ContentMarkdown,
+                        CodeExample = sectionData.CodeExample,
+                        CodeLanguage = sectionData.CodeLanguage,
+                        OrderIndex = sectionData.OrderIndex
+                    };
+
+                    foreach (var mediaData in sectionData.Media)
+                    {
+                        // Запрещаем обращаться за пределы Images.
+                        if (string.IsNullOrWhiteSpace(mediaData.FileName) ||
+                            Path.GetFileName(mediaData.FileName) != mediaData.FileName)
+                        {
+                            throw new InvalidOperationException(
+                                $"Некорректное имя файла: {mediaData.FileName}");
+                        }
+
+                        var imagesDirectory = Path.Combine(
+                            contentDirectory,
+                            "Images");
+
+                        var localFilePath = Path.Combine(
+                            imagesDirectory,
+                            mediaData.FileName);
+
+                        if (!File.Exists(localFilePath))
+                        {
+                            throw new FileNotFoundException(
+                                $"Файл изображения не найден: {localFilePath}");
+                        }
+
+                        var extension = Path.GetExtension(mediaData.FileName);
+
+                        var s3Key =
+                            $"lessons/{lesson.Id}/{Guid.NewGuid()}{extension}";
+
+                        await using var stream = File.OpenRead(localFilePath);
+
+                        await fileStorage.UploadAsync(
+                            stream,
+                            s3Key,
+                            mediaData.ContentType,
+                            cancellationToken);
+
+                        uploadedS3Keys.Add(s3Key);
+
+                        section.Media.Add(new LessonMedia
+                        {
+                            FileName = mediaData.FileName,
+                            S3Key = s3Key,
+                            ContentType = mediaData.ContentType,
+                            MediaType = mediaData.MediaType,
+                            Description = mediaData.Description,
+                            OrderIndex = mediaData.OrderIndex
+                        });
+                    }
+
+                    lesson.Sections.Add(section);
+
+                    dbContext.LessonSections.Add(section);
                 }
 
-                lesson.Sections.Add(section);
+                // Единственное сохранение изменений урока.
+                await dbContext.SaveChangesAsync(cancellationToken);
+            }
+            catch
+            {
+                // Удаляем новые файлы, если сохранение не удалось.
+                foreach (var s3Key in uploadedS3Keys)
+                {
+                    try
+                    {
+                        await fileStorage.DeleteAsync(
+                            s3Key,
+                            CancellationToken.None);
+                    }
+                    catch (Exception exception)
+                    {
+                        Console.WriteLine(
+                            $"Не удалось удалить новый файл {s3Key}: {exception.Message}");
+                    }
+                }
 
-                dbContext.LessonSections.Add(section);
+                throw;
             }
 
-            await dbContext.SaveChangesAsync(cancellationToken);
-
-            foreach (var entry in dbContext.ChangeTracker.Entries<LessonSection>())
+            // Старые файлы удаляем только после успешного сохранения БД.
+            foreach (var s3Key in oldS3Keys)
             {
-                Console.WriteLine(
-                    $"Section ID: {entry.Entity.Id}, State: {entry.State}");
+                try
+                {
+                    await fileStorage.DeleteAsync(
+                        s3Key,
+                        CancellationToken.None);
+                }
+                catch (Exception exception)
+                {
+                    Console.WriteLine(
+                        $"Не удалось удалить старый файл {s3Key}: {exception.Message}");
+                }
             }
         }
+
 
         private sealed class LessonImportDto
         {
             public string CategoryTitle { get; set; } = string.Empty;
             public string Title { get; set; } = string.Empty;
+            public string Code { get; set; } = string.Empty;
             public string Description { get; set; } = string.Empty;
             public int OrderIndex { get; set; }
             public int EstimatedMinutes { get; set; }
@@ -237,7 +292,6 @@ namespace LessonService.Persistence
         private sealed class MediaImportDto
         {
             public string FileName { get; set; } = string.Empty;
-            public string S3Key { get; set; } = string.Empty;
             public string ContentType { get; set; } = string.Empty;
             public MediaType MediaType { get; set; }
             public string? Description { get; set; }

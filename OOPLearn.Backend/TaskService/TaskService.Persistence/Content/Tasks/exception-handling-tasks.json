@@ -1,5 +1,6 @@
 {
   "LessonId": "a869368d-eba2-4190-b557-48b917a70199",
+  "LessonCode": "exception-handling",
   "Tasks": [
     {
       "Title": "Когда использовать исключения",

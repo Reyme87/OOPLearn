@@ -20,6 +20,7 @@ namespace LessonService.Infrastructure.Services
             {
                 Id = lesson.Id,
                 CategoryId = lesson.CategoryId,
+                Code = lesson.Code,
                 Title = lesson.Title,
                 Description = lesson.Description,
                 OrderIndex = lesson.OrderIndex,
@@ -61,7 +62,7 @@ namespace LessonService.Infrastructure.Services
                         ContentType = media.ContentType,
                         MediaType = media.MediaType,
                         Description = media.Description,
-                        S3Key = url,
+                        Url = url,
                         OrderIndex = media.OrderIndex
                     });
                 }

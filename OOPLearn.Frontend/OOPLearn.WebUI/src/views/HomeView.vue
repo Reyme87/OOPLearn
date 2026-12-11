@@ -26,8 +26,35 @@ const goToLessons = () => {
         </button>
       </div>
       <div class="hero-graphic">
-        <div class="laptop-mockup">
-          <span class="code-badge">C#</span>
+        <div class="laptop">
+          <div class="laptop-screen">
+            <div class="screen-topbar">
+              <span></span>
+              <span></span>
+              <span></span>
+              <div class="screen-title">Program.cs</div>
+            </div>
+
+            <div class="screen-content">
+              <div class="code-lines">
+                <div><span class="code-purple">public class</span> <span class="code-blue">Program</span></div>
+                <div>{</div>
+                <div class="indent"><span class="code-purple">static void</span> Main()</div>
+                <div class="indent">{</div>
+                <div class="indent double">
+                  <span class="code-blue">Console</span>.WriteLine(<span class="code-green">"Hello, C#!"</span>);
+                </div>
+                <div class="indent">}</div>
+                <div>}</div>
+              </div>
+
+              <div class="csharp-logo">C#</div>
+            </div>
+          </div>
+
+          <div class="laptop-base">
+            <div class="laptop-notch"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -315,5 +342,155 @@ const goToLessons = () => {
   font-size: 1.5rem;
   color: #2563eb;
   font-weight: bold;
+}
+
+.hero-graphic {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.laptop {
+  width: 100%;
+  max-width: 370px;
+  position: relative;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.3));
+  animation: laptop-float 4s ease-in-out infinite;
+}
+
+/* Экран */
+.laptop-screen {
+  position: relative;
+  width: 88%;
+  aspect-ratio: 1.5;
+  margin: 0 auto;
+  padding: 9px;
+  box-sizing: border-box;
+  background: #0b172b;
+  border: 4px solid #64748b;
+  border-bottom: 6px solid #94a3b8;
+  border-radius: 14px 14px 7px 7px;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.12);
+}
+
+.screen-topbar {
+  height: 23px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  background: #1e293b;
+  border-radius: 5px 5px 0 0;
+}
+
+.screen-topbar > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.screen-topbar > span:first-child {
+  background: #f87171;
+}
+
+.screen-topbar > span:nth-child(2) {
+  background: #fbbf24;
+}
+
+.screen-topbar > span:nth-child(3) {
+  background: #34d399;
+}
+
+.screen-title {
+  margin-left: 9px;
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+.screen-content {
+  height: calc(100% - 23px);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 10px;
+  background: linear-gradient(135deg, #142b4b, #0f172a);
+}
+
+.code-lines {
+  color: #cbd5e1;
+  font-family: Consolas, monospace;
+  font-size: clamp(7px, 1vw, 11px);
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+.code-purple {
+  color: #c084fc;
+}
+
+.code-blue {
+  color: #38bdf8;
+}
+
+.code-green {
+  color: #86efac;
+}
+
+.indent {
+  padding-left: 12px;
+}
+
+.indent.double {
+  padding-left: 24px;
+}
+
+.csharp-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 65px;
+  height: 65px;
+  margin-left: 8px;
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  background: linear-gradient(145deg, #2563eb, #0891b2);
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+}
+
+/* Нижняя часть ноутбука */
+.laptop-base {
+  position: relative;
+  width: 108%;
+  height: 13px;
+  margin-left: -4%;
+  background: linear-gradient(to bottom, #cbd5e1, #64748b);
+  border-radius: 2px 2px 12px 12px;
+  clip-path: polygon(5% 0, 95% 0, 100% 75%, 92% 100%, 8% 100%, 0 75%);
+}
+
+.laptop-notch {
+  width: 22%;
+  height: 3px;
+  margin: 0 auto;
+  background: #475569;
+  border-radius: 0 0 5px 5px;
+}
+
+@keyframes laptop-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 </style>

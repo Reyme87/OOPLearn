@@ -10,9 +10,9 @@ namespace TaskService.Infrastructure.Services
 
         public TaskService(ITaskRepository taskRepository) => _taskRepository = taskRepository;
 
-        public async Task<List<TaskDto>> GetByLessonAsync(Guid lessonId, CancellationToken cancellationToken)
+        public async Task<List<TaskDto>> GetByLessonAsync(string lessonCode, CancellationToken cancellationToken)
         {
-            var tasks = await _taskRepository.GetByLessonAsync(lessonId, cancellationToken);
+            var tasks = await _taskRepository.GetByLessonAsync(lessonCode, cancellationToken);
 
             return tasks.Select(task => new TaskDto
             {

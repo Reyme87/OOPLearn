@@ -18,17 +18,17 @@ namespace ApiGateway.Controllers
             _taskClient = taskClient;
         }
 
-        // GET api/tasks/lessons/{lessonId}
-        [HttpGet("lessons/{lessonId}")]
-        public async Task<IActionResult> GetTasksByLesson(string lessonId, CancellationToken cancellationToken)
+        // GET api/tasks/lessons/{lessonCode}
+        [HttpGet("lessons/{lessonCode}")]
+        public async Task<IActionResult> GetTasksByLesson(string lessonCode, CancellationToken cancellationToken)
         {
-            if (!Guid.TryParse(lessonId, out _))
-                return BadRequest("Некорректный идентификатор урока.");
+            if (string.IsNullOrWhiteSpace(lessonCode))
+                return BadRequest("Не указан код урока.");
 
             try
             {
                 var response = await _taskClient.GetTasksByLessonAsync(
-                    new LessonTaskRequest { LessonId = lessonId },
+                    new LessonTaskRequest { LessonCode = lessonCode },
                     cancellationToken: cancellationToken);
 
                 return Ok(response.Tasks.Select(task => new

@@ -4,6 +4,7 @@
   "description": "Изучение циклов while, do-while, for и foreach, управления выполнением циклов и практического применения повторяющихся действий.",
   "orderIndex": 4,
   "estimatedMinutes": 45,
+  "code": "loops",
   "sections": [
     {
       "title": "Зачем нужны циклы?",

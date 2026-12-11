@@ -39,6 +39,7 @@ message LessonSummaryDto
     string description = 4;
     int32 order_index = 5;
     int32 estimated_minutes = 6;
+    string code = 7;
 }
 
 message LessonListResponse

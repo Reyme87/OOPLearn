@@ -4,13 +4,23 @@
   "description": "Изучите, как полиморфизм позволяет работать с объектами разных типов через общий базовый тип или контракт. Разберите динамическое связывание, полиморфные коллекции, интерфейсы, перегрузку и типичные ошибки.",
   "orderIndex": 3,
   "estimatedMinutes": 70,
+  "code": "polymorphism",
   "sections": [
     {
       "title": "Что такое полиморфизм",
       "contentMarkdown": "Полиморфизм — принцип ООП, позволяющий обращаться к объектам разных конкретных типов через общий тип и получать поведение, соответствующее фактическому типу объекта. Одна и та же операция может выполняться по-разному в зависимости от объекта.\n\nПредставим систему уведомлений: приложение отправляет сообщения по email, SMS или push. Если центральный код содержит отдельный `if` для каждого класса, добавление нового канала заставляет менять этот код. Вместо этого можно определить общий контракт `Send`, а каждый конкретный тип реализует свой способ отправки.\n\nВызывающий код знает, что объект умеет отправлять уведомление, но не обязан знать детали способа отправки. Это уменьшает связанность частей приложения и облегчает расширение системы.\n\nПолиморфизм часто строится на виртуальных методах базового класса или на интерфейсах. Важно, чтобы общий тип задавал осмысленную операцию, которую поддерживают все его реализации.",
       "codeExample": "public class Notification\n{\n    public virtual void Send() =>\n        Console.WriteLine(\"Общее уведомление\");\n}\n\npublic class EmailNotification : Notification\n{\n    public override void Send() =>\n        Console.WriteLine(\"Отправка email\");\n}\n\npublic class SmsNotification : Notification\n{\n    public override void Send() =>\n        Console.WriteLine(\"Отправка SMS\");\n}\n\nvoid SendNotification(Notification item) => item.Send();\n\nSendNotification(new EmailNotification());\nSendNotification(new SmsNotification());",
       "codeLanguage": "csharp",
-      "orderIndex": 1
+      "orderIndex": 1,
+      "media": [
+        {
+          "FileName": "Polymorphism.png",
+          "ContentType": "image/png",
+          "MediaType": "Image",
+          "Description": "Полиморфизм классов",
+          "OrderIndex": 1
+        }
+      ]
     },
     {
       "title": "Тип переменной и фактический тип объекта",

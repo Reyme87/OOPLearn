@@ -16,6 +16,10 @@ namespace TaskService.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(200);
 
+            builder.Property(x => x.LessonCode)
+                .IsRequired()
+                .HasMaxLength(200);
+
             builder.Property(x => x.Description)
                 .HasMaxLength(1000);
 

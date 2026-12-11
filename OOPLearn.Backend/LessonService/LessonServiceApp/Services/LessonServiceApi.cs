@@ -50,7 +50,8 @@ public class LessonServiceApi : LessonsService.LessonsServiceBase
                 Title = lesson.Title,
                 Description = lesson.Description,
                 OrderIndex = lesson.OrderIndex,
-                EstimatedMinutes = lesson.EstimatedMinutes
+                EstimatedMinutes = lesson.EstimatedMinutes,
+                Code = lesson.Code
             }));
 
         return response;
@@ -109,7 +110,7 @@ public class LessonServiceApi : LessonsService.LessonsServiceBase
                         LessonService.Domain.MediaType.Document => Lesson.MediaType.Document,
                         _ => Lesson.MediaType.Document
                     },
-                    Url = media.S3Key,
+                    Url = media.Url,
                     OrderIndex = media.OrderIndex
                 }));
 

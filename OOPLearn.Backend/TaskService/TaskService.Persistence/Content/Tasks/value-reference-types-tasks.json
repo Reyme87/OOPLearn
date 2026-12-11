@@ -1,5 +1,6 @@
 {
   "LessonId": "c80c0d68-2294-4df4-91ae-54c17340a356",
+  "LessonCode": "value-reference-types",
   "Tasks": [
     {
       "Title": "Что копируется при присваивании ссылочного типа?",

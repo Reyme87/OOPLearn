@@ -4,6 +4,7 @@
   "description": "Разбор семантики типов значения и ссылочных типов: копирование, передача параметров, ref/out/in, сравнение и null.",
   "orderIndex": 9,
   "estimatedMinutes": 75,
+  "code": "value-reference-types",
   "sections": [
     {
       "title": "Две модели работы с данными",

@@ -16,7 +16,7 @@ service TasksService
 
 message LessonTaskRequest
 {
-    string lesson_id = 1;
+    string lesson_code = 1;
 }
 
 message TaskDetailRequest

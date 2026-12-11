@@ -19,15 +19,15 @@ namespace TaskServiceApp.Services
 
         public override async Task<TaskListResponse> GetTasksByLesson(LessonTaskRequest request, ServerCallContext context)
         {
-            if (!Guid.TryParse(request.LessonId, out var lessonId))
+            if (string.IsNullOrWhiteSpace(request.LessonCode))
             {
                 throw new RpcException(new Status(
                     StatusCode.InvalidArgument,
-                    "Некорректный идентификатор урока."));
+                    "Не указан код урока."));
             }
 
             var tasks = await _taskService.GetByLessonAsync(
-                lessonId,
+                request.LessonCode,
                 context.CancellationToken);
 
             var response = new TaskListResponse();

@@ -14,6 +14,7 @@ interface Category {
 interface Lesson {
   id: string;
   categoryId: string;
+  code: string;
   title: string;
   description: string;
   orderIndex: number;

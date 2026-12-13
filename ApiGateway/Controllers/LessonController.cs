@@ -1,5 +1,6 @@
 ﻿using Lesson;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
 
 namespace ApiGateway.Controllers
 {
@@ -34,7 +35,32 @@ namespace ApiGateway.Controllers
             var request = new LessonDetailRequest { LessonId = id };
             var response = await _lessonClient.GetLessonDetailsAsync(request);
 
-            return Ok(response);
+            var result = new
+            {
+                response.Id,
+                response.CategoryId,
+                response.Title,
+                response.Description,
+                response.EstimatedMinutes,
+
+                Sections = response.Sections.Select(section => new
+                {
+                    section.Id,
+                    section.Title,
+                    section.ContentMarkdown,
+                    section.CodeExample,
+                    section.CodeLanguage,
+                    section.OrderIndex,
+
+                    InteractiveExample = string.IsNullOrWhiteSpace(section.InteractiveExample)
+                        ? (JsonElement?)null
+                        : JsonDocument.Parse(section.InteractiveExample).RootElement.Clone(),
+
+                    section.Media
+                })
+            };
+
+            return Ok(result);
         }
     }
 }

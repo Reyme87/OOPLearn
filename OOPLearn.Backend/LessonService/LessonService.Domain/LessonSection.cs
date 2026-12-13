@@ -9,6 +9,7 @@
         public string Title { get; set; } = string.Empty;
 
         public string ContentMarkdown { get; set; } = string.Empty;
+        public string? InteractiveExample { get; set; }
 
         public string? CodeExample { get; set; }
 

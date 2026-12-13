@@ -166,6 +166,7 @@ namespace LessonService.Persistence
                     {
                         Title = sectionData.Title,
                         ContentMarkdown = sectionData.ContentMarkdown,
+                        InteractiveExample = sectionData.InteractiveExample?.GetRawText(),
                         CodeExample = sectionData.CodeExample,
                         CodeLanguage = sectionData.CodeLanguage,
                         OrderIndex = sectionData.OrderIndex
@@ -283,6 +284,7 @@ namespace LessonService.Persistence
         {
             public string Title { get; set; } = string.Empty;
             public string ContentMarkdown { get; set; } = string.Empty;
+            public JsonElement? InteractiveExample { get; set; }
             public string? CodeExample { get; set; }
             public string? CodeLanguage { get; set; }
             public int OrderIndex { get; set; }

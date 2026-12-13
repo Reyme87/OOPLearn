@@ -46,6 +46,7 @@ namespace LessonService.Infrastructure.Services
                     Id = section.Id,
                     Title = section.Title,
                     ContentMarkdown = section.ContentMarkdown,
+                    InteractiveExample = section.InteractiveExample,
                     CodeExample = section.CodeExample,
                     CodeLanguage = section.CodeLanguage,
                     OrderIndex = section.OrderIndex

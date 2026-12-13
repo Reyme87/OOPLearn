@@ -12,6 +12,23 @@
       "codeExample": "public class Notification\n{\n    public virtual void Send() =>\n        Console.WriteLine(\"Общее уведомление\");\n}\n\npublic class EmailNotification : Notification\n{\n    public override void Send() =>\n        Console.WriteLine(\"Отправка email\");\n}\n\npublic class SmsNotification : Notification\n{\n    public override void Send() =>\n        Console.WriteLine(\"Отправка SMS\");\n}\n\nvoid SendNotification(Notification item) => item.Send();\n\nSendNotification(new EmailNotification());\nSendNotification(new SmsNotification());",
       "codeLanguage": "csharp",
       "orderIndex": 1,
+      "interactiveExample": {
+        "type": "choice",
+        "title": "Полиморфный вызов Send()",
+        "description": "Выберите объект и посмотрите, какую реализацию метода Send() он вызовет.",
+        "choices": [
+        {
+        "label": "EmailNotification",
+        "value": "email",
+        "result": "Отправка email"
+        },
+        {
+        "label": "SmsNotification",
+        "value": "sms",
+        "result": "Отправка SMS"
+        }
+        ]
+        },
       "media": [
         {
           "FileName": "Polymorphism.png",

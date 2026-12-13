@@ -2,6 +2,8 @@
 import { ref, computed, onMounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import AppIcon from '../components/AppIcon.vue';
+import InteractiveCodeExample from '../components/InteractiveCodeExample.vue';
+import type { InteractiveExample } from '../types/interactiveExample';
 import { api } from '../services/api';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
@@ -22,6 +24,7 @@ interface LessonSection {
   contentMarkdown: string;
   codeExample: string;
   codeLanguage: string;
+  interactiveExample: InteractiveExample | null;
   orderIndex: number;
   media: LessonMedia[];
 }
@@ -224,17 +227,12 @@ onMounted(fetchLessonDetail);
             v-html="renderedMarkdown"
           ></div>
 
-          <div
-            v-if="activeSection.codeExample"
-            class="code-example"
-          >
-            <div class="code-header">
-              <span>Пример кода</span>
-              <span>{{ activeSection.codeLanguage || 'C#' }}</span>
-            </div>
-
-            <pre><code>{{ activeSection.codeExample }}</code></pre>
-          </div>
+          <InteractiveCodeExample
+            v-if="activeSection.codeExample || activeSection.interactiveExample"
+            :code="activeSection.codeExample || ''"
+            :language="activeSection.codeLanguage"
+            :example="activeSection.interactiveExample ?? undefined"
+          />
         </section>
 
         <!-- Переключение секций -->

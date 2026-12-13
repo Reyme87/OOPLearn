@@ -73,6 +73,8 @@ message LessonSectionDto
     int32 order_index = 6;
 
     repeated LessonMediaDto media = 7;
+
+    string interactive_example = 8;
 }
 
 enum MediaType

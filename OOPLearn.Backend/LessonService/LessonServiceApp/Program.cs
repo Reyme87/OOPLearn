@@ -23,6 +23,8 @@ using (var scope = app.Services.CreateScope())
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     var fileStorage = scope.ServiceProvider.GetRequiredService<IFileStorage>();
 
+    await fileStorage.EnsureBucketExistsAsync();
+
     await DbInitializer.InitializeAsync(dbContext, fileStorage);
 }
 

@@ -6,7 +6,9 @@ import { api } from '../services/api';
 
 interface Category {
   id: string;
-  name: string;
+  title: string;
+  description: string;
+  orderIndex: number;
 }
 
 interface Lesson {
@@ -34,7 +36,7 @@ const router = useRouter();
 const categories = ref<Category[]>([]);
 const lessons = ref<Lesson[]>([]);
 const tasks = ref<Task[]>([]);
-
+const expandedCategories = ref<string[]>([]);
 const loading = ref(true);
 const error = ref('');
 
@@ -44,6 +46,29 @@ const lessonId = computed(() => {
 });
 
 const isLessonTasksPage = computed(() => lessonId.value !== null);
+
+const groupedLessons = computed(() => {
+  return categories.value.map(category => ({
+    ...category,
+    lessons: lessons.value.filter(
+      lesson => lesson.categoryId === category.id
+    )
+  }));
+});
+
+function toggleCategory(categoryId: string) {
+  if (expandedCategories.value.includes(categoryId)) {
+    expandedCategories.value = expandedCategories.value.filter(
+      id => id !== categoryId
+    );
+  } else {
+    expandedCategories.value.push(categoryId);
+  }
+}
+
+function isCategoryExpanded(categoryId: string) {
+  return expandedCategories.value.includes(categoryId);
+}
 
 async function fetchCategoriesAndLessons() {
   loading.value = true;
@@ -181,26 +206,62 @@ watch(
         <h3>Уроков пока нет</h3>
       </div>
 
-      <div v-else class="tasks-list">
-        <article
-          v-for="lesson in lessons"
-          :key="lesson.id"
-          class="task-card"
-          @click="openLesson(lesson.code)"
+      <div v-else class="categories-list">
+        <section
+          v-for="category in groupedLessons"
+          :key="category.id"
+          class="category-card"
         >
-          <div class="task-number">
-            <AppIcon name="book" :size="20" />
-          </div>
+          <button
+            class="category-header"
+            @click="toggleCategory(category.id)"
+          >
+            <div class="category-info">
+              <h2>{{ category.title }}</h2>
+              <span class="category-count">
+                {{ category.lessons.length }}
+                {{ category.lessons.length === 1 ? 'урок' : 'уроков' }}
+              </span>
+            </div>
 
-          <div class="task-info">
-            <h2>{{ lesson.title }}</h2>
-            <p>{{ lesson.description }}</p>
-          </div>
+            <AppIcon
+              :name="isCategoryExpanded(category.id) ? 'chevron-up' : 'chevron-down'"
+              :size="22"
+            />
+          </button>
 
-          <div class="task-arrow">
-            <span>→</span>
+          <div
+            v-if="isCategoryExpanded(category.id)"
+            class="category-lessons"
+          >
+            <article
+              v-for="lesson in category.lessons"
+              :key="lesson.id"
+              class="task-card"
+              @click="openLesson(lesson.code)"
+            >
+              <div class="task-number">
+                <AppIcon name="book" :size="20" />
+              </div>
+
+              <div class="task-info">
+                <h2>{{ lesson.title }}</h2>
+                <p>{{ lesson.description }}</p>
+              </div>
+
+              <div class="task-arrow">
+                <span>→</span>
+              </div>
+            </article>
+
+            <p
+              v-if="category.lessons.length === 0"
+              class="empty-category"
+            >
+              В этой категории пока нет уроков.
+            </p>
           </div>
-        </article>
+        </section>
       </div>
     </template>
 
@@ -406,6 +467,85 @@ watch(
 
   .task-meta {
     gap: 0.75rem;
+  }
+}
+
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.category-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.category-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: white;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: #0f172a;
+  transition: background 0.2s;
+}
+
+.category-header:hover {
+  background: #f8fafc;
+}
+
+.category-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.category-info h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.category-count {
+  padding: 0.25rem 0.65rem;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.category-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+}
+
+.empty-category {
+  padding: 1rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .category-header {
+    padding: 1rem;
+  }
+
+  .category-info {
+    gap: 0.5rem;
+  }
+
+  .category-lessons {
+    padding: 0 0.75rem 0.75rem;
   }
 }
 </style>

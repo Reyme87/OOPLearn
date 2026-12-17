@@ -63,20 +63,24 @@ namespace TaskService.Persistence
                 throw new InvalidOperationException(
                     $"В файле для урока {data.LessonCode} нет заданий.");
 
-            var alreadyExists = await context.Tasks
-                .AnyAsync(
-                    t => t.LessonCode == data.LessonCode,
-                    cancellationToken);
+            var existingOrderIndexes = await context.Tasks
+                .Where(t => t.LessonCode == data.LessonCode)
+                .Select(t => t.OrderIndex)
+                .ToListAsync(cancellationToken);
 
-            if (alreadyExists)
+            var newTaskData = data.Tasks
+                .Where(task => !existingOrderIndexes.Contains(task.OrderIndex))
+                .ToList();
+
+            if (newTaskData.Count == 0)
             {
                 Console.WriteLine(
-                    $"Задания для урока {data.LessonCode} уже существуют. Импорт пропущен.");
+                    $"Новых заданий для урока {data.LessonCode} нет.");
 
                 return;
             }
 
-            var tasks = data.Tasks.Select(taskData => new TaskModel
+            var tasks = newTaskData.Select(taskData => new TaskModel
             {
                 LessonId = data.LessonId,
                 LessonCode = data.LessonCode,

@@ -150,6 +150,9 @@ namespace LessonService.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("InteractiveExample")
+                        .HasColumnType("text");
+
                     b.Property<Guid>("LessonId")
                         .HasColumnType("uuid");
 

@@ -9,5 +9,7 @@
         Task DeleteAsync(string fileName, CancellationToken cancellationToken = default);
 
         Task<string> GetPresignedUrlAsync(string fileName, int expirationMinutes = 15);
+
+        Task EnsureBucketExistsAsync(CancellationToken cancellationToken = default);
     }
 }

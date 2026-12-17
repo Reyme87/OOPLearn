@@ -56,5 +56,34 @@ namespace LessonService.Infrastructure.Storage
 
             return url.Replace("https://", "http://");
         }
+
+        public async Task EnsureBucketExistsAsync(CancellationToken cancellationToken = default)
+        {
+            Console.WriteLine($"[S3] Проверка бакета '{_options.BucketName}'...");
+
+            try
+            {
+                await _internalClient.GetBucketLocationAsync(
+                    _options.BucketName,
+                    cancellationToken);
+
+                Console.WriteLine("[S3] Бакет уже существует.");
+            }
+            catch (AmazonS3Exception ex) when (
+                ex.ErrorCode == "NoSuchBucket" ||
+                ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                Console.WriteLine("[S3] Бакет не найден. Создаём...");
+
+                await _internalClient.PutBucketAsync(
+                    new PutBucketRequest
+                    {
+                        BucketName = _options.BucketName
+                    },
+                    cancellationToken);
+
+                Console.WriteLine("[S3] Бакет успешно создан.");
+            }
+        }
     }
 }

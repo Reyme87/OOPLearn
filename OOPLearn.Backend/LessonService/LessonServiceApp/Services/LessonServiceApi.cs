@@ -91,6 +91,7 @@ public class LessonServiceApi : LessonsService.LessonsServiceBase
                 Id = section.Id.ToString(),
                 Title = section.Title,
                 ContentMarkdown = section.ContentMarkdown,
+                InteractiveExample = section.InteractiveExample ?? string.Empty,
                 CodeExample = section.CodeExample ?? string.Empty,
                 CodeLanguage = section.CodeLanguage ?? string.Empty,
                 OrderIndex = section.OrderIndex

@@ -12,6 +12,23 @@
       "codeExample": "public class Employee\n{\n    public string Name { get; }\n\n    public Employee(string name) => Name = name;\n\n    public void Introduce() =>\n        Console.WriteLine($\"Сотрудник: {Name}\");\n}\n\npublic class Developer : Employee\n{\n    public string Language { get; }\n\n    public Developer(string name, string language) : base(name)\n    {\n        Language = language;\n    }\n\n    public void WriteCode() =>\n        Console.WriteLine($\"{Name} пишет на {Language}\");\n}\n\nvar developer = new Developer(\"Анна\", \"C#\");\ndeveloper.Introduce();\ndeveloper.WriteCode();",
       "codeLanguage": "csharp",
       "orderIndex": 1,
+      "interactiveExample": {
+        "type": "choice",
+        "title": "Вызов методов объекта Developer",
+        "description": "Попробуйте вызвать методы объекта developer и посмотрите, что появится в консоли.",
+        "choices": [
+        {
+        "label": "developer.Introduce()",
+        "value": "introduce",
+        "result": "Сотрудник: Анна"
+        },
+        {
+        "label": "developer.WriteCode()",
+        "value": "write-code",
+        "result": "Анна пишет на C#"
+        }
+        ]
+        },
       "media": [
         {
           "FileName": "Inheritance.png",

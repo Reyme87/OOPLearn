@@ -130,6 +130,61 @@
           "OrderIndex": 4
         }
       ]
+    },
+    {
+      "Title": "Соберите класс с инкапсуляцией",
+      "Description": "Расположите блоки кода в правильном порядке, чтобы создать класс банковского счёта с закрытым полем баланса и методом пополнения.",
+      "Content": "Необходимо реализовать класс BankAccount. Поле balance должно быть недоступно для прямого изменения извне. Метод Deposit должен принимать сумму пополнения, проверять, что она положительная, и только после этого изменять баланс.",
+      "Type": "CodeBlocks",
+      "Points": 10,
+      "OrderIndex": 6,
+      "Options": [
+        {
+          "Text": "public class BankAccount",
+          "IsCorrect": false,
+          "OrderIndex": 1
+        },
+        {
+          "Text": "{",
+          "IsCorrect": false,
+          "OrderIndex": 2
+        },
+        {
+          "Text": "private decimal _balance;",
+          "IsCorrect": false,
+          "OrderIndex": 3
+        },
+        {
+          "Text": "public void Deposit(decimal amount)",
+          "IsCorrect": false,
+          "OrderIndex": 4
+        },
+        {
+          "Text": "{",
+          "IsCorrect": false,
+          "OrderIndex": 5
+        },
+        {
+          "Text": "if (amount <= 0) return;",
+          "IsCorrect": false,
+          "OrderIndex": 6
+        },
+        {
+          "Text": "_balance += amount;",
+          "IsCorrect": false,
+          "OrderIndex": 7
+        },
+        {
+          "Text": "}",
+          "IsCorrect": false,
+          "OrderIndex": 8
+        },
+        {
+          "Text": "}",
+          "IsCorrect": false,
+          "OrderIndex": 9
+        }
+      ]
     }
   ]
 }

@@ -32,6 +32,7 @@ enum TaskType
     CODE_SNIPPET = 3;
     FILL_BLANK = 4;
     OUTPUT_PREDICTION = 5;
+    CODE_BLOCKS = 6;
 }
 
 message TaskDto

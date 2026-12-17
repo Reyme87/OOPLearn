@@ -195,6 +195,8 @@ namespace TaskServiceApp.Services
 
                 TaskService.Domain.TaskType.OutputPrediction =>
                     Tasks.TaskType.OutputPrediction,
+                TaskService.Domain.TaskType.CodeBlocks =>
+                    Tasks.TaskType.CodeBlocks,
 
                 _ => Tasks.TaskType.Unknown
             };

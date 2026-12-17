@@ -2,7 +2,23 @@
 import { computed } from 'vue';
 
 const props = defineProps<{
-  name: 'book' | 'code' | 'chart' | 'target' | 'zap' | 'shield' | 'settings' | 'star' | 'clock' | 'list' | 'flame' | 'lightbulb' | 'check' | 'x';
+  name:
+  | 'book'
+  | 'code'
+  | 'chart'
+  | 'target'
+  | 'zap'
+  | 'shield'
+  | 'settings'
+  | 'star'
+  | 'clock'
+  | 'list'
+  | 'flame'
+  | 'lightbulb'
+  | 'check'
+  | 'x'
+  | 'chevron-up'
+  | 'chevron-down';
   size?: number;
   color?: string;
 }>();
@@ -106,6 +122,15 @@ const iconSize = computed(() => props.size || 24);
     <g v-else-if="name === 'x'">
       <line x1="18" y1="6" x2="6" y2="18"></line>
       <line x1="6" y1="6" x2="18" y2="18"></line>
+    </g>
+
+    <g v-else-if="name === 'chevron-up'">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </g>
+
+    <!-- Стрелка вниз -->
+    <g v-else-if="name === 'chevron-down'">
+      <polyline points="6 9 12 15 18 9"></polyline>
     </g>
   </svg>
 </template>

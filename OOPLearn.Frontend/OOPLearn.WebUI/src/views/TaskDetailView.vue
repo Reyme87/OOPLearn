@@ -55,6 +55,9 @@ const error = ref('')
 const result = ref<SubmissionResponse | null>(null)
 
 const selectedOptionIds = ref<string[]>([])
+const availableBlocks = ref<TaskOption[]>([])
+const assembledBlocks = ref<TaskOption[]>([])
+const draggedBlockId = ref<string | null>(null)
 const submittedCode = ref('')
 const answerText = ref('')
 
@@ -71,6 +74,7 @@ const isMultipleChoice = computed(() => task.value?.type === 'MultipleChoice')
 const isFillBlank = computed(() => task.value?.type === 'FillBlank')
 const isOutputPrediction = computed(() => task.value?.type === 'OutputPrediction')
 const isCodeTask = computed(() => task.value?.type === 'CodeSnippet')
+const isCodeBlocks = computed(() => task.value?.type === 'CodeBlocks')
 
 const isTextAnswerTask = computed(
     () => isFillBlank.value || isOutputPrediction.value
@@ -102,9 +106,79 @@ const canSubmit = computed(() => {
     if (isCodeTask.value) {
         return submittedCode.value.trim().length > 0
     }
+    if (isCodeBlocks.value) {
+    return assembledBlocks.value.length === task.value.options.length
+        && assembledBlocks.value.length > 0
+}
 
     return false
 })
+
+function shuffleBlocks(blocks: TaskOption[]): TaskOption[] {
+    const shuffled = [...blocks]
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+    }
+
+    return shuffled
+}
+
+function syncCodeBlockSelection() {
+    selectedOptionIds.value = assembledBlocks.value.map(block => block.id)
+}
+
+function startDragging(event: DragEvent, blockId: string) {
+    draggedBlockId.value = blockId
+
+    if (event.dataTransfer) {
+        event.dataTransfer.setData('text/plain', blockId)
+        event.dataTransfer.effectAllowed = 'move'
+    }
+}
+
+function dropBlock(
+    event: DragEvent,
+    destination: 'available' | 'assembled',
+    targetId?: string
+) {
+    event.preventDefault()
+
+    const blockId =
+        event.dataTransfer?.getData('text/plain') ||
+        draggedBlockId.value
+
+    if (!blockId) return
+
+    const source = availableBlocks.value.some(block => block.id === blockId)
+        ? availableBlocks
+        : assembledBlocks
+
+    const sourceIndex = source.value.findIndex(block => block.id === blockId)
+
+    if (sourceIndex === -1) return
+
+    const [block] = source.value.splice(sourceIndex, 1)
+    const target = destination === 'assembled'
+        ? assembledBlocks
+        : availableBlocks
+
+    if (targetId) {
+        const targetIndex = target.value.findIndex(item => item.id === targetId)
+
+        if (targetIndex !== -1) {
+            target.value.splice(targetIndex, 0, block)
+        } else {
+            target.value.push(block)
+        }
+    } else {
+        target.value.push(block)
+    }
+
+    draggedBlockId.value = null
+    syncCodeBlockSelection()
+}
 
 async function loadTask() {
     loading.value = true
@@ -113,6 +187,13 @@ async function loadTask() {
     try {
         const response = await api.get<Task>(`/tasks/${taskId}`)
         task.value = response.data
+        
+        if (response.data.type === 'CodeBlocks') {
+            availableBlocks.value = shuffleBlocks(response.data.options)
+            assembledBlocks.value = []
+            selectedOptionIds.value = []
+        }
+
         submittedCode.value = response.data.starterCode || ''
 
         await fetchPreviousSubmission()
@@ -202,6 +283,8 @@ function getTaskTypeName(type: string) {
             return 'Предсказание вывода'
         case 'CodeSnippet':
             return 'Написание кода'
+        case 'CodeBlocks':
+            return 'Сборка кода из блоков'
         default:
             return 'Практическое задание'
     }
@@ -353,6 +436,77 @@ onMounted(loadTask)
 
                     <p class="code-notice">
                         Автоматическая проверка кода пока находится в разработке.
+                    </p>
+                </div>
+
+                <div v-else-if="isCodeBlocks" class="code-blocks-editor">
+                    <h3>Соберите программу в правильном порядке</h3>
+
+                    <p class="blocks-hint">
+                        Перетаскивайте блоки из доступной области в область вашей программы.
+                        Порядок блоков можно менять.
+                    </p>
+
+                    <div class="blocks-section">
+                        <h4>Ваша программа</h4>
+
+                        <div
+                            class="blocks-dropzone assembled"
+                            @dragover.prevent
+                            @drop="dropBlock($event, 'assembled')"
+                        >
+                            <div
+                                v-if="assembledBlocks.length === 0"
+                                class="blocks-placeholder"
+                            >
+                                Перетащите сюда блоки кода...
+                            </div>
+
+                            <div
+                                v-for="(block, index) in assembledBlocks"
+                                :key="block.id"
+                                class="code-block assembled-block"
+                                draggable="true"
+                                @dragstart="startDragging($event, block.id)"
+                                @dragover.prevent
+                                @drop.stop="dropBlock($event, 'assembled', block.id)"
+                            >
+                                <span class="block-number">{{ index + 1 }}</span>
+
+                                <code>{{ block.text }}</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blocks-section">
+                        <h4>Доступные блоки</h4>
+
+                        <div
+                            class="blocks-dropzone available"
+                            @dragover.prevent
+                            @drop="dropBlock($event, 'available')"
+                        >
+                            <div
+                                v-if="availableBlocks.length === 0"
+                                class="blocks-placeholder"
+                            >
+                                Все блоки добавлены в программу.
+                            </div>
+
+                            <div
+                                v-for="block in availableBlocks"
+                                :key="block.id"
+                                class="code-block"
+                                draggable="true"
+                                @dragstart="startDragging($event, block.id)"
+                            >
+                                <code>{{ block.text }}</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="blocks-counter">
+                        Добавлено блоков: {{ assembledBlocks.length }} из {{ task.options.length }}
                     </p>
                 </div>
 
@@ -718,5 +872,108 @@ onMounted(loadTask)
 
 .option-text :deep(p:last-child) {
     margin-bottom: 0;
+}
+
+.code-blocks-editor {
+    margin-top: 28px;
+}
+
+.code-blocks-editor h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.blocks-hint {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.blocks-section {
+    margin-bottom: 24px;
+}
+
+.blocks-section h4 {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.blocks-dropzone {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 90px;
+    padding: 14px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.blocks-dropzone.assembled {
+    border-color: #818cf8;
+    background: #eef2ff;
+}
+
+.blocks-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    color: #94a3b8;
+    font-size: 14px;
+    text-align: center;
+}
+
+.code-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    cursor: grab;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.code-block:hover {
+    border-color: #6366f1;
+    background: #eef2ff;
+}
+
+.code-block:active {
+    cursor: grabbing;
+}
+
+.code-block code {
+    color: #334155;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.assembled-block {
+    border-color: #a5b4fc;
+}
+
+.block-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #e0e7ff;
+    color: #4338ca;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.blocks-counter {
+    color: #64748b;
+    font-size: 13px;
 }
 </style>

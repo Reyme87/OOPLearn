@@ -115,6 +115,45 @@ namespace TaskService.Infrastructure.Services
 
                         break;
                     }
+                case TaskType.CodeBlocks:
+                    {
+                        var selectedIds = request.SelectedOptionIds;
+
+                        if (selectedIds.Count == 0)
+                            throw new ArgumentException(
+                                "Необходимо собрать последовательность блоков.");
+
+                        if (selectedIds.Distinct().Count() != selectedIds.Count)
+                            throw new ArgumentException(
+                                "Блоки кода не должны повторяться.");
+
+                        var taskOptions = task.Options
+                            .OrderBy(option => option.OrderIndex)
+                            .ToList();
+
+                        var selectedOptions = taskOptions
+                            .Where(option => selectedIds.Contains(option.Id))
+                            .ToList();
+
+                        if (selectedOptions.Count != selectedIds.Count)
+                            throw new ArgumentException(
+                                "Один или несколько блоков не принадлежат этому заданию.");
+
+                        var correctIds = taskOptions
+                            .Select(option => option.Id)
+                            .ToList();
+
+                        isCorrect = correctIds.SequenceEqual(selectedIds);
+
+                        submission.SelectedOptions = selectedIds
+                            .Select(optionId => new TaskSubmissionOption
+                            {
+                                TaskOptionId = optionId
+                            })
+                            .ToList();
+
+                        break;
+                    }
 
                 case TaskType.Code:
                     throw new NotSupportedException(
